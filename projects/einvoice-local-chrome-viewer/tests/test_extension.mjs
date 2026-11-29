@@ -19,6 +19,8 @@ assert.equal(
 // 2. Validate MV3 manifest.json strict store hygiene
 const manifest = JSON.parse(fs.readFileSync(path.join(EXT_DIR, "manifest.json"), "utf8"));
 assert.equal(manifest.manifest_version, 3);
+assert.ok(manifest.name.length <= 75, `CWS name limit is 75 chars, got ${manifest.name.length}`);
+assert.ok(manifest.description.length <= 132, `CWS description limit is 132 chars, got ${manifest.description.length}`);
 assert.deepEqual(manifest.permissions, [], "Companion viewer extension must request 0 permissions");
 assert.deepEqual(manifest.host_permissions, [], "Companion viewer extension must request 0 host_permissions");
 

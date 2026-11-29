@@ -3,7 +3,7 @@
   "name": "EInvoiceLocal — XRechnung & ZUGFeRD Local Viewer (0 Uploads)",
   "short_name": "EInvoiceLocal",
   "version": "1.0.0",
-  "description": "Validate and view XRechnung (UBL 2.1), ZUGFeRD (CII-XML) & Peppol XML invoices 100% locally in Chrome with DATEV BU-Schlüssel & A4 PDF print.",
+  "description": "View & validate XRechnung (UBL 2.1), ZUGFeRD (CII-XML) & Peppol XML invoices offline in Chrome with DATEV BU & A4 PDF.",
   "permissions": [],
   "host_permissions": [],
   "action": {
