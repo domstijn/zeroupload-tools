@@ -32,3 +32,9 @@ All 5 target issues verified `state == "open"`, `locked == false`, `domstijn_com
 ## 5. DACH Editorial Contacts (`e5f05290-3672-44ae-91c6-4ac9216d7268`)
 - Verified live `/impressum` & `/kontakt` emails, editorial leads, and personalized German `<iframe>` widget pitches for top 10 DACH portals (incl. `VGSD`, `Steuerberaten.de`, `Steuerberater-Websites.de`, `Steuertipps.de`, `freelancermap`, `freelance.de`, `Gründerplattform`, `BuchhaltungsButler`, `Deubner Steuern`, `Tax-Tech.de`) -> saved in [DACH_OUTREACH_READY.md](file:///Users/stijndom/Documents/antigravity/joyful-newton/projects/e-invoice-xml-batch-converter/launch/DACH_OUTREACH_READY.md).
 
+## 6. Brand & Repo Migration -> `ZeroUpload Tools` (`2026-11-29`)
+- **Primary Repo & Storefront:** Renamed `domstijn/friction-killer-suite` -> `domstijn/zeroupload-tools` (`018896f` live at `https://domstijn.github.io/zeroupload-tools/`, verified `HTTP 200`, `47` sitemap URLs).
+- **Zero-Breakage Redirect Stub:** Created public stub repo `domstijn/friction-killer-suite` (`a032413` on GitHub Pages) serving path- and query-preserving redirects (`index.html` + `404.html` -> `https://domstijn.github.io/zeroupload-tools/...`).
+- **IndexNow Re-Submission:** `python3 scripts/ping_indexnow.py` -> **`HTTP 202` (`47` URLs)**.
+- **DACH Outreach Links Updated:** Updated all 8 pre-filled `mailto:` links in [DACH_OUTREACH_READY.md](file:///Users/stijndom/Documents/antigravity/joyful-newton/projects/e-invoice-xml-batch-converter/launch/DACH_OUTREACH_READY.md) to `zeroupload-tools` URLs, plain `Iframe`, and single signature.
+
