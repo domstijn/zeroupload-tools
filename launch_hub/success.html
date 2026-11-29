@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thanks for purchasing! — Friction-Killer Suite</title>
+  <title>Thanks for purchasing! — ZeroUpload Tools</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased">
   <main class="mx-auto max-w-2xl px-6 py-16">
-    <a href="./index.html" class="text-xs font-medium text-indigo-300 hover:text-white">&larr; Back to Friction-Killer Suite</a>
+    <a href="./index.html" class="text-xs font-medium text-indigo-300 hover:text-white">&larr; Back to ZeroUpload Tools</a>
     <div class="mt-6 rounded-3xl border border-emerald-500/40 bg-slate-900/80 p-8">
       <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300">PAYMENT CONFIRMED</span>
       <h1 class="mt-4 text-3xl font-extrabold text-white">Thanks for purchasing!</h1>
       <p class="mt-2 text-sm text-slate-300">
-        Your Stripe Checkout Session ID below acts as your Pro License Key across all 13 Friction-Killer tools (Browser Web Apps, Python <code>.whl</code> CLIs, Chrome extensions, and VS Code extension).
+        Your Stripe Checkout Session ID below acts as your Pro License Key across all 13 ZeroUpload Tools (Browser Web Apps, Python <code>.whl</code> CLIs, Chrome extensions, and VS Code extension).
       </p>
 
       <div id="auto-unlock-banner" class="mt-4 hidden rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-200">
@@ -114,7 +114,7 @@
             if (banner && bannerText && bannerLink) {
               bannerText.textContent = "All " + Object.keys(STORAGE_KEYS).length + " Browser Web Apps Unlocked in this browser!";
               bannerLink.href = "./index.html";
-              bannerLink.textContent = "Open Friction-Killer Suite →";
+              bannerLink.textContent = "Open ZeroUpload Tools →";
               banner.classList.remove("hidden");
             }
           }
@@ -136,7 +136,7 @@
     document.getElementById("download-receipt-btn")?.addEventListener("click", () => {
       const keyVal = sid || "PASTE_STRIPE_SESSION_ID";
       const txt = [
-        "FRICTION-KILLER SUITE — PRO LICENSE BACKUP RECEIPT",
+        "ZEROUPLOAD TOOLS — PRO LICENSE BACKUP RECEIPT",
         "==================================================",
         "License Key (Stripe Checkout Session ID): " + keyVal,
         "Product Scope: " + (slug || "All-Access Suite"),
@@ -148,18 +148,18 @@
         "3) Chrome Extensions: Paste key inside extension popup -> Activate.",
         "",
         "Support & VAT Invoice / 14-Day Refund Help: dom.stijn99@gmail.com",
-        "Storefront: https://domstijn.github.io/friction-killer-suite/"
+        "Storefront: https://domstijn.github.io/zeroupload-tools/"
       ].join("\n");
       const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "friction-killer-pro-license.txt";
+      a.download = "zeroupload-pro-license.txt";
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      statusEl.textContent = "Downloaded friction-killer-pro-license.txt backup file!";
+      statusEl.textContent = "Downloaded zeroupload-pro-license.txt backup file!";
     });
   </script>
 </body>

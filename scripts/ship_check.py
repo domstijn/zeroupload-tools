@@ -289,7 +289,7 @@ def build_wheel_package(proj_dir: Path, version: str, pyproject_path: Path) -> P
             pass
 
     clean_summary = re.sub(r"\s+", " ", summary).strip()
-    web_app_url = f"https://domstijn.github.io/friction-killer-suite/products/{slug}/"
+    web_app_url = f"https://domstijn.github.io/zeroupload-tools/products/{slug}/"
     long_desc = (
         f"# {pkg_name}\n\n"
         f"{clean_summary}\n\n"
@@ -303,10 +303,10 @@ def build_wheel_package(proj_dir: Path, version: str, pyproject_path: Path) -> P
         "## Free Tier & Pro License\n\n"
         "- **Free Tier:** Included out-of-the-box for evaluation and small batches.\n"
         f"- **Pro Lifetime License ({price_label}):** Instant activation via Stripe Managed Payments: {checkout_url}\n"
-        "- **All-Access Suite Bundle (€49 once):** Unlocks every Friction-Killer tool: https://buy.stripe.com/eVq3cvfHmcKEe5idNO6sw03\n\n"
+        "- **All-Access Suite Bundle (€49 once):** Unlocks every ZeroUpload tool: https://buy.stripe.com/eVq3cvfHmcKEe5idNO6sw03\n\n"
         "## Source & Support\n\n"
-        "- Source & Documentation: https://github.com/domstijn/friction-killer-suite\n"
-        "- Issue Tracker: https://github.com/domstijn/friction-killer-suite/issues\n"
+        "- Source & Documentation: https://github.com/domstijn/zeroupload-tools\n"
+        "- Issue Tracker: https://github.com/domstijn/zeroupload-tools/issues\n"
     )
 
     metadata_txt = (
@@ -319,8 +319,8 @@ def build_wheel_package(proj_dir: Path, version: str, pyproject_path: Path) -> P
         "License: MIT\n"
         f"Home-page: {web_app_url}\n"
         f"Project-URL: Web App, {web_app_url}\n"
-        "Project-URL: Source, https://github.com/domstijn/friction-killer-suite\n"
-        "Project-URL: Releases, https://github.com/domstijn/friction-killer-suite/releases\n"
+        "Project-URL: Source, https://github.com/domstijn/zeroupload-tools\n"
+        "Project-URL: Releases, https://github.com/domstijn/zeroupload-tools/releases\n"
         "Classifier: License :: OSI Approved :: MIT License\n"
         "Classifier: Programming Language :: Python :: 3\n"
         "Classifier: Operating System :: OS Independent\n"
@@ -330,7 +330,7 @@ def build_wheel_package(proj_dir: Path, version: str, pyproject_path: Path) -> P
     ).encode("utf-8")
     wheel_txt = (
         "Wheel-Version: 1.0\n"
-        "Generator: friction-killer-ship-check (0.2.0)\n"
+        "Generator: zeroupload-ship-check (0.2.0)\n"
         "Root-Is-Purelib: true\n"
         "Tag: py3-none-any\n"
     ).encode("utf-8")

@@ -4,10 +4,10 @@
   "publisher": "friction-killer",
   "version": "0.1.2",
   "description": "Enforce repo-level VS Code extension locks, interpolate .env variables into .code-workspace files, and eliminate profile drift.",
-  "homepage": "https://domstijn.github.io/friction-killer-suite/products/vscode-workspace-profile-config/",
+  "homepage": "https://domstijn.github.io/zeroupload-tools/products/vscode-workspace-profile-config/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/domstijn/friction-killer-suite.git"
+    "url": "https://github.com/domstijn/zeroupload-tools.git"
   },
   "engines": {
     "vscode": "^1.85.0"

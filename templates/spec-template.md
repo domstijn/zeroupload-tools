@@ -19,7 +19,7 @@
 - **Pro Tier (License Key Gated)**: <Batch mode / advanced export / automation / unlimited usage>
 
 ## 4. Minimal Architecture & File Map
-- `src/` — Core friction-killer logic + `license_client` integration
+- `src/` — Core ZeroUpload logic + `license_client` integration
 - `tests/` — Deterministic unit/smoke tests covering core fix + Pro gate
 - `launch/` — Landing page (`landing.html`) & distribution playbook (`LAUNCH_KIT.md`)
 

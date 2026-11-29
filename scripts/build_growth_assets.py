@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from typing import Any, Callable
 
-SITE_BASE_URL = "https://domstijn.github.io/friction-killer-suite"
+SITE_BASE_URL = "https://domstijn.github.io/zeroupload-tools"
 BUNDLE_URL_DEFAULT = "https://buy.stripe.com/eVq3cvfHmcKEe5idNO6sw03"
 
 STRIPE_LINKS: dict[str, str] = {
@@ -208,7 +208,7 @@ def _render_page_shell(
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
   <header class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-6 no-print">
-    <a href="{html.escape(rel_root)}index.html" class="text-base font-bold tracking-tight text-white hover:text-indigo-300">Friction-Killer Suite</a>
+    <a href="{html.escape(rel_root)}index.html" class="text-base font-bold tracking-tight text-white hover:text-indigo-300">ZeroUpload Tools</a>
     <nav class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300">
       <a href="{html.escape(rel_root)}index.html" class="hover:text-white">{de_label}</a>
       <a href="{html.escape(rel_root)}tools/index.html" class="hover:text-white">{tools_label}</a>
@@ -226,7 +226,7 @@ def _render_page_shell(
 
 {legal_footer_html}
   <footer class="mx-auto max-w-5xl border-t border-slate-800 px-6 py-8 text-center text-xs text-slate-500 no-print">
-    Friction-Killer Suite by Stijn Dom (@domstijn) · {footer_copy} · <a href="{html.escape(rel_root)}sitemap.xml" class="underline">Sitemap</a> · <a href="{html.escape(rel_root)}llms.txt" class="underline">llms.txt</a> · <a href="mailto:dom.stijn99@gmail.com" class="underline">dom.stijn99@gmail.com</a>
+    ZeroUpload Tools by Stijn Dom (@domstijn) · {footer_copy} · <a href="{html.escape(rel_root)}sitemap.xml" class="underline">Sitemap</a> · <a href="{html.escape(rel_root)}llms.txt" class="underline">llms.txt</a> · <a href="mailto:dom.stijn99@gmail.com" class="underline">dom.stijn99@gmail.com</a>
   </footer>
 {extra_script}
 {analytics_block}
@@ -956,14 +956,14 @@ def _render_de_hub(
     extra_head = f"""  <link rel="alternate" hreflang="en" href="{SITE_BASE_URL}/" />
   <link rel="alternate" hreflang="de" href="{SITE_BASE_URL}/de/" />"""
     return _render_page_shell(
-        title="Deutsche E-Rechnungs-, CAMT.053 & BZSt-OSS Tools ohne Abo — Friction-Killer Suite",
+        title="Deutsche E-Rechnungs-, CAMT.053 & BZSt-OSS Tools ohne Abo — ZeroUpload Tools",
         description="XRechnung/ZUGFeRD zu DATEV EXTF, CAMT.053/MT940 zu DATEV/.QBO/Xero und BZSt OSS CSV lokal in Chrome erstellen. Null Server-Uploads.",
         canonical_url=f"{SITE_BASE_URL}/de/",
         lang="de",
         rel_root="../",
         main_html=main_html,
         analytics_slug="de_hub",
-        analytics_title="Friction-Killer Suite DE",
+        analytics_title="ZeroUpload Tools DE",
         analytics_cfg=analytics_cfg,
         bundle_checkout_url=bundle_checkout_url,
         legal_footer_html=legal_footer_html,
@@ -1049,7 +1049,7 @@ def _render_de_product_page(
     is_einv = spec["dir"] == "xrechnung-zugferd-konverter"
     if is_einv:
         embed_code = (
-            '<iframe src="https://domstijn.github.io/friction-killer-suite/embed/xrechnung-viewer/" '
+            '<iframe src="https://domstijn.github.io/zeroupload-tools/embed/xrechnung-viewer/" '
             'width="100%" height="620" style="border:1px solid #cbd5e1;border-radius:12px;" loading="lazy" '
             'title="XRechnung &amp; ZUGFeRD XML Viewer (100% lokal)"></iframe>'
         )
@@ -1141,7 +1141,7 @@ def _render_guides_index(
 {cards}
     </section>"""
     return _render_page_shell(
-        title="20 Technical Troubleshooting Guides — CAMT.053, XRechnung, BZSt OSS & Shopify | Friction-Killer Suite",
+        title="20 Technical Troubleshooting Guides — CAMT.053, XRechnung, BZSt OSS & Shopify | ZeroUpload Tools",
         description="Error-code guides and XML/CSV format references for QuickBooks OL-222, CAMT.053, MT940, XRechnung BR-CO-10/15, DATEV BU-Schlüssel, BZSt GR->EL, and Lemon Squeezy migration.",
         canonical_url=f"{SITE_BASE_URL}/guides/",
         lang="en",
@@ -1256,7 +1256,7 @@ def _render_single_guide(
       </section>
     </article>"""
     return _render_page_shell(
-        title=f"{g['title']} | Friction-Killer Suite",
+        title=f"{g['title']} | ZeroUpload Tools",
         description=g["meta_desc"],
         canonical_url=f"{SITE_BASE_URL}/guides/{g['slug']}/",
         lang=g["lang"],
@@ -1307,7 +1307,7 @@ def _render_tools_index(
 {cards}
     </section>"""
     return _render_page_shell(
-        title="Free EU VAT OSS, DATEV BU-Schlüssel & Lemon Squeezy Shutdown Calculators | Friction-Killer Suite",
+        title="Free EU VAT OSS, DATEV BU-Schlüssel & Lemon Squeezy Shutdown Calculators | ZeroUpload Tools",
         description="Free browser-local interactive calculators: 2026 EU-27 VAT rates with BZSt GR->EL checker, Lemon Squeezy PayPal MRR risk calculator, and DATEV BU-Schlüssel lookup.",
         canonical_url=f"{SITE_BASE_URL}/tools/",
         lang="en",
@@ -1513,7 +1513,7 @@ def _render_tool_eu_oss_rates(
     }})();
   </script>"""
     return _render_page_shell(
-        title="2026 EU-27 OSS VAT Rates & BZSt GR->EL Code Checker | Friction-Killer Suite",
+        title="2026 EU-27 OSS VAT Rates & BZSt GR->EL Code Checker | ZeroUpload Tools",
         description="Free interactive EU-27 VAT rates reference (2026), BZSt portal country code checker highlighting GR->EL, net/VAT/gross calculator, and €10,000 OSS threshold helper.",
         canonical_url=f"{SITE_BASE_URL}/tools/eu-oss-vat-rates-2026/",
         lang="en",
@@ -1606,7 +1606,7 @@ def _render_tool_lemon_calc(
     })();
   </script>"""
     return _render_page_shell(
-        title="Lemon Squeezy Shutdown Calculator (PayPal MRR Churn Risk & Countdown) | Friction-Killer Suite",
+        title="Lemon Squeezy Shutdown Calculator (PayPal MRR Churn Risk & Countdown) | ZeroUpload Tools",
         description="Calculate exact PayPal subscription MRR at risk before Lemon Squeezy winds down on March 31, 2027, plus portable Card MRR and legacy key export scope.",
         canonical_url=f"{SITE_BASE_URL}/tools/lemon-squeezy-shutdown-calculator/",
         lang="en",
@@ -1709,7 +1709,7 @@ def _render_tool_datev_bu_lookup(
     })();
   </script>"""
     return _render_page_shell(
-        title="DATEV BU-Schlüssel & EN 16931 (BT-151) Lookup | Friction-Killer Suite",
+        title="DATEV BU-Schlüssel & EN 16931 (BT-151) Lookup | ZeroUpload Tools",
         description="Free interactive DE/EN lookup mapping XRechnung & ZUGFeRD EN 16931 VAT categories (S, AE, E, Z, K) to DATEV BU-Schlüssel (9, 8, 94, 0) and SKR03/SKR04 accounts.",
         canonical_url=f"{SITE_BASE_URL}/tools/datev-bu-schluessel-lookup/",
         lang="de",
@@ -1753,7 +1753,7 @@ def _render_tool_xrechnung_privacy_2026(
         for name, url, mode, obs, note in rows
     )
     embed_code = (
-        '<iframe src="https://domstijn.github.io/friction-killer-suite/embed/xrechnung-viewer/" '
+        '<iframe src="https://domstijn.github.io/zeroupload-tools/embed/xrechnung-viewer/" '
         'width="100%" height="620" style="border:1px solid #cbd5e1;border-radius:12px;" loading="lazy" '
         'title="XRechnung &amp; ZUGFeRD XML Viewer (100% lokal)"></iframe>'
     )
@@ -1823,7 +1823,7 @@ def _render_tool_xrechnung_privacy_2026(
     })();
   </script>"""
     return _render_page_shell(
-        title="9 kostenlose XRechnung-Viewer im DSGVO & DevTools-Test (2026) | Friction-Killer Suite",
+        title="9 kostenlose XRechnung-Viewer im DSGVO & DevTools-Test (2026) | ZeroUpload Tools",
         description="Reproduzierbarer Chrome DevTools Netzwerk-Test vom 27.11.2026: Bei 3 von 9 öffentlichen XRechnung-Viewern wird die XML per HTTP POST hochgeladen.",
         canonical_url=f"{SITE_BASE_URL}/tools/xrechnung-viewer-dsgvo-test-2026/",
         lang="de",
@@ -2200,7 +2200,7 @@ def _render_samples_index(
 {cards}
     </section>"""
     return _render_page_shell(
-        title="Free Sample XRechnung, ZUGFeRD, CAMT.053, MT940 & EU OSS Test Files | Friction-Killer Suite",
+        title="Free Sample XRechnung, ZUGFeRD, CAMT.053, MT940 & EU OSS Test Files | ZeroUpload Tools",
         description="Download valid, balanced test fixtures for XRechnung 3.0 UBL, ZUGFeRD CII, Peppol BIS 3.0, ISO 20022 CAMT.053 SEPA batch XML, SWIFT MT940 .sta, and EU OSS CSV.",
         canonical_url=f"{SITE_BASE_URL}/samples/",
         lang="en",
@@ -2229,7 +2229,7 @@ def _render_partners_page(
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a href="{html.escape(bundle_checkout_url)}" data-fk-cta="pro-checkout" class="rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-400">Unlock All 13 Tools for Your Practice — €49 once</a>
-        <a href="mailto:dom.stijn99@gmail.com?subject=Partner%20%2F%20Practice%20Inquiry%20-%20Friction-Killer%20Suite" data-fk-cta="feedback" class="rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800">Request Custom Bank / Format Support &rarr;</a>
+        <a href="mailto:dom.stijn99@gmail.com?subject=Partner%20%2F%20Practice%20Inquiry%20-%20ZeroUpload%20Tools" data-fk-cta="feedback" class="rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800">Request Custom Bank / Format Support &rarr;</a>
       </div>
     </section>
 
@@ -2253,7 +2253,7 @@ def _render_partners_page(
       <p class="mt-2 text-sm text-slate-300">Every conversion runs locally in Chrome DevTools memory (`DOMParser` + vanilla JS) or air-gapped inside Python (`pip install`). Open DevTools &rarr; Network tab while dropping a client XML or CSV file: <strong>0 upload requests leave your workstation.</strong></p>
     </section>"""
     return _render_page_shell(
-        title="Partners & Accounting Practices (Steuerberater, Bookkeepers, Agencies) | Friction-Killer Suite",
+        title="Partners & Accounting Practices (Steuerberater, Bookkeepers, Agencies) | ZeroUpload Tools",
         description="GDPR/DSGVO zero-upload browser tools and offline Python CLIs for Steuerkanzleien, Xero/QuickBooks bookkeepers, and Shopify migration agencies.",
         canonical_url=f"{SITE_BASE_URL}/partners/",
         lang="en",
@@ -2285,7 +2285,7 @@ def _write_llms_files(
         f"- [{g['h1']}]({SITE_BASE_URL}/guides/{g['slug']}/): {g['meta_desc']}"
         for g in GUIDES
     )
-    llms_txt = f"""# Friction-Killer Suite
+    llms_txt = f"""# ZeroUpload Tools
 
 > 13 zero-subscription, 100% local-first Web Apps & offline Python CLIs for European/B2B finance, e-invoicing, bank-feed conversion, e-commerce migration, and developer workflows. All data runs locally in browser memory or offline CLI with zero server uploads.
 
@@ -2322,7 +2322,7 @@ def _write_llms_files(
 ## Privacy & Verification Architecture
 - Browser Web Apps use native `DOMParser` and JavaScript `File.text()` inside the browser tab with zero uploaded XML/CSV payloads.
 - Air-gapped `.whl` Python CLIs run locally offline (`camt053-mt940-qbo-xero-converter`, `e-invoice-xml-batch-converter`, `eu-oss-vat-return-compiler`, `lemonsqueezy-stripe-polar-migrator`, `amazon-settlement-xero-qbo-splitter`, `stripe-payout-xero-qbo-splitter`, `woo-shopify-metafield-migrator`, `notion-clean-md-exporter`, `claude-profile-switch`).
-- Contact: dom.stijn99@gmail.com | Source: https://github.com/domstijn/friction-killer-suite
+- Contact: dom.stijn99@gmail.com | Source: https://github.com/domstijn/zeroupload-tools
 """
     (docs_dir / "llms.txt").write_text(llms_txt, encoding="utf-8")
     (docs_dir / "llms-full.txt").write_text(llms_full, encoding="utf-8")

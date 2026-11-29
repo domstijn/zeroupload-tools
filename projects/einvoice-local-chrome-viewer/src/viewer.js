@@ -112,7 +112,7 @@
       inv.bu +
       " / SKR03 " +
       inv.acct +
-      " · 100 % lokal in Chrome ohne Cloud-Upload — EInvoiceLocal (domstijn.github.io/friction-killer-suite/de/xrechnung-zugferd-konverter/)";
+      " · 100 % lokal in Chrome ohne Cloud-Upload — EInvoiceLocal (domstijn.github.io/zeroupload-tools/de/xrechnung-zugferd-konverter/)";
   }
 
   function renderDocs(docs) {

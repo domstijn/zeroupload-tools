@@ -152,4 +152,4 @@ Because incoming B2B e-invoices contain vendor IBANs, tax IDs, and commercial pr
 
 To validate mixed `XRechnung` (`UBL 2.1`), `ZUGFeRD` (`CII`), and `Peppol BIS 3.0` batches locally in Chrome (check DevTools Network tab: **0 requests**), inspect `BR-CO-10` / `BR-CO-15` status, print clean A4 PDFs, and export `DATEV EXTF`, `Xero Bills`, or `QuickBooks Bills` CSVs:
 
-- **Offline XRechnung & ZUGFeRD Converter (DE)**: [EInvoiceLocal — XRechnung & ZUGFeRD Konverter (0 Cloud-Uploads)](https://domstijn.github.io/friction-killer-suite/de/xrechnung-zugferd-konverter/?ref=src.devto-xrechnung)
+- **Offline XRechnung & ZUGFeRD Converter (DE)**: [EInvoiceLocal — XRechnung & ZUGFeRD Konverter (0 Cloud-Uploads)](https://domstijn.github.io/zeroupload-tools/de/xrechnung-zugferd-konverter/?ref=src.devto-xrechnung)

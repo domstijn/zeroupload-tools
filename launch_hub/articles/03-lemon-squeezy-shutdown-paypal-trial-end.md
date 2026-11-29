@@ -124,6 +124,6 @@ export async function validateLicense(key) {
 
 Never upload raw customer emails, MRR figures, and license keys to an unverified web service. If you want to audit your Lemon Squeezy CSV export right inside Chrome (0 network requests) or via an offline Python CLI:
 
-- **LemonExitBridge (Browser Web App & Offline Python CLI)**: [Lemon Squeezy to Stripe / Polar Migrator](https://domstijn.github.io/friction-killer-suite/products/lemonsqueezy-stripe-polar-migrator/?ref=src.devto-lemon)
+- **LemonExitBridge (Browser Web App & Offline Python CLI)**: [Lemon Squeezy to Stripe / Polar Migrator](https://domstijn.github.io/zeroupload-tools/products/lemonsqueezy-stripe-polar-migrator/?ref=src.devto-lemon)
 
 Drop your Lemon Squeezy Subscriptions/Customers CSV to compute safe Card MRR vs. PayPal MRR at risk, generate `trial_end_unix` columns, isolate your `paypal_manual_reauth` cohort CSV, and export your `lemon.legacy_keys.v1` JSON bundle locally.

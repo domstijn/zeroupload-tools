@@ -8,8 +8,8 @@
   - Payment Link ID: `plink_1UeW6qH2AcdDmQyRemgYPJ35`
   - Live Stripe Payment Link: https://buy.stripe.com/7sY5kD0Ms260aT65hi6sw07
 - **All-Access Bundle (€49 one-time, `prod_VeW6IYwGyYJkPv`)**: https://buy.stripe.com/eVq3cvfHmcKEe5idNO6sw03
-- **Live Product Sales Page**: https://domstijn.github.io/friction-killer-suite/products/webflow-cms-asset-migrator/
-- **License Activation**: Customers receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/friction-killer-suite/success.html?session_id={CHECKOUT_SESSION_ID}&slug=webflow-cms-asset-migrator` and paste it into `src/popup.html`, validated via `verifyLicense({ key, provider: "stripe", productId: "prod_VfrqznkcHJDx1M,prod_VeW6IYwGyYJkPv" })`.
+- **Live Product Sales Page**: https://domstijn.github.io/zeroupload-tools/products/webflow-cms-asset-migrator/
+- **License Activation**: Customers receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/zeroupload-tools/success.html?session_id={CHECKOUT_SESSION_ID}&slug=webflow-cms-asset-migrator` and paste it into `src/popup.html`, validated via `verifyLicense({ key, provider: "stripe", productId: "prod_VfrqznkcHJDx1M,prod_VeW6IYwGyYJkPv" })`.
 
 ## 2. Chrome Web Store Listing Draft (`Purple Potassium` & `Red Potassium` Safe)
 - **Title**: WebflowAssetZip — Webflow CMS Asset & 301 Migrator
@@ -25,7 +25,7 @@
 - Prioritize:
   1. **Chrome Web Store** official listing submission
   2. Direct, transparent answers on Webflow Community Forum / Framer Community threads where agencies ask how to migrate `uploads-ssl.webflow.com` Rich-Text `<img>` links and keep SEO redirects without broken images
-  3. **Show HN / Portfolio Interactive Demo** linking to https://domstijn.github.io/friction-killer-suite/#playground
+  3. **Show HN / Portfolio Interactive Demo** linking to https://domstijn.github.io/zeroupload-tools/#playground
 
 **Reply Template for Migration Questions**:
-> One thing that catches almost everyone leaving Webflow is that native CMS CSV exports leave both image columns and inline Rich-Text `<img>` tags pointing to `uploads-ssl.webflow.com` — once hosting cancels, those turn into 404s. I packaged a local Chrome MV3 extension (`WebflowAssetZip`) that parses the exported CSV, renames media assets deterministically by item slug, rewrites inline Rich-Text CDN URLs to your new Framer/R2/S3/WordPress base path, and generates a `301-redirects.csv` file locally in the browser. Free tier covers 15 CMS items if you want to test it on a sample export: https://domstijn.github.io/friction-killer-suite/products/webflow-cms-asset-migrator/.
+> One thing that catches almost everyone leaving Webflow is that native CMS CSV exports leave both image columns and inline Rich-Text `<img>` tags pointing to `uploads-ssl.webflow.com` — once hosting cancels, those turn into 404s. I packaged a local Chrome MV3 extension (`WebflowAssetZip`) that parses the exported CSV, renames media assets deterministically by item slug, rewrites inline Rich-Text CDN URLs to your new Framer/R2/S3/WordPress base path, and generates a `301-redirects.csv` file locally in the browser. Free tier covers 15 CMS items if you want to test it on a sample export: https://domstijn.github.io/zeroupload-tools/products/webflow-cms-asset-migrator/.

@@ -1,9 +1,9 @@
 {
   "api_version": "2025-03-31.basil",
   "account_id": "acct_1UdCWDH2AcdDmQyR",
-  "account_name": "Friction Killer Suite",
+  "account_name": "ZeroUpload Tools",
   "tax_code": "txcd_10103000",
-  "site_url": "https://domstijn.github.io/friction-killer-suite",
+  "site_url": "https://domstijn.github.io/zeroupload-tools",
   "server_url": "http://localhost:4242",
   "dry_run": false,
   "livemode": true,
@@ -193,7 +193,7 @@
     },
     "all-access-bundle": {
       "slug": "all-access-bundle",
-      "name": "All-Access Friction-Killer Bundle",
+      "name": "All-Access ZeroUpload Bundle",
       "description": "Pro licenses for LinearBridge, NotionGitExport, and ExtProfileLock.",
       "unit_amount": 4900,
       "currency": "eur",

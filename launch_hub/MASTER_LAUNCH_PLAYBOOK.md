@@ -36,7 +36,7 @@ curl -X POST -is "http://localhost:4242/create-checkout-session" -d ""
 ```
 
 ## Step 3: Publish & Distribute
-1. **GitHub Pages Storefront (`docs/`)**: Push `main` so `https://domstijn.github.io/friction-killer-suite/` serves live product pages, `success.html` (auto-displays `?session_id=` Pro key), `cancel.html`, and direct `.zip` downloads.
+1. **GitHub Pages Storefront (`docs/`)**: Push `main` so `https://domstijn.github.io/zeroupload-tools/` serves live product pages, `success.html` (auto-displays `?session_id=` Pro key), `cancel.html`, and direct `.zip` downloads.
 2. **Marketplace Submissions**:
    - Upload `projects/notion-linear-prd-sync/dist/notion-linear-prd-sync-v0.1.0.zip` to the Chrome Web Store Developer Dashboard.
    - Package `projects/vscode-workspace-profile-config` for the VS Code Marketplace (`vsce package`).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live GitHub buyer-signal radar: finds fresh open, unlocked issues matching Friction-Killer workflows."""
+"""Live GitHub buyer-signal radar: finds fresh open, unlocked issues matching ZeroUpload workflows."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import urllib.parse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTREACH_QUEUE_PATH = REPO_ROOT / "pipeline" / "OUTREACH_QUEUE.md"
-SITE_BASE_URL = "https://domstijn.github.io/friction-killer-suite"
+SITE_BASE_URL = "https://domstijn.github.io/zeroupload-tools"
 
 QUERIES: list[dict[str, str]] = [
     {"keyword": "XRechnung", "product": "EInvoiceLocal", "slug": "e-invoice-xml-batch-converter"},

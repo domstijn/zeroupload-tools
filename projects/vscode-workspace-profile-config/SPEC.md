@@ -24,8 +24,8 @@
   - **Checkout & Activation**:
     - Individual Pro (`prod_VeW60IB88zFfQl`, `price_1UdD78H2AcdDmQyRnk5p0xaw`): https://buy.stripe.com/5kQ3cv52I11Wgdq2566sw01
     - All-Access Bundle (€49 one-time, `prod_VeW6IYwGyYJkPv`): https://buy.stripe.com/eVq3cvfHmcKEe5idNO6sw03
-    - Live Product Sales Page: https://domstijn.github.io/friction-killer-suite/products/vscode-workspace-profile-config/
-    - License Activation: Customers receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/friction-killer-suite/success.html?session_id={CHECKOUT_SESSION_ID}` and paste it as their Pro License Key (validated against `/verify-license` with offline session-format fallback).
+    - Live Product Sales Page: https://domstijn.github.io/zeroupload-tools/products/vscode-workspace-profile-config/
+    - License Activation: Customers receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/zeroupload-tools/success.html?session_id={CHECKOUT_SESSION_ID}` and paste it as their Pro License Key (validated against `/verify-license` with offline session-format fallback).
 
 ## 4. Minimal Architecture & File Map
 - `package.json` — VS Code extension manifest & Node ESM entry.

@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Any
 
-USER_AGENT = "FrictionKillerBot/2.0 (+https://github.com/domstijn/friction-killer-suite)"
+USER_AGENT = "ZeroUploadBot/2.0 (+https://github.com/domstijn/zeroupload-tools)"
 MAX_SNIPPET = 250
 WORKAROUND_HINTS = (
     "workaround",

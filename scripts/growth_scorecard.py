@@ -17,7 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ANALYTICS_CFG = REPO_ROOT / "pipeline" / "analytics_config.json"
 DEFAULT_HISTORY_PATH = REPO_ROOT / "pipeline" / "growth_history.jsonl"
 DEFAULT_SCORECARD_PATH = REPO_ROOT / "pipeline" / "GROWTH_SCORECARD.md"
-GITHUB_REPO = "domstijn/friction-killer-suite"
+GITHUB_REPO = "domstijn/zeroupload-tools"
 VSCE_ITEM = "friction-killer.vscode-workspace-profile-config"
 
 ACTIVE_PYPI_NAMES = [
@@ -38,7 +38,7 @@ def _http_json(url: str, *, method: str = "GET", body: bytes | None = None, head
         url,
         data=body,
         method=method,
-        headers={"User-Agent": "FrictionKiller-Scorecard/1.0", **(headers or {})},
+        headers={"User-Agent": "ZeroUpload-Scorecard/1.0", **(headers or {})},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -218,7 +218,7 @@ def render_scorecard_md(snapshot: dict[str, Any]) -> str:
         for p in pypi_rows
     )
 
-    return f"""# Friction-Killer Suite — Growth & Validation Scorecard
+    return f"""# ZeroUpload Tools — Growth & Validation Scorecard
 
 - **Updated (UTC):** `{snapshot['timestamp']}`
 - **Window:** Last `{snapshot['window_days']}` days

@@ -9,9 +9,9 @@
 - **All-Access Bundle (€49 one-time, EUR)**:
   - Product ID: `prod_VeW6IYwGyYJkPv`
   - Live Stripe Payment Link: `https://buy.stripe.com/eVq3cvfHmcKEe5idNO6sw03`
-- **Live Product Sales Page**: `https://domstijn.github.io/friction-killer-suite/products/notion-linear-prd-sync/`
+- **Live Product Sales Page**: `https://domstijn.github.io/zeroupload-tools/products/notion-linear-prd-sync/`
 - **License Activation Flow**:
-  - Customers complete Stripe Checkout and receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/friction-killer-suite/success.html?session_id={CHECKOUT_SESSION_ID}`.
+  - Customers complete Stripe Checkout and receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/zeroupload-tools/success.html?session_id={CHECKOUT_SESSION_ID}`.
   - Customers paste that Session ID as their Pro License Key in `src/popup.html`, where `src/popup.js` calls `verifyLicense({ key, provider: "stripe", productId: "prod_VeW6ffGaCfNzue,prod_VeW6IYwGyYJkPv" })` (validated against `/verify-license` with offline session-format fallback).
 
 ## 2. Chrome Web Store Listing Draft
@@ -29,11 +29,11 @@ Reference the exact workflow friction surfaced during Stage 1 discovery:
 - Target Thread 2 (Linear context-switching friction): `https://news.ycombinator.com/item?id=41960188`
 
 **Reply Template**:
-> We hit this exact friction moving specs from Notion into Linear—native integration is read-only link unfurling, and Zapier polling felt overkill for simple PRD checklists. Built a tiny local-first Chrome extension called LinearBridge that parses Notion headings/checkboxes straight into Linear parent + sub-issues using your own API key (nothing stored on third-party servers). Free tier handles 5 issues/week if you want to try it: https://domstijn.github.io/friction-killer-suite/products/notion-linear-prd-sync/. Happy to hear feedback!
+> We hit this exact friction moving specs from Notion into Linear—native integration is read-only link unfurling, and Zapier polling felt overkill for simple PRD checklists. Built a tiny local-first Chrome extension called LinearBridge that parses Notion headings/checkboxes straight into Linear parent + sub-issues using your own API key (nothing stored on third-party servers). Free tier handles 5 issues/week if you want to try it: https://domstijn.github.io/zeroupload-tools/products/notion-linear-prd-sync/. Happy to hear feedback!
 
 ## 4. Launch Post Copy (Show HN / r/Linear / X)
 - **Title**: Show HN: LinearBridge – Turn Notion PRDs into Linear epics & sub-issues in 1 click (no Zapier)
 - **Body**:
   - Linear's built-in Notion integration only unfurls read-only links, so product/eng teams end up copy-pasting PRD checklists manually or maintaining brittle webhook/Zapier scripts.
   - LinearBridge is a lightweight Chrome MV3 extension that runs 100% client-side with your own Linear API key: parses H2/H3 sections + task checkboxes, skips already-tagged `[ENG-123]` lines, creates a Parent Epic + child sub-issues, and syncs live status badges back.
-  - Free starter tier gives 5 issues/week; one-time €29 Stripe Pro license key (or €49 All-Access Bundle) unlocks unlimited PRD epics, sub-issues, and status badge sync at https://domstijn.github.io/friction-killer-suite/products/notion-linear-prd-sync/.
+  - Free starter tier gives 5 issues/week; one-time €29 Stripe Pro license key (or €49 All-Access Bundle) unlocks unlimited PRD epics, sub-issues, and status badge sync at https://domstijn.github.io/zeroupload-tools/products/notion-linear-prd-sync/.

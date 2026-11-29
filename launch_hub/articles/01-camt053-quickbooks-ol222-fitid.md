@@ -190,7 +190,7 @@ Cloud converters charge $180–$599/yr and require uploading sensitive corporate
 
 If you want to inspect the exact `OL-222` / `<INTU.BID>` fix or run an audited conversion right in your browser (with Chrome DevTools Network tab showing **0 outbound requests**) or via a zero-dependency Python CLI:
 
-- **Step-by-step QuickBooks `OL-222` & `CAMT.053` Diagnostic Guide**: [QuickBooks Error OL-222 & CAMT.053 Fix Guide](https://domstijn.github.io/friction-killer-suite/guides/quickbooks-error-ol-222-camt053-fix/?ref=src.devto-ol222)
-- **BankFeedBridge Browser Converter & Offline Python CLI**: [CAMT.053 & MT940 to QBO / Xero / DATEV Converter](https://domstijn.github.io/friction-killer-suite/products/camt053-mt940-qbo-xero-converter/?ref=src.devto-ol222)
+- **Step-by-step QuickBooks `OL-222` & `CAMT.053` Diagnostic Guide**: [QuickBooks Error OL-222 & CAMT.053 Fix Guide](https://domstijn.github.io/zeroupload-tools/guides/quickbooks-error-ol-222-camt053-fix/?ref=src.devto-ol222)
+- **BankFeedBridge Browser Converter & Offline Python CLI**: [CAMT.053 & MT940 to QBO / Xero / DATEV Converter](https://domstijn.github.io/zeroupload-tools/products/camt053-mt940-qbo-xero-converter/?ref=src.devto-ol222)
 
 Both the in-browser `DOMParser` converter and the Python `.whl` CLI flatten nested `<TxDtls>` batches, verify `OPBD`/`CLBD` integer-cent math (`variance == 0`), inject whitelisted `<INTU.BID>` tags + SHA-256 `<FITID>` IDs, and export QuickBooks `.qbo`, Xero `.ofx`/CSV, and semicolon-delimited DATEV bank CSVs strictly on your machine.

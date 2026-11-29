@@ -8,8 +8,8 @@
   - Live Stripe Payment Link: https://buy.stripe.com/6oU4gz0Ms8uo1iw6lm6sw00
 - **All-Access Bundle**: **€49 one-time** (EUR, tax-inclusive, `prod_VeW6IYwGyYJkPv`)
   - Live Stripe Payment Link: https://buy.stripe.com/eVq3cvfHmcKEe5idNO6sw03
-- **Live Product Sales Page**: https://domstijn.github.io/friction-killer-suite/products/notion-clean-md-exporter/
-- **License Activation**: Customers receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/friction-killer-suite/success.html?session_id={CHECKOUT_SESSION_ID}` and paste it as their Pro License Key via `--activate cs_live_...` (validated against `/verify-license` with offline session-format fallback).
+- **Live Product Sales Page**: https://domstijn.github.io/zeroupload-tools/products/notion-clean-md-exporter/
+- **License Activation**: Customers receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/zeroupload-tools/success.html?session_id={CHECKOUT_SESSION_ID}` and paste it as their Pro License Key via `--activate cs_live_...` (validated against `/verify-license` with offline session-format fallback).
 
 ## 2. Package Listing / Direct Distribution Draft
 - **Title**: NotionGitExport — Lossless Notion to Clean Git/Obsidian Markdown
@@ -23,11 +23,11 @@ Reference the exact Stage 1 discovery discussions:
 - Target Thread 2: `https://github.com/inkeep/open-knowledge` & `https://github.com/mayneyao/eidos`
 
 **Reply Template**:
-> If anyone here is exporting Notion workspaces into Git/Obsidian/Contentlayer, the 32-char UUID suffixes and broken relative links are always a headache. I put together a zero-dependency Python CLI (NotionGitExport) that strips UUIDs, fixes internal relative paths, and emits clean YAML frontmatter locally. Free for up to 10 files per folder if you want to try it: https://domstijn.github.io/friction-killer-suite/products/notion-clean-md-exporter/.
+> If anyone here is exporting Notion workspaces into Git/Obsidian/Contentlayer, the 32-char UUID suffixes and broken relative links are always a headache. I put together a zero-dependency Python CLI (NotionGitExport) that strips UUIDs, fixes internal relative paths, and emits clean YAML frontmatter locally. Free for up to 10 files per folder if you want to try it: https://domstijn.github.io/zeroupload-tools/products/notion-clean-md-exporter/.
 
 ## 4. Launch Post Copy (Show HN / r/Notion / r/ObsidianMD)
 - **Title**: Show HN: NotionGitExport – Strip Notion UUID hashes and fix broken Markdown exports in 1 command
 - **Body**:
   - Notion's Markdown export breaks Git/Obsidian/Astro imports with 32-char UUID hashes on every filename, `%20` links, and raw `Key: Value` text blocks.
   - NotionGitExport is a zero-dependency Python 3 CLI that deterministically slugifies filenames, rewrites relative links, and converts Notion metadata into YAML frontmatter.
-  - Free up to 10 files; €24 one-time Pro key (or €49 All-Access Bundle) unlocks unlimited recursive workspaces + asset path localization: https://domstijn.github.io/friction-killer-suite/products/notion-clean-md-exporter/
+  - Free up to 10 files; €24 one-time Pro key (or €49 All-Access Bundle) unlocks unlimited recursive workspaces + asset path localization: https://domstijn.github.io/zeroupload-tools/products/notion-clean-md-exporter/

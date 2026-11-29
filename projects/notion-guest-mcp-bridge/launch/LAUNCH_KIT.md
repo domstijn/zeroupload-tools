@@ -8,8 +8,8 @@
   - Payment Link ID: `plink_1UeBwmH2AcdDmQyRWhS4Tnr2`
   - Live Stripe Payment Link: https://buy.stripe.com/4gMfZhcva7qk1iw6lm6sw06
 - **All-Access Bundle (€49 one-time, `prod_VeW6IYwGyYJkPv`)**: https://buy.stripe.com/eVq3cvfHmcKEe5idNO6sw03
-- **Live Product Sales Page**: https://domstijn.github.io/friction-killer-suite/products/notion-guest-mcp-bridge/
-- **License Activation**: Customers receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/friction-killer-suite/success.html?session_id={CHECKOUT_SESSION_ID}&slug=notion-guest-mcp-bridge` and paste it into `src/popup.html`, validated via `verifyLicense({ key, provider: "stripe", productId: "prod_VfX0l5vMdU7VO6,prod_VeW6IYwGyYJkPv" })`.
+- **Live Product Sales Page**: https://domstijn.github.io/zeroupload-tools/products/notion-guest-mcp-bridge/
+- **License Activation**: Customers receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/zeroupload-tools/success.html?session_id={CHECKOUT_SESSION_ID}&slug=notion-guest-mcp-bridge` and paste it into `src/popup.html`, validated via `verifyLicense({ key, provider: "stripe", productId: "prod_VfX0l5vMdU7VO6,prod_VeW6IYwGyYJkPv" })`.
 
 ## 2. Chrome Web Store Listing Draft (`Purple Potassium` & `Red Potassium` Safe)
 - **Title**: NotionGuestBridge — Notion Guest to AI Context
@@ -26,11 +26,11 @@ Reference the exact Stage 1 discovery issues:
 - Target Thread 2 (29 reactions / 2026-05-26 — Claude Notion connector URL lookup fails): https://github.com/anthropics/claude-ai-mcp/issues/356
 
 **Reply Template**:
-> Since official Notion MCP blocks guest OAuth and `token_v2` scraping isn't clean/safe in client workspaces, I built a small local Chrome MV3 extension (`NotionGuestBridge`) that extracts the Notion guest pages, callouts, and database tables you already see open in your tab straight into Claude/Cursor Markdown (with optional email/token redaction and `.mcp-context.json` bundling). Free tier handles 3 single-page packs/day if you want to try it: https://domstijn.github.io/friction-killer-suite/products/notion-guest-mcp-bridge/. Feedback welcome!
+> Since official Notion MCP blocks guest OAuth and `token_v2` scraping isn't clean/safe in client workspaces, I built a small local Chrome MV3 extension (`NotionGuestBridge`) that extracts the Notion guest pages, callouts, and database tables you already see open in your tab straight into Claude/Cursor Markdown (with optional email/token redaction and `.mcp-context.json` bundling). Free tier handles 3 single-page packs/day if you want to try it: https://domstijn.github.io/zeroupload-tools/products/notion-guest-mcp-bridge/. Feedback welcome!
 
 ## 4. Launch Post Copy (r/Notion / IndieHackers / X)
 - **Title**: Locked out of Notion MCP as a Guest on client workspaces — built a Chrome extension to pack open pages & tables for Claude/Cursor
 - **Body**:
   - Notion blocks Guest accounts from official OAuth MCP (`makenotion/notion-mcp-server#227`), forcing contractors to ask clients for paid Member seats or touch fragile `token_v2` cookies.
   - NotionGuestBridge runs 100% client-side on your open Notion tab (`storage` permission only — zero cookies/remote servers): converts headings, checkboxes, callouts, and inline tables into clean AI context.
-  - Free tier packs 3 single pages/day; €29 one-time Pro key (or €49 All-Access Bundle) unlocks unlimited multi-page queues, `.mcp-context.json` bundles, and client email/secret redaction: https://domstijn.github.io/friction-killer-suite/products/notion-guest-mcp-bridge/
+  - Free tier packs 3 single pages/day; €29 one-time Pro key (or €49 All-Access Bundle) unlocks unlimited multi-page queues, `.mcp-context.json` bundles, and client email/secret redaction: https://domstijn.github.io/zeroupload-tools/products/notion-guest-mcp-bridge/

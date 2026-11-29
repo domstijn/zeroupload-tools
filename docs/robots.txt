@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://domstijn.github.io/friction-killer-suite/sitemap.xml
-# LLMs: https://domstijn.github.io/friction-killer-suite/llms.txt
+Sitemap: https://domstijn.github.io/zeroupload-tools/sitemap.xml
+# LLMs: https://domstijn.github.io/zeroupload-tools/llms.txt

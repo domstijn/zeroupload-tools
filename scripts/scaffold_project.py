@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scaffold a new friction-killer project with license gating, starter code, tests, and launch kit."""
+"""Scaffold a new ZeroUpload project with license gating, starter code, tests, and launch kit."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ def scaffold_browser_extension(proj_dir: Path, slug: str, title: str, provider: 
         "manifest_version": 3,
         "name": title,
         "version": "0.1.0",
-        "description": f"Lightweight friction-killer extension ({slug}).",
+        "description": f"Lightweight zero-upload extension ({slug}).",
         "permissions": ["storage"],
         "action": {"default_popup": "src/popup.html", "default_title": title},
         "background": {"service_worker": "src/background.js", "type": "module"},
@@ -293,7 +293,7 @@ def scaffold_project(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Scaffold a friction-killer project from templates.")
+    parser = argparse.ArgumentParser(description="Scaffold a ZeroUpload project from templates.")
     parser.add_argument("--slug", required=True, help="Project directory slug (lowercase-hyphenated)")
     parser.add_argument("--title", required=True, help="Human-readable product title")
     parser.add_argument("--ecosystem", required=True, choices=ECOSYSTEMS, help="Target software ecosystem")

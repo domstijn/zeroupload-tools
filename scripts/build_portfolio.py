@@ -25,7 +25,7 @@ from build_growth_assets import (  # noqa: E402
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SITE_BASE_URL = "https://domstijn.github.io/friction-killer-suite"
+SITE_BASE_URL = "https://domstijn.github.io/zeroupload-tools"
 DEFAULT_STATE_PATH = REPO_ROOT / "pipeline" / "state.json"
 DEFAULT_HUB_DIR = REPO_ROOT / "launch_hub"
 DEFAULT_DOCS_DIR = REPO_ROOT / "docs"
@@ -91,7 +91,7 @@ def build_analytics_footer_html(
     <div class="flex flex-col items-center justify-between gap-3 rounded-2xl border border-indigo-500/20 bg-slate-900/60 px-5 py-4 text-xs text-slate-300 sm:flex-row">
       <span>{fb_prompt}</span>
       <div class="flex flex-wrap items-center gap-3">
-        <a href="https://github.com/domstijn/friction-killer-suite/issues/new?title={issue_title}&amp;body={issue_body}" target="_blank" rel="noopener noreferrer" data-fk-cta="feedback" class="rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 font-semibold text-indigo-200 hover:bg-indigo-500/25">{fb_cta}</a>
+        <a href="https://github.com/domstijn/zeroupload-tools/issues/new?title={issue_title}&amp;body={issue_body}" target="_blank" rel="noopener noreferrer" data-fk-cta="feedback" class="rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 font-semibold text-indigo-200 hover:bg-indigo-500/25">{fb_cta}</a>
         <a href="mailto:dom.stijn99@gmail.com?subject={mail_subj}" data-fk-cta="feedback" class="text-slate-400 underline hover:text-white">{fb_mail}</a>
       </div>
     </div>
@@ -182,7 +182,7 @@ LEGAL_FOOTER_HTML = """  <section id="policies" class="mx-auto max-w-5xl px-6 pb
           <h3 class="font-semibold text-slate-200">Support &amp; Contact</h3>
           <p class="mt-1">Operated by Stijn Dom (@domstijn).</p>
           <p class="mt-1">Email: <a href="mailto:dom.stijn99@gmail.com" class="text-indigo-300 underline">dom.stijn99@gmail.com</a></p>
-          <p class="mt-1">Issues: <a href="https://github.com/domstijn/friction-killer-suite/issues" class="text-indigo-300 underline">GitHub Support Tracker</a></p>
+          <p class="mt-1">Issues: <a href="https://github.com/domstijn/zeroupload-tools/issues" class="text-indigo-300 underline">GitHub Support Tracker</a></p>
         </div>
         <div>
           <h3 class="font-semibold text-slate-200">14-Day Refund Policy</h3>
@@ -203,7 +203,7 @@ LEGAL_FOOTER_DE_HTML = """  <section id="policies" class="mx-auto max-w-5xl px-6
           <h3 class="font-semibold text-slate-200">Support &amp; Kontakt</h3>
           <p class="mt-1">Betrieben von Stijn Dom (@domstijn).</p>
           <p class="mt-1">E-Mail: <a href="mailto:dom.stijn99@gmail.com" class="text-indigo-300 underline">dom.stijn99@gmail.com</a></p>
-          <p class="mt-1">Fehler &amp; Tickets: <a href="https://github.com/domstijn/friction-killer-suite/issues" class="text-indigo-300 underline">GitHub Support Tracker</a></p>
+          <p class="mt-1">Fehler &amp; Tickets: <a href="https://github.com/domstijn/zeroupload-tools/issues" class="text-indigo-300 underline">GitHub Support Tracker</a></p>
         </div>
         <div>
           <h3 class="font-semibold text-slate-200">14 Tage Geld-zurück-Garantie</h3>
@@ -236,7 +236,7 @@ def detect_summary(proj_dir: Path, opp: dict[str, Any] | None) -> str:
         for line in spec.read_text(encoding="utf-8", errors="replace").splitlines():
             if line.strip().startswith("- **10x Relief**:"):
                 return line.split(":", 2)[-1].strip()
-    return "Zero-backend friction-killer tool built for high-leverage daily workflows."
+    return "Zero-backend client-side utility built for high-leverage daily workflows."
 
 
 def collect_products(state: dict[str, Any], projects_dir: Path) -> list[dict[str, Any]]:
@@ -1406,7 +1406,7 @@ def render_hub_html(
         )
 
     cards_html = "\n".join(cards)
-    hub_title = f"Friction-Killer Suite — {len(products)} Zero-Backend Micro-Utilities & Web Apps"
+    hub_title = f"ZeroUpload Tools — {len(products)} Zero-Backend Micro-Utilities & Web Apps"
     hub_desc = (
         "Client-side micro-tools and zero-install web apps for ISO 20022 CAMT.053 & MT940 to QuickBooks .QBO / Xero / DATEV conversion, "
         "WooCommerce-to-Shopify variant metafield & 301 CSV migration, XRechnung/Peppol XML validation & DATEV export, Amazon Flat-File V2 settlement journals, "
@@ -1416,13 +1416,13 @@ def render_hub_html(
         title=hub_title,
         description=hub_desc,
         canonical_url=f"{SITE_BASE_URL}/",
-        app_name="Friction-Killer Suite",
+        app_name="ZeroUpload Tools",
         price_eur="49.00",
     )
     analytics_footer = (
         build_analytics_footer_html(
             "hub",
-            "Friction-Killer Suite",
+            "ZeroUpload Tools",
             load_analytics_config(),
             include_feedback_bar=False,
         )
@@ -1448,7 +1448,7 @@ def render_hub_html(
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
   <header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
-    <div class="text-lg font-bold tracking-tight text-white">Friction-Killer Suite</div>
+    <div class="text-lg font-bold tracking-tight text-white">ZeroUpload Tools</div>
     <nav class="flex flex-wrap items-center gap-4 text-sm text-slate-300">
       <a href="#playground" class="hover:text-white">Playground</a>
       <a href="{res_prefix}tools/index.html" class="hover:text-white">Free Calculators</a>
@@ -1491,7 +1491,7 @@ def render_hub_html(
       <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
         <div>
           <span class="rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-300">BEST VALUE · SAVE 83%</span>
-          <h2 class="mt-3 text-3xl font-extrabold text-white">All-Access Friction-Killer Bundle</h2>
+          <h2 class="mt-3 text-3xl font-extrabold text-white">All-Access ZeroUpload Bundle</h2>
           <p class="mt-2 max-w-xl text-sm text-slate-300">
             Unlock Pro licenses across all {len(products)} tools (BankFeedBridge, ShopMetaShift, EInvoiceLocal, AmzSettlementBridge, OssVatBridge, LemonExitBridge, StripePayoutBridge, WebflowAssetZip, LinearBridge, NotionGitExport, ExtProfileLock, ClaudeProfileSwitch &amp; NotionGuestBridge) with one single purchase (€350+ combined value).
           </p>
@@ -1510,7 +1510,7 @@ def render_hub_html(
 {LEGAL_FOOTER_HTML}
 
   <footer class="mx-auto max-w-6xl border-t border-slate-800 px-6 py-8 text-center text-xs text-slate-500">
-    Friction-Killer Suite by Stijn Dom (@domstijn) · <a href="https://github.com/domstijn/friction-killer-suite" class="text-slate-400 underline">GitHub</a> · <a href="mailto:dom.stijn99@gmail.com" class="text-slate-400 underline">dom.stijn99@gmail.com</a>
+    ZeroUpload Tools by Stijn Dom (@domstijn) · <a href="https://github.com/domstijn/zeroupload-tools" class="text-slate-400 underline">GitHub</a> · <a href="mailto:dom.stijn99@gmail.com" class="text-slate-400 underline">dom.stijn99@gmail.com</a>
   </footer>
 
   <script>
@@ -1633,8 +1633,8 @@ def render_product_page_for_docs(
         f"{feedback_html}"
         f"{LEGAL_FOOTER_HTML}\n"
         f'  <footer class="mx-auto max-w-5xl border-t border-slate-800 px-6 py-8 text-center text-xs text-slate-500">\n'
-        f'    {html.escape(product["short_title"])} (<code>{html.escape(slug)}</code>) — Friction-Killer Suite by Stijn Dom (@domstijn) · '
-        f'<a href="https://github.com/domstijn/friction-killer-suite/issues" class="underline">Support</a> · '
+        f'    {html.escape(product["short_title"])} (<code>{html.escape(slug)}</code>) — ZeroUpload Tools by Stijn Dom (@domstijn) · '
+        f'<a href="https://github.com/domstijn/zeroupload-tools/issues" class="underline">Support</a> · '
         f'<a href="mailto:dom.stijn99@gmail.com" class="underline">dom.stijn99@gmail.com</a> · 14-day refund policy\n'
         f"  </footer>"
     )
@@ -1761,17 +1761,17 @@ def render_success_html(products: list[dict[str, Any]], *, for_pages: bool = Tru
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thanks for purchasing! — Friction-Killer Suite</title>
+  <title>Thanks for purchasing! — ZeroUpload Tools</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased">
   <main class="mx-auto max-w-2xl px-6 py-16">
-    <a href="./index.html" class="text-xs font-medium text-indigo-300 hover:text-white">&larr; Back to Friction-Killer Suite</a>
+    <a href="./index.html" class="text-xs font-medium text-indigo-300 hover:text-white">&larr; Back to ZeroUpload Tools</a>
     <div class="mt-6 rounded-3xl border border-emerald-500/40 bg-slate-900/80 p-8">
       <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300">PAYMENT CONFIRMED</span>
       <h1 class="mt-4 text-3xl font-extrabold text-white">Thanks for purchasing!</h1>
       <p class="mt-2 text-sm text-slate-300">
-        Your Stripe Checkout Session ID below acts as your Pro License Key across all {len(products)} Friction-Killer tools (Browser Web Apps, Python <code>.whl</code> CLIs, Chrome extensions, and VS Code extension).
+        Your Stripe Checkout Session ID below acts as your Pro License Key across all {len(products)} ZeroUpload Tools (Browser Web Apps, Python <code>.whl</code> CLIs, Chrome extensions, and VS Code extension).
       </p>
 
       <div id="auto-unlock-banner" class="mt-4 hidden rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-200">
@@ -1850,7 +1850,7 @@ def render_success_html(products: list[dict[str, Any]], *, for_pages: bool = Tru
             if (banner && bannerText && bannerLink) {{
               bannerText.textContent = "All " + Object.keys(STORAGE_KEYS).length + " Browser Web Apps Unlocked in this browser!";
               bannerLink.href = "./index.html";
-              bannerLink.textContent = "Open Friction-Killer Suite →";
+              bannerLink.textContent = "Open ZeroUpload Tools →";
               banner.classList.remove("hidden");
             }}
           }}
@@ -1872,7 +1872,7 @@ def render_success_html(products: list[dict[str, Any]], *, for_pages: bool = Tru
     document.getElementById("download-receipt-btn")?.addEventListener("click", () => {{
       const keyVal = sid || "PASTE_STRIPE_SESSION_ID";
       const txt = [
-        "FRICTION-KILLER SUITE — PRO LICENSE BACKUP RECEIPT",
+        "ZEROUPLOAD TOOLS — PRO LICENSE BACKUP RECEIPT",
         "==================================================",
         "License Key (Stripe Checkout Session ID): " + keyVal,
         "Product Scope: " + (slug || "All-Access Suite"),
@@ -1884,18 +1884,18 @@ def render_success_html(products: list[dict[str, Any]], *, for_pages: bool = Tru
         "3) Chrome Extensions: Paste key inside extension popup -> Activate.",
         "",
         "Support & VAT Invoice / 14-Day Refund Help: dom.stijn99@gmail.com",
-        "Storefront: https://domstijn.github.io/friction-killer-suite/"
+        "Storefront: https://domstijn.github.io/zeroupload-tools/"
       ].join("\\n");
       const blob = new Blob([txt], {{ type: "text/plain;charset=utf-8" }});
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "friction-killer-pro-license.txt";
+      a.download = "zeroupload-pro-license.txt";
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      statusEl.textContent = "Downloaded friction-killer-pro-license.txt backup file!";
+      statusEl.textContent = "Downloaded zeroupload-pro-license.txt backup file!";
     }});
   </script>
 </body>
@@ -1909,7 +1909,7 @@ def render_cancel_html() -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checkout canceled — Friction-Killer Suite</title>
+  <title>Checkout canceled — ZeroUpload Tools</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased">
@@ -1920,7 +1920,7 @@ def render_cancel_html() -> str:
         Not ready to purchase yet? No problem, we'll be here when you are! You can still download and use the Free Tier of every tool below.
       </p>
       <a href="./index.html" class="mt-6 inline-block rounded-xl bg-indigo-500 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-400">
-        Return to Friction-Killer Suite
+        Return to ZeroUpload Tools
       </a>
     </div>
   </main>
@@ -1961,7 +1961,7 @@ curl -X POST -is "http://localhost:4242/create-checkout-session" -d ""
 ```
 
 ## Step 3: Publish & Distribute
-1. **GitHub Pages Storefront (`docs/`)**: Push `main` so `https://domstijn.github.io/friction-killer-suite/` serves live product pages, `success.html` (auto-displays `?session_id=` Pro key), `cancel.html`, and direct `.zip` downloads.
+1. **GitHub Pages Storefront (`docs/`)**: Push `main` so `https://domstijn.github.io/zeroupload-tools/` serves live product pages, `success.html` (auto-displays `?session_id=` Pro key), `cancel.html`, and direct `.zip` downloads.
 2. **Marketplace Submissions**:
    - Upload `projects/notion-linear-prd-sync/dist/notion-linear-prd-sync-v0.1.0.zip` to the Chrome Web Store Developer Dashboard.
    - Package `projects/vscode-workspace-profile-config` for the VS Code Marketplace (`vsce package`).
@@ -2014,7 +2014,7 @@ def render_root_readme_md(products: list[dict[str, Any]], bundle_checkout_url: s
         )
     table_body = "\n".join(rows)
     cli_block = "\n".join(cli_installs)
-    return f"""# Friction-Killer Suite — {len(products)} Zero-Subscription Local Web Apps & CLIs
+    return f"""# ZeroUpload Tools — {len(products)} Zero-Subscription Local Web Apps & CLIs
 
 **100% browser-local, GDPR/GoBD-safe utilities** for **ISO 20022 CAMT.053 & MT940 to QuickBooks `.QBO` / Xero / DATEV**, **WooCommerce-to-Shopify Metafields & 301 Redirects**, **EU VAT OSS (`BZSt BOP` / `ROS XML`)**, **XRechnung / ZUGFeRD / Peppol XML to DATEV EXTF**, **Amazon Flat-File V2 & Stripe Payouts to Xero / QuickBooks**, **Lemon Squeezy shutdown migrations**, **Webflow CMS backups**, **Notion**, **Linear**, **Claude Code**, and **VS Code**. Zero server uploads, zero API OAuth lock-in, and zero recurring SaaS subscriptions.
 

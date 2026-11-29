@@ -30,4 +30,4 @@ Built for teams and developers tired of conflicting linters, formatters, and AI 
 - **Free Starter Tier**: Single-root `.vscode/workspace-lock.json` extension drift audit and local `.env` parsing.
 - **Pro Tier (€19 one-time or €49 All-Access Bundle)**: Automated `code --install-extension` / `--disable-extension` batch commands, `.code-workspace` `${env:VAR}` interpolation, and monorepo lockfile merging.
 
-Test interactively in your browser or get a Pro license key at [https://domstijn.github.io/friction-killer-suite/products/vscode-workspace-profile-config/](https://domstijn.github.io/friction-killer-suite/products/vscode-workspace-profile-config/).
+Test interactively in your browser or get a Pro license key at [https://domstijn.github.io/zeroupload-tools/products/vscode-workspace-profile-config/](https://domstijn.github.io/zeroupload-tools/products/vscode-workspace-profile-config/).

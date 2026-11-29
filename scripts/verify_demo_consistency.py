@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic cross-tab, sample-fixture & UI consistency verifier for all Friction-Killer demos."""
+"""Deterministic cross-tab, sample-fixture & UI consistency verifier for all ZeroUpload demos."""
 
 from __future__ import annotations
 
@@ -319,7 +319,7 @@ def verify_all() -> None:
 
     idx_txt = (DOCS_DIR / "index.html").read_text(encoding="utf-8")
     assert "Score " not in idx_txt, "Score leaked on docs/index.html"
-    assert "all 9 Friction" not in str(list(DOCS_DIR.rglob("*.html"))), "Stale 'all 9' count found"
+    assert "all 9 ZeroUpload" not in str(list(DOCS_DIR.rglob("*.html"))), "Stale 'all 9' count found"
     for p in DOCS_DIR.glob("products/*/index.html"):
         ptxt = p.read_text(encoding="utf-8")
         assert "all 9 " not in ptxt and "all 10 " not in ptxt and "all 11 " not in ptxt, f"Stale tool count in {p}"

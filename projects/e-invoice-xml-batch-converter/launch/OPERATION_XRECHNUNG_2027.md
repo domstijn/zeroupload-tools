@@ -6,10 +6,10 @@
 
 ## 1. Key URLs (Zero-CDN & Tracked)
 
-- **DE Landing Page (Zero-CDN):** `https://domstijn.github.io/friction-killer-suite/de/xrechnung-zugferd-konverter/`
-- **Live Browser App (Zero-CDN, Value-First Paywall):** `https://domstijn.github.io/friction-killer-suite/products/e-invoice-xml-batch-converter/`
-- **Air-Gapped 1-Line Embed Widget (0 Network Requests):** `https://domstijn.github.io/friction-killer-suite/embed/xrechnung-viewer/`
-- **2026 DevTools Privacy Benchmark (DE):** `https://domstijn.github.io/friction-killer-suite/tools/xrechnung-viewer-dsgvo-test-2026/`
+- **DE Landing Page (Zero-CDN):** `https://domstijn.github.io/zeroupload-tools/de/xrechnung-zugferd-konverter/`
+- **Live Browser App (Zero-CDN, Value-First Paywall):** `https://domstijn.github.io/zeroupload-tools/products/e-invoice-xml-batch-converter/`
+- **Air-Gapped 1-Line Embed Widget (0 Network Requests):** `https://domstijn.github.io/zeroupload-tools/embed/xrechnung-viewer/`
+- **2026 DevTools Privacy Benchmark (DE):** `https://domstijn.github.io/zeroupload-tools/tools/xrechnung-viewer-dsgvo-test-2026/`
 - **Chrome Web Store Companion Package:** `projects/einvoice-local-chrome-viewer/dist/einvoice-local-chrome-viewer-v1.0.0.zip` ([CWS_LISTING.md](file:///Users/stijndom/Documents/antigravity/joyful-newton/projects/einvoice-local-chrome-viewer/CWS_LISTING.md))
 
 ---
@@ -21,22 +21,22 @@
 1. **`Le-Space/belege#932`** — *The BU key by where the vendor sits: domestic, EU, third country*
    - **URL:** https://github.com/Le-Space/belege/issues/932
    - **Draft Reply (`?ref=src.gh-sniper`):**
-     > Deriving DATEV `BU-Schlüssel` purely from vendor country or PDF OCR breaks quickly on § 13b reverse-charge (`AE` → `BU 94 / 3123`), intra-EU acquisitions (`K` → `BU 91 / 3425` or `BU 92 / 3420`), and mixed 7%/19% hospitality invoices (`BU 8+9`). On structured UBL 2.1 / CII e-invoices, mapping line-level `BT-151` VAT category codes + percentages deterministically per bucket avoids collapsing mixed rates. If anyone wants a zero-upload browser reference or batch EXTF exporter implementing that exact mapping locally (with 100% free full-batch EN 16931 check + 2-row CSV preview, €29 Pro CLI/CSV), see EInvoiceLocal: https://domstijn.github.io/friction-killer-suite/de/xrechnung-zugferd-konverter/?ref=src.gh-sniper
+     > Deriving DATEV `BU-Schlüssel` purely from vendor country or PDF OCR breaks quickly on § 13b reverse-charge (`AE` → `BU 94 / 3123`), intra-EU acquisitions (`K` → `BU 91 / 3425` or `BU 92 / 3420`), and mixed 7%/19% hospitality invoices (`BU 8+9`). On structured UBL 2.1 / CII e-invoices, mapping line-level `BT-151` VAT category codes + percentages deterministically per bucket avoids collapsing mixed rates. If anyone wants a zero-upload browser reference or batch EXTF exporter implementing that exact mapping locally (with 100% free full-batch EN 16931 check + 2-row CSV preview, €29 Pro CLI/CSV), see EInvoiceLocal: https://domstijn.github.io/zeroupload-tools/de/xrechnung-zugferd-konverter/?ref=src.gh-sniper
 
 2. **`bitbetterde/paperless-ngx-erechnung#12`** — *Feature Request: Add multi layer eInvoice validation*
    - **URL:** https://github.com/bitbetterde/paperless-ngx-erechnung/issues/12
    - **Draft Reply (`?ref=src.gh-sniper`):**
-     > Two subtle traps when adding multi-layer Python EN 16931 checks without the Java KoSIT stack: (1) CII files often carry both `FC` (Steuernummer) and `VA` (USt-IdNr) inside multiple `<ram:SpecifiedTaxRegistration>` nodes, so filtering on `schemeID="VA"` prevents misreading German tax IDs; (2) UBL `<cac:TaxTotal>` can repeat in foreign accounting currency unless matched against `DocumentCurrencyCode`. If you need an offline browser/Python sidekick to cross-check UBL 2.1 + CII math (`BR-CO-10/14/15`) and preview DATEV `EXTF` rows locally (`0` XML bytes leave Chrome), feel free to test against EInvoiceLocal: https://domstijn.github.io/friction-killer-suite/products/e-invoice-xml-batch-converter/?ref=src.gh-sniper
+     > Two subtle traps when adding multi-layer Python EN 16931 checks without the Java KoSIT stack: (1) CII files often carry both `FC` (Steuernummer) and `VA` (USt-IdNr) inside multiple `<ram:SpecifiedTaxRegistration>` nodes, so filtering on `schemeID="VA"` prevents misreading German tax IDs; (2) UBL `<cac:TaxTotal>` can repeat in foreign accounting currency unless matched against `DocumentCurrencyCode`. If you need an offline browser/Python sidekick to cross-check UBL 2.1 + CII math (`BR-CO-10/14/15`) and preview DATEV `EXTF` rows locally (`0` XML bytes leave Chrome), feel free to test against EInvoiceLocal: https://domstijn.github.io/zeroupload-tools/products/e-invoice-xml-batch-converter/?ref=src.gh-sniper
 
 3. **`Stirling-Tools/Stirling-PDF#2025`** — *Generate a PDF file from a XRechnung XML file*
    - **URL:** https://github.com/Stirling-Tools/Stirling-PDF/issues/2025
    - **Draft Reply (`?ref=src.gh-sniper`):**
-     > Watch out for dual syntax drift when building XRechnung XML -> PDF in a single pass: incoming German B2B invoices arrive as UBL 2.1 (`Invoice` & `CreditNote`) AND UN/CEFACT CII (`CrossIndustryInvoice`), and pure XSLT often omits explicit `BR-CO-10` / `BR-CO-15` summation checks before rendering. For users needing an air-gapped zero-upload browser viewer or self-hostable `<iframe>` widget right now (0 CDNs, 0 cookies, 0 server uploads), we published an open embeddable viewer here: https://domstijn.github.io/friction-killer-suite/embed/xrechnung-viewer/?ref=src.gh-sniper
+     > Watch out for dual syntax drift when building XRechnung XML -> PDF in a single pass: incoming German B2B invoices arrive as UBL 2.1 (`Invoice` & `CreditNote`) AND UN/CEFACT CII (`CrossIndustryInvoice`), and pure XSLT often omits explicit `BR-CO-10` / `BR-CO-15` summation checks before rendering. For users needing an air-gapped zero-upload browser viewer or self-hostable `<iframe>` widget right now (0 CDNs, 0 cookies, 0 server uploads), we published an open embeddable viewer here: https://domstijn.github.io/zeroupload-tools/embed/xrechnung-viewer/?ref=src.gh-sniper
 
 4. **`ZUGFeRD/quba-viewer#194`** — *Quba Viewer 2.0.0 crashes on opening ZUGFeRD PDF*
    - **URL:** https://github.com/ZUGFeRD/quba-viewer/issues/194
    - **Draft Reply (`?ref=src.gh-sniper`):**
-     > As noted above, `LC_ALL=C` works around the JCEF `std::__facet_shims` locale crash on Linux. If anyone hits that runtime blocker urgently on a locked-down machine and just needs to inspect XRechnung UBL 2.1 / ZUGFeRD CII XMLs and print an A4 PDF without Java/Electron dependencies, our zero-upload browser viewer runs in memory with 0 network requests: https://domstijn.github.io/friction-killer-suite/embed/xrechnung-viewer/?ref=src.gh-sniper
+     > As noted above, `LC_ALL=C` works around the JCEF `std::__facet_shims` locale crash on Linux. If anyone hits that runtime blocker urgently on a locked-down machine and just needs to inspect XRechnung UBL 2.1 / ZUGFeRD CII XMLs and print an A4 PDF without Java/Electron dependencies, our zero-upload browser viewer runs in memory with 0 network requests: https://domstijn.github.io/zeroupload-tools/embed/xrechnung-viewer/?ref=src.gh-sniper
 
 5. **`kschulzeEcommerce/14-B2B-Angebotserstellung#16`** — *[CR][FA] Billbee-Rechnungs-XML, XRechnung und KoSIT-Validierung*
    - **URL:** https://github.com/kschulzeEcommerce/14-B2B-Angebotserstellung/issues/16
@@ -65,8 +65,8 @@
 > **Was uns bei allen 9 gefehlt hat:** Keiner der kostenlosen Viewer macht nach der Ansicht den Schritt in die Buchhaltung — also mehrere XRechnungen + ZUGFeRD-XMLs sauber in **DATEV EXTF (`;`-CSV mit SKR03 & BU-Schlüssel 9/8/94/91/0)** oder Xero/QuickBooks umzuwandeln, ohne Upload und ohne Monatsabo.
 >
 > Genau dafür haben wir:
-> 1. Den vollständigen DevTools-Protokoll-Test (inkl. Test-XML zum Selbernachprüfen): https://domstijn.github.io/friction-killer-suite/tools/xrechnung-viewer-dsgvo-test-2026/?ref=src.li-teardown
-> 2. Ein kostenloses, komplett luftdichtes 1-Zeilen-`<iframe>`-Widget für Kanzlei- & Steuer-Blogs (0 Uploads, 0 Cookies, 0 CDNs): https://domstijn.github.io/friction-killer-suite/embed/xrechnung-viewer/?ref=src.li-teardown
+> 1. Den vollständigen DevTools-Protokoll-Test (inkl. Test-XML zum Selbernachprüfen): https://domstijn.github.io/zeroupload-tools/tools/xrechnung-viewer-dsgvo-test-2026/?ref=src.li-teardown
+> 2. Ein kostenloses, komplett luftdichtes 1-Zeilen-`<iframe>`-Widget für Kanzlei- & Steuer-Blogs (0 Uploads, 0 Cookies, 0 CDNs): https://domstijn.github.io/zeroupload-tools/embed/xrechnung-viewer/?ref=src.li-teardown
 >
 > Welche E-Rechnungs-Hürde kostet bei Ihnen im Kanzleialltag gerade am meisten Zeit?
 
@@ -80,14 +80,14 @@
 > - **2/9** parsed locally in JS while loading third-party analytics beacons (`rechnungscanner.de`, `rechnungapp.de`).
 > - **4/9** processed strictly client-side with zero XML network traffic (`elster.de`, `belegviewer.de`, `xrechnungs.de`, `rechnungswaechter.de` pre-consent).
 >
-> Full reproducible network log + synthetic XML fixture: https://domstijn.github.io/friction-killer-suite/tools/xrechnung-viewer-dsgvo-test-2026/?ref=src.hn-teardown
+> Full reproducible network log + synthetic XML fixture: https://domstijn.github.io/zeroupload-tools/tools/xrechnung-viewer-dsgvo-test-2026/?ref=src.hn-teardown
 >
-> We also built an air-gapped zero-network `<iframe>` viewer (`0` CDNs, `0` telemetry) plus **EInvoiceLocal** (client-side UBL `Invoice`/`CreditNote` + CII `380`/`381` validator + DATEV EXTF / Xero / QuickBooks CSV batch exporter): https://domstijn.github.io/friction-killer-suite/products/e-invoice-xml-batch-converter/?ref=src.hn-teardown
+> We also built an air-gapped zero-network `<iframe>` viewer (`0` CDNs, `0` telemetry) plus **EInvoiceLocal** (client-side UBL `Invoice`/`CreditNote` + CII `380`/`381` validator + DATEV EXTF / Xero / QuickBooks CSV batch exporter): https://domstijn.github.io/zeroupload-tools/products/e-invoice-xml-batch-converter/?ref=src.hn-teardown
 
 ### C. *DATEV-Community* / Accounting Forum Discussion Post (DE, Non-Promotional Lead)
 > **Praxishinweis für Kanzleien: Netzwerkanalyse beim Online-Check von XRechnungen (AVV vs. Client-Side)**
 >
-> Wer Mandanten für die schnelle XML-Sichtprüfung auf kostenlose Online-Viewer verweist, sollte kurz im Netzwerk-Tab prüfen, ob die XML tatsächlich im Browser bleibt: Im Test vom 27.11.2026 übertragen 3 von 9 gängigen Tools die Datei per `POST` an externe Server (bei `xrechnung-online.de` z. B. für die serverseitige KoSIT-1.5.0-Validierung, bei `rechnex.de` und `sevdesk.de` über eigene API-Endpunkte). Rein lokal im Browser ohne XML-Upload arbeiten z. B. `elster.de/eportal/e-rechnung` (Saxon-JS), `belegviewer.de` oder unser komplett offline laufendes Einbettungs-Widget (`embed/xrechnung-viewer`). Vollständige Testtabelle inkl. Beispieldatei zum Nachstellen: https://domstijn.github.io/friction-killer-suite/tools/xrechnung-viewer-dsgvo-test-2026/?ref=src.datev-comm
+> Wer Mandanten für die schnelle XML-Sichtprüfung auf kostenlose Online-Viewer verweist, sollte kurz im Netzwerk-Tab prüfen, ob die XML tatsächlich im Browser bleibt: Im Test vom 27.11.2026 übertragen 3 von 9 gängigen Tools die Datei per `POST` an externe Server (bei `xrechnung-online.de` z. B. für die serverseitige KoSIT-1.5.0-Validierung, bei `rechnex.de` und `sevdesk.de` über eigene API-Endpunkte). Rein lokal im Browser ohne XML-Upload arbeiten z. B. `elster.de/eportal/e-rechnung` (Saxon-JS), `belegviewer.de` oder unser komplett offline laufendes Einbettungs-Widget (`embed/xrechnung-viewer`). Vollständige Testtabelle inkl. Beispieldatei zum Nachstellen: https://domstijn.github.io/zeroupload-tools/tools/xrechnung-viewer-dsgvo-test-2026/?ref=src.datev-comm
 
 ---
 
@@ -99,8 +99,8 @@
 > Hallo [Redaktion / Vorname Name],
 >
 > Ihren praxisnahen Beitrag zur E-Rechnungspflicht ([Artikel-URL einfügen]) verlinken wir bereits häufiger für KMU-Fragen — gerade vor dem 01.01.2027 suchen viele Leser direkt im Artikel nach einem schnellen XML-Viewer ohne Registrierung.
-> Wir haben ein komplett **luftdichtes 1-Zeilen-`<iframe>`-Widget** gebaut, das XRechnung (UBL) und ZUGFeRD (CII) zu 100 % im Browser-Speicher des Lesers darstellt — **0 Server-Uploads, 0 Cookies, 0 externe CDNs** (kein AVV nötig): `https://domstijn.github.io/friction-killer-suite/embed/xrechnung-viewer/?ref=src.partner`
-> Passend dazu haben wir heute 9 öffentliche XRechnung-Viewer im Chrome-Netzwerk-Tab getestet (`https://domstijn.github.io/friction-killer-suite/tools/xrechnung-viewer-dsgvo-test-2026/`). Falls das Widget als praktisches Extra für Ihre Leser interessant ist, sende ich Ihnen gern den fertigen HTML-Embed-Code.
+> Wir haben ein komplett **luftdichtes 1-Zeilen-`<iframe>`-Widget** gebaut, das XRechnung (UBL) und ZUGFeRD (CII) zu 100 % im Browser-Speicher des Lesers darstellt — **0 Server-Uploads, 0 Cookies, 0 externe CDNs** (kein AVV nötig): `https://domstijn.github.io/zeroupload-tools/embed/xrechnung-viewer/?ref=src.partner`
+> Passend dazu haben wir heute 9 öffentliche XRechnung-Viewer im Chrome-Netzwerk-Tab getestet (`https://domstijn.github.io/zeroupload-tools/tools/xrechnung-viewer-dsgvo-test-2026/`). Falls das Widget als praktisches Extra für Ihre Leser interessant ist, sende ich Ihnen gern den fertigen HTML-Embed-Code.
 >
 > Viele Grüße, Stijn Dom (`@domstijn`)
 

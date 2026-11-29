@@ -213,7 +213,7 @@ def upload_wheel_pypi(whl_path: Path, meta: dict[str, object], token: str, repo_
     for cls_entry in meta["classifiers"]:  # type: ignore[attr-defined]
         fields.append(("classifiers", str(cls_entry)))
 
-    boundary = f"----FrictionKillerPyPI{uuid.uuid4().hex}"
+    boundary = f"----ZeroUploadPyPI{uuid.uuid4().hex}"
     chunks: list[bytes] = []
     for k, v in fields:
         chunks.append(
@@ -242,7 +242,7 @@ def upload_wheel_pypi(whl_path: Path, meta: dict[str, object], token: str, repo_
         headers={
             "Authorization": f"Basic {auth_b64}",
             "Content-Type": f"multipart/form-data; boundary={boundary}",
-            "User-Agent": "FrictionKiller-PyPI-Publisher/1.0",
+            "User-Agent": "ZeroUpload-PyPI-Publisher/1.0",
         },
     )
     try:
@@ -279,7 +279,7 @@ def check_pypi_available(pkg_name: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate & upload Friction-Killer .whl CLIs to PyPI.")
+    parser = argparse.ArgumentParser(description="Validate & upload ZeroUpload .whl CLIs to PyPI.")
     parser.add_argument("--dry-run", action="store_true", help="Validate wheels & PyPI names without uploading")
     parser.add_argument("--test-pypi", action="store_true", help="Upload to TestPyPI instead of PyPI")
     parser.add_argument("--slug", action="append", default=[], help="Optional specific slug(s) to process")

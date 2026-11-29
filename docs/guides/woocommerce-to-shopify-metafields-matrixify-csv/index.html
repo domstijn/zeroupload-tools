@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WooCommerce to Shopify Migration: Fix &gt;3 Attributes, Orphan Variants, Metafields &amp; 301 Redirects | Friction-Killer Suite</title>
+  <title>WooCommerce to Shopify Migration: Fix &gt;3 Attributes, Orphan Variants, Metafields &amp; 301 Redirects | ZeroUpload Tools</title>
   <meta name="description" content="Native Shopify CSV breaks on WooCommerce variable children, &gt;3 product attributes, Yoast SEO metadata, GTINs, and old URLs. Convert locally in Chrome." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://domstijn.github.io/friction-killer-suite/guides/woocommerce-to-shopify-metafields-matrixify-csv/" />
-  <meta property="og:title" content="WooCommerce to Shopify Migration: Fix &gt;3 Attributes, Orphan Variants, Metafields &amp; 301 Redirects | Friction-Killer Suite" />
+  <link rel="canonical" href="https://domstijn.github.io/zeroupload-tools/guides/woocommerce-to-shopify-metafields-matrixify-csv/" />
+  <meta property="og:title" content="WooCommerce to Shopify Migration: Fix &gt;3 Attributes, Orphan Variants, Metafields &amp; 301 Redirects | ZeroUpload Tools" />
   <meta property="og:description" content="Native Shopify CSV breaks on WooCommerce variable children, &gt;3 product attributes, Yoast SEO metadata, GTINs, and old URLs. Convert locally in Chrome." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://domstijn.github.io/friction-killer-suite/guides/woocommerce-to-shopify-metafields-matrixify-csv/" />
+  <meta property="og:url" content="https://domstijn.github.io/zeroupload-tools/guides/woocommerce-to-shopify-metafields-matrixify-csv/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="WooCommerce to Shopify Migration: Fix &gt;3 Attributes, Orphan Variants, Metafields &amp; 301 Redirects | Friction-Killer Suite" />
+  <meta name="twitter:title" content="WooCommerce to Shopify Migration: Fix &gt;3 Attributes, Orphan Variants, Metafields &amp; 301 Redirects | ZeroUpload Tools" />
   <meta name="twitter:description" content="Native Shopify CSV breaks on WooCommerce variable children, &gt;3 product attributes, Yoast SEO metadata, GTINs, and old URLs. Convert locally in Chrome." />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Migrate WooCommerce CSVs to Shopify / Matrixify Without Orphaning Variants or Dropping Attributes 4+", "description": "Native Shopify CSV breaks on WooCommerce variable children, >3 product attributes, Yoast SEO metadata, GTINs, and old URLs. Convert locally in Chrome.", "step": [{"@type": "HowToStep", "position": 1, "text": "Export Products from WooCommerce -> Products -> Export (include custom meta)."}, {"@type": "HowToStep", "position": 2, "text": "Drop the CSV into ShopMetaShift locally in Chrome (up to 15 parent products free)."}, {"@type": "HowToStep", "position": 3, "text": "Download Matrixify MERGE CSV + Shopify 301 Redirects CSV—zero Cart2Cart Admin API keys required."}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why use ShopMetaShift instead of connecting a €200 migration app to live admin APIs?", "acceptedAnswer": {"@type": "Answer", "text": "Zero admin API credentials leave your store, no monthly recurring Matrixify fee needed for a one-time cutover, and you inspect every column before import."}}, {"@type": "Question", "name": "Are internal WordPress `_edit_lock` keys filtered out?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, ShopMetaShift strips noisy WordPress internal meta keys automatically."}}]}</script>
@@ -20,7 +20,7 @@
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
   <header class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-6 no-print">
-    <a href="../../index.html" class="text-base font-bold tracking-tight text-white hover:text-indigo-300">Friction-Killer Suite</a>
+    <a href="../../index.html" class="text-base font-bold tracking-tight text-white hover:text-indigo-300">ZeroUpload Tools</a>
     <nav class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300">
       <a href="../../index.html" class="hover:text-white">All Tools</a>
       <a href="../../tools/index.html" class="hover:text-white">Free Tools</a>
@@ -107,7 +107,7 @@ acme-lamp,Acme Lamp,Color,Black,Size,L,Material,Brass,60,ACME-BLK-L</pre>
           <h3 class="font-semibold text-slate-200">Support &amp; Contact</h3>
           <p class="mt-1">Operated by Stijn Dom (@domstijn).</p>
           <p class="mt-1">Email: <a href="mailto:dom.stijn99@gmail.com" class="text-indigo-300 underline">dom.stijn99@gmail.com</a></p>
-          <p class="mt-1">Issues: <a href="https://github.com/domstijn/friction-killer-suite/issues" class="text-indigo-300 underline">GitHub Support Tracker</a></p>
+          <p class="mt-1">Issues: <a href="https://github.com/domstijn/zeroupload-tools/issues" class="text-indigo-300 underline">GitHub Support Tracker</a></p>
         </div>
         <div>
           <h3 class="font-semibold text-slate-200">14-Day Refund Policy</h3>
@@ -121,14 +121,14 @@ acme-lamp,Acme Lamp,Color,Black,Size,L,Material,Brass,60,ACME-BLK-L</pre>
     </div>
   </section>
   <footer class="mx-auto max-w-5xl border-t border-slate-800 px-6 py-8 text-center text-xs text-slate-500 no-print">
-    Friction-Killer Suite by Stijn Dom (@domstijn) · 100% Local Browser Processing · <a href="../../sitemap.xml" class="underline">Sitemap</a> · <a href="../../llms.txt" class="underline">llms.txt</a> · <a href="mailto:dom.stijn99@gmail.com" class="underline">dom.stijn99@gmail.com</a>
+    ZeroUpload Tools by Stijn Dom (@domstijn) · 100% Local Browser Processing · <a href="../../sitemap.xml" class="underline">Sitemap</a> · <a href="../../llms.txt" class="underline">llms.txt</a> · <a href="mailto:dom.stijn99@gmail.com" class="underline">dom.stijn99@gmail.com</a>
   </footer>
 
   <section id="fk-feedback-bar" class="mx-auto max-w-5xl px-6 pb-6 no-print">
     <div class="flex flex-col items-center justify-between gap-3 rounded-2xl border border-indigo-500/20 bg-slate-900/60 px-5 py-4 text-xs text-slate-300 sm:flex-row">
       <span>Missing a bank, CSV format, or hit a snag with <strong>ShopMetaShift</strong>?</span>
       <div class="flex flex-wrap items-center gap-3">
-        <a href="https://github.com/domstijn/friction-killer-suite/issues/new?title=Feedback%3A+ShopMetaShift&amp;body=Product+slug%3A+guide_woocommerce_to_shopify_metafields_matrixify_csv%0AWhat+format%2C+bank%2C+or+step+did+not+work+as+expected%3F%0A" target="_blank" rel="noopener noreferrer" data-fk-cta="feedback" class="rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 font-semibold text-indigo-200 hover:bg-indigo-500/25">Missing a bank/format or hit a snag? Report it &rarr;</a>
+        <a href="https://github.com/domstijn/zeroupload-tools/issues/new?title=Feedback%3A+ShopMetaShift&amp;body=Product+slug%3A+guide_woocommerce_to_shopify_metafields_matrixify_csv%0AWhat+format%2C+bank%2C+or+step+did+not+work+as+expected%3F%0A" target="_blank" rel="noopener noreferrer" data-fk-cta="feedback" class="rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 font-semibold text-indigo-200 hover:bg-indigo-500/25">Missing a bank/format or hit a snag? Report it &rarr;</a>
         <a href="mailto:dom.stijn99@gmail.com?subject=Feedback%3A%20ShopMetaShift" data-fk-cta="feedback" class="text-slate-400 underline hover:text-white">Email Stijn</a>
       </div>
     </div>

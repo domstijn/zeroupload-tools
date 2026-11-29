@@ -8,8 +8,8 @@
   - Payment Link ID: `plink_1Ue006H2AcdDmQyRdQspnxtD`
   - Live Stripe Payment Link: https://buy.stripe.com/aFafZh2UA9ysf9mh006sw04
 - **All-Access Bundle (€49 one-time, `prod_VeW6IYwGyYJkPv`)**: https://buy.stripe.com/eVq3cvfHmcKEe5idNO6sw03
-- **Live Product Sales Page**: https://domstijn.github.io/friction-killer-suite/products/claude-profile-switcher/
-- **License Activation**: Customers receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/friction-killer-suite/success.html?session_id={CHECKOUT_SESSION_ID}&slug=claude-profile-switcher` and activate via `claude-profile-switch --activate cs_live_...` (validated against `/verify-license` with offline session-format fallback).
+- **Live Product Sales Page**: https://domstijn.github.io/zeroupload-tools/products/claude-profile-switcher/
+- **License Activation**: Customers receive their Stripe Checkout Session ID (`cs_live_...`) on `https://domstijn.github.io/zeroupload-tools/success.html?session_id={CHECKOUT_SESSION_ID}&slug=claude-profile-switcher` and activate via `claude-profile-switch --activate cs_live_...` (validated against `/verify-license` with offline session-format fallback).
 
 ## 2. Package Listing Draft (PyPI / Direct `.whl`)
 - **Title**: ClaudeProfileSwitch — Multi-Account, MCP Profile & Quota Guard for Claude Code
@@ -24,11 +24,11 @@ Reference the exact Stage 1 discovery issues:
 - Target Thread 3 (545 reactions — 5-hour session limit exhaustion): https://github.com/anthropics/claude-code/issues/38335
 
 **Reply Template**:
-> Until multi-account & per-repo MCP profile switching ships natively, I built a zero-dependency local Python CLI (`ClaudeProfileSwitch`) that snapshots isolated `~/.claude.json` + MCP configs, auto-switches via repo `.claude-profile` (with `${ENV_VAR}` injection so secrets stay out of git), and audits local JSONL session logs against your 5-hour quota window. Free tier handles 2 profiles + basic quota checks: https://domstijn.github.io/friction-killer-suite/products/claude-profile-switcher/
+> Until multi-account & per-repo MCP profile switching ships natively, I built a zero-dependency local Python CLI (`ClaudeProfileSwitch`) that snapshots isolated `~/.claude.json` + MCP configs, auto-switches via repo `.claude-profile` (with `${ENV_VAR}` injection so secrets stay out of git), and audits local JSONL session logs against your 5-hour quota window. Free tier handles 2 profiles + basic quota checks: https://domstijn.github.io/zeroupload-tools/products/claude-profile-switcher/
 
 ## 4. Launch Post Copy (r/ClaudeAI / r/ClaudeCode / X)
 - **Title**: Built a zero-dependency CLI to switch Claude Code/MCP profiles per project & monitor 5-hour JSONL quota burn
 - **Body**:
   - Tired of re-authenticating across work/personal Claude accounts (#18435, #27302) and hitting sudden 5-hour session caps (#38335) without warning.
   - ClaudeProfileSwitch snapshots isolated account + `claude_desktop_config.json` bundles locally, injects `${ENV_VAR}` MCP secrets on `auto-switch`, and calculates rolling 5-hour token burn from `.jsonl` transcripts.
-  - Free starter tier gives 2 saved profiles + basic quota usage; €24 one-time Pro key (or €49 All-Access Bundle) unlocks unlimited client profiles, `.claude-profile` auto-switching, and CSV burn reports: https://domstijn.github.io/friction-killer-suite/products/claude-profile-switcher/
+  - Free starter tier gives 2 saved profiles + basic quota usage; €24 one-time Pro key (or €49 All-Access Bundle) unlocks unlimited client profiles, `.claude-profile` auto-switching, and CSV burn reports: https://domstijn.github.io/zeroupload-tools/products/claude-profile-switcher/

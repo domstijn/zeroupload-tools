@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: friction-killer-stripe-server
+    name: zeroupload-stripe-server
     runtime: docker
     plan: free
     healthCheckPath: /health

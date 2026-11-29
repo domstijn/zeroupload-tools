@@ -27,7 +27,7 @@ CONFIGURE_CHECKOUT_SCRIPT = REPO_ROOT / "scripts" / "configure_checkout.py"
 STRIPE_API_BASE = "https://api.stripe.com/v1"
 STRIPE_API_VERSION = "2025-03-31.basil"
 DEFAULT_TAX_CODE = "txcd_10103000"
-DEFAULT_SITE_URL = "https://domstijn.github.io/friction-killer-suite"
+DEFAULT_SITE_URL = "https://domstijn.github.io/zeroupload-tools"
 
 DEFAULT_CATALOG_ITEMS = [
     {
@@ -104,7 +104,7 @@ DEFAULT_CATALOG_ITEMS = [
     },
     {
         "slug": "all-access-bundle",
-        "name": "All-Access Friction-Killer Bundle",
+        "name": "All-Access ZeroUpload Bundle",
         "description": "Pro licenses for LinearBridge, NotionGitExport, and ExtProfileLock.",
         "unit_amount": 4900,
         "currency": "eur",

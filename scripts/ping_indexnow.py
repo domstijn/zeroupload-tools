@@ -13,7 +13,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DOCS_DIR = REPO_ROOT / "docs"
-SITE_BASE_URL = "https://domstijn.github.io/friction-killer-suite"
+SITE_BASE_URL = "https://domstijn.github.io/zeroupload-tools"
 SITE_HOST = "domstijn.github.io"
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 
@@ -46,7 +46,7 @@ def load_sitemap_urls(sitemap_path: Path) -> list[str]:
 
 def verify_live_key(key_url: str, expected_key: str) -> None:
     """Confirm the key file is live over HTTPS before pinging IndexNow."""
-    req = urllib.request.Request(key_url, headers={"User-Agent": "FrictionKiller-IndexNow/1.0"})
+    req = urllib.request.Request(key_url, headers={"User-Agent": "ZeroUploadTools-IndexNow/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             status = resp.status
@@ -69,7 +69,7 @@ def submit_indexnow(payload: dict[str, object], endpoint: str = INDEXNOW_ENDPOIN
         method="POST",
         headers={
             "Content-Type": "application/json; charset=utf-8",
-            "User-Agent": "FrictionKiller-IndexNow/1.0",
+            "User-Agent": "ZeroUploadTools-IndexNow/1.0",
         },
     )
     try:
