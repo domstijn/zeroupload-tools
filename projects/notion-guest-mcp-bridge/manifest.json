@@ -1,14 +1,18 @@
 {
   "manifest_version": 3,
   "name": "NotionGuestBridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turn guest-accessible client Notion pages and tables into clean Claude and Cursor context packs in one click.",
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab",
+    "scripting"
   ],
   "host_permissions": [
     "https://www.notion.so/*",
-    "https://notion.so/*"
+    "https://notion.so/*",
+    "https://*.notion.so/*",
+    "https://*.notion.site/*"
   ],
   "action": {
     "default_popup": "src/popup.html",
@@ -25,7 +29,9 @@
     {
       "matches": [
         "https://www.notion.so/*",
-        "https://notion.so/*"
+        "https://notion.so/*",
+        "https://*.notion.so/*",
+        "https://*.notion.site/*"
       ],
       "js": [
         "src/content.js"

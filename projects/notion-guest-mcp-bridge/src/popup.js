@@ -23,18 +23,48 @@ async function refreshTierBadge() {
   }
 }
 
-function withActiveNotionPage(callback) {
-  if (!chrome?.tabs?.query) return;
-  chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
-    if (!tab?.id) return setStatus("No active Notion tab found.");
-    chrome.tabs.sendMessage(tab.id, { type: "EXTRACT_GUEST_PAGE" }, (page) => {
-      if (chrome.runtime.lastError || !page?.blocks) {
-        setStatus("Open a Notion page you have guest access to.");
+function sendExtractMessage(tabId) {
+  return new Promise((resolve) => {
+    chrome.tabs.sendMessage(tabId, { type: "EXTRACT_GUEST_PAGE" }, (page) => {
+      if (chrome.runtime.lastError || !Array.isArray(page?.blocks)) {
+        resolve(null);
         return;
       }
-      callback(page);
+      resolve(page);
     });
   });
+}
+
+function isRestrictedBrowserUrl(url = "") {
+  return /^(?:chrome|chrome-extension|edge|about):/i.test(url) ||
+    /^https:\/\/(?:chrome\.google\.com|chromewebstore\.google\.com)\/webstore/i.test(url);
+}
+
+async function withActiveNotionPage(callback) {
+  if (!chrome?.tabs?.query) return;
+  const [tab] = await new Promise((resolve) => {
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => resolve(tabs || []));
+  });
+  if (!tab?.id) return setStatus("No active browser tab found.");
+  if (isRestrictedBrowserUrl(tab.url || "")) {
+    return setStatus("Switch to an open Notion tab (notion.so or *.notion.site) first.");
+  }
+
+  let page = await sendExtractMessage(tab.id);
+  if (!page && chrome?.scripting?.executeScript) {
+    try {
+      await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["src/content.js"] });
+      page = await sendExtractMessage(tab.id);
+    } catch {
+      // Tab origin blocked or not yet loaded; fall through to actionable guidance.
+    }
+  }
+
+  if (!Array.isArray(page?.blocks)) {
+    setStatus("Could not attach to this tab. Open a Notion page (notion.so or *.notion.site), refresh it once, and try again.");
+    return;
+  }
+  callback(page);
 }
 
 document.getElementById("extract-btn")?.addEventListener("click", () => {

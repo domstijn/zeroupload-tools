@@ -3,7 +3,7 @@
  */
 
 (() => {
-  if (typeof document === "undefined" || document.getElementById("notionguestbridge-bar")) return;
+  if (typeof document === "undefined" || !document.body || document.getElementById("notionguestbridge-bar")) return;
 
   function cleanText(el) {
     return (el?.innerText || el?.textContent || "").replace(/\s+/g, " ").trim();
@@ -86,11 +86,43 @@
       }
     }
 
+    const tables = extractTablesFromDom();
+    if (blocks.length === 0 && tables.length === 0) {
+      const container = document.querySelector(".notion-page-content, main, [role='main'], article");
+      if (container) {
+        const barEl = document.getElementById("notionguestbridge-bar");
+        const prevDisplay = barEl ? barEl.style.display : "";
+        if (barEl) barEl.style.display = "none";
+        let rawText = "";
+        try {
+          rawText = container.innerText || container.textContent || "";
+        } finally {
+          if (barEl) barEl.style.display = prevDisplay;
+        }
+        const seen = new Set();
+        for (const rawLine of rawText.split(/\r?\n/)) {
+          const text = rawLine.replace(/\s+/g, " ").trim();
+          if (
+            !text ||
+            text === pageTitle ||
+            text === "Pack Guest Page" ||
+            text === "+ Queue Page (Pro)" ||
+            seen.has(text)
+          ) {
+            continue;
+          }
+          seen.add(text);
+          blocks.push({ type: "paragraph", text });
+          if (blocks.length >= 500) break;
+        }
+      }
+    }
+
     return {
       title: pageTitle,
       url: typeof location !== "undefined" ? location.href : "",
       blocks,
-      tables: extractTablesFromDom(),
+      tables,
     };
   }
 

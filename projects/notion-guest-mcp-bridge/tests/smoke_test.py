@@ -8,9 +8,13 @@ def test_manifest_and_files():
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["manifest_version"] == 3
     assert manifest["name"] == "NotionGuestBridge"
-    assert "storage" in manifest["permissions"]
-    assert "scripting" not in manifest["permissions"]
-    assert "https://www.notion.so/*" in manifest["host_permissions"]
+    assert manifest["version"] == "0.1.1"
+    for perm in ("storage", "activeTab", "scripting"):
+        assert perm in manifest["permissions"], f"Missing permission {perm}"
+    cs_matches = manifest["content_scripts"][0]["matches"]
+    for pattern in ("https://www.notion.so/*", "https://*.notion.so/*", "https://*.notion.site/*"):
+        assert pattern in manifest["host_permissions"], f"Missing host_permission {pattern}"
+        assert pattern in cs_matches, f"Missing content_script match {pattern}"
     for rel in (
         "src/icon128.png",
         "src/license_client.js",
@@ -21,6 +25,13 @@ def test_manifest_and_files():
         "src/popup.js",
     ):
         assert (root / rel).exists(), f"Missing {rel}"
+
+    popup_js = (root / "src" / "popup.js").read_text(encoding="utf-8")
+    assert "chrome.scripting.executeScript" in popup_js
+    assert "Open a Notion page you have guest access to." not in popup_js
+
+    content_js = (root / "src" / "content.js").read_text(encoding="utf-8")
+    assert ".notion-page-content" in content_js
 
 
 def test_js_guest_extractor_and_stripe_gate():
