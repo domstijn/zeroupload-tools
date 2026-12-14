@@ -1,0 +1,4 @@
+anon_emp_id;degree_level;degree_domain;belspo_project_filed_before_work;rd_hours;non_rd_worked_hours;statutory_paid_leave_hours;total_bv_withheld_eur;fiscaal_voluntariaat_eur;excluded_remuneration_bv_eur;current_claimed_exemption_eur
+EMP-01;phd;wetenschappen;true;152,00;0,00;8,00;2900,00;150,00;0,00;2200,00
+EMP-02;master;toegepaste_wetenschappen;true;120,00;30,00;10,00;3825,00;0,00;200,00;2320,00
+EMP-03;prof_bachelor;handelswetenschappen_informatica;true;160,00;0,00;0,00;2000,00;0,00;0,00;1130,00
