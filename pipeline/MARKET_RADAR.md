@@ -87,3 +87,60 @@
 - **Lemon Squeezy Shutdown (Nov 16, 2026 Cutoff / March 31, 2027 EOL):** *Active Tailwind* — Direct funnel synergy between Builder's active `LemonExitBridge` and Radar `#3` `OssVatBridge`.
 - **Shopify Scripts EOL (June 30, 2026) & Additional Scripts Deprecation (Aug 2026):** *Watchlist (Low Zero-Backend Fit)* — Requires Shopify Functions / Partner App OAuth rather than zero-backend static web apps.
 - **UK HMRC MTD for Income Tax (April 2026):** *Watchlist (API Gate)* — HMRC mandates recognized OAuth API bridging software + Fraud Prevention Headers for quarterly submissions, limiting standalone static CSV tools.
+
+---
+
+## Deep-Vertical Stage 1 Audit (2026-12-14)
+
+Following the machine-enforced 5-Layer Deep-Vertical Quality Protocol (Kaizen Cycle 17/18: no stateless converters, mandatory direct ecosystem/marketplace verification, mandatory primary statutory oracle, and `>=3` pre-build buyer pilot commitments before coding), 39 recurring Benelux/EU compliance and vertical-SaaS candidates were audited directly against live vendor pricing and native suites. **36 were killed as saturated/NO-GO**, leaving **3 verified `GO` survivors**:
+
+### Top 3 Verified `GO` Survivors
+
+| Rank | Slug & Product | Vertical / Region | Score | Verified Incumbent Gap | Recurring Pricing Wedge | Primary Statutory Oracle |
+| :---: | :--- | :--- | :---: | :--- | :--- | :--- |
+| **1** | `belspo-rd275-guard` (**BELSPOGuard**) | Belgian Art. 275/3 WIB 92 R&D Payroll Exemption | **87.75 GO** | `belsimple.be` is quote-only without BV math/Bachelor-cap/274.20 export; Clockify/TimeChimp/Odoo lack Belgian statutory logic; Big-4/Leyton charge 15–25% contingency (€10k–€50k/yr) | Free readiness/cap audit; Pro **€79–€199/mo** (vs. €10k–€50k/yr contingency fees) | Art. 275/3 WIB 92, Circs 2020/C/115 & 2022/C/56, Art. 1:24 WVV (50% Bachelor cap), BELSPO pre-notification spec, Programmawet 2027 (0.97 factor) |
+| **2** | `belgian-shift275-5-guard` (**PloegGuard**) | Belgian Art. 275/5 WIB 92 Shift-Bis & Construction BV Exemption | **83.75 GO** | Protime is quote-only enterprise WFM (€5k–€30k+/yr) tied to hardware; social secretariats pass audit liability to employers; SBEP/Fiabilis charge 15–25% contingency | Free 1-month Excel sanity audit; Pro **€99–€249/mo** | Art. 275/5 WIB 92 (incl. §5 works), Circulaire 2025/C/50 (10% tolerance & 4-step bis math), Law 12 May 2024, Programmawet 2027 (0.97 factor) |
+| **3** | `eu-ltsd-origin-ledger` (**OriginLedger**) | EU Preferential Origin & LTSD/LLE Portal + BOM Engine | **83.25 GO** | AEB, FORMAT-WUP, BEX GeneSys, MHP P-CALC, dbh, and SAP GTS are legacy German quote-only enterprise suites with multi-thousand-euro ERP projects | Free 5-SKU / 5-supplier check; Pro **€79–€199/mo** | Reg. (EU) 2015/2447 Art. 61–66 & Annexes 22-15 to 22-18, EU ROSA Rules of Origin, Revised PEM (Decision 1/2023), Reg. (EU) 2026/1183 |
+
+### Audited & Killed (NO-GO — Do Not Revisit)
+
+- **EU Regulations & Compliance Portals:**
+  1. **Belgian NIS2 / CCB CyFun:** `CYFORA` (€0 starter plan), `ResiPlan`, `Unicis.Tech`, `Easy Cyber Protection`, free CCB/Asphalia workbooks.
+  2. **EU CBAM Reporting:** `CbamTrack`, `CarbonAtlas` (€250/mo SME starter), `cbamguide.com`, `Prospeum`, `Formist`, `kolum.ai`.
+  3. **EU EUDR Deforestation:** `EUDRReady` (€103–€129/mo), `Trusty`, `IntegrityNext Starter`, `Meridia Verify`, free `EUDR Tools`.
+  4. **EU PPWR Annex VII/VIII DoC:** Entry DoC tools (€49–€300/mo), `PackIntelX`, `ppwrconformity.com` (€499+/yr).
+  5. **EU Pay Transparency (2023/970/EU):** `ainm.ai` (€149/mo self-serve), `Justparity`, `Figures.hr`, `Claritava`, plus native `AFAS` Profit 9 modules.
+  6. **EU Cyber Resilience Act (CRA):** `CRA-Portal.eu` (€125–€2,000 setup), `resiliencewp.com` (€0–€45/mo), `complair.eu` (€79–€149/mo), free `OSCRAT`.
+  7. **EU RED EN 18031 IoT Cybersecurity:** `RedComply`, `Certivo`, `Easynorm` (€200–€1,000/mo).
+  8. **EU DORA RoI xBRL-CSV:** `DoraPilot`, `Olive Octagon`, `Izzim` (€1k–€2k/yr), `doraxbrl.nl`, Atlassian apps.
+  9. **EU MDR EUDAMED XML / UDI-DI:** `EUDAPrep` (€549 sprint / €39–€349/mo `eudamate.eu`), `EudaMed.com` (€490/yr Starter), `tracekey`, `OpenRegulatory`.
+  10. **EU CLP / UFI / PCN Mixtures:** `Chemius` (Starter + €250/yr UFI/PCN add-on), `eQgest` (€125/mo), `EcoMundo` (€550/dossier), free ECHA IUCLID Cloud.
+  11. **EU Battery Passport (Feb 2027):** `Batteriepasswerk` (€0–€49/mo pilot, €79–€450/mo plans), `PassPer`, `TaktPass`, `OpenDPP`.
+  12. **Conflict Minerals CMRT / EMRT Rollups:** `CMRTHub` (free tier up to ~300 files, $900–$1,500/yr), `CDX`, `Certainty`.
+  13. **EASA SORA 2.5 Drone ConOps:** `SORAMATE` (£52.99–£74.99/mo), `DroneDeck`, `Stratomaps`.
+  14. **ADR 1000-Point Calculator:** Free `Special Cargo` & `Evofenedex` calculators, `ADR Tool`, `Boxlab`, `Cargoloader`, ERP native CMR support.
+  15. **ESPD / UEA Tender XML:** Free Dutch `TenderNed` UEA tool & Belgian BOSA e-Procurement/`MyTelemarc`, plus `TenderWolf` (€0–€79/mo).
+  16. **Intrastat OneGate / CBS XML:** Native `Exact`/`Odoo`/`AFAS`, plus `Supertax OneGate` (~€100+/yr Excel add-on).
+  17. **EU 1169/2011 / Nutri-Score Labeling:** `EasyEtiket` (free starter tier), `Recipok`, `Eclarion`, `Apicbase`, `PS in foodservice`.
+- **Benelux / Regional Deep Verticals & SaaS Marketplaces:**
+  18. **Belgian Inhoudingsplicht (30bis) Bulk Checker:** `checkplicht.be` starts at €9/mo with API; `onFact` and `AFAS` include it natively.
+  19. **Belgian VME Zelfbeheer:** `Syndic24` (€2/kavel), `VME Manager` (€6/kavel), `OpenVME` (€0–€13/kavel), `Syndic Yourself` (€8/kavel).
+  20. **Dutch Wet DBA ZZP Dossier:** `PLAN ZZP` (€0.49/ZZP'er/mo), `Lance Free`, `Yoobi`, free Rijksoverheid Webmodule.
+  21. **Belgian Peppol SML/SMP Monitor:** `Sorgera`, `Ademico`, `Peppol.Tools`, `PeppolStatus`, `webcode.be`.
+  22. **Flemish Real Estate Sale-Dossier Checklist:** `RealSmart` (CIB/ORIS — OVAM/VIP/eID integrated) + `Whise` Expert (€59–€89/user/mo pand-checklists) + `Omnicasa`.
+  23. **Belgian Construction Limosa / A1 / Checkin@Work Portal:** `Labourix`, `My Legal Docs`, `WorkAdministration`, `Vertuoza`/`Bouwflow`.
+  24. **Belgian Mobiliteitsbudget (KMO):** `Payflip`, `Mbrella`, `Olympus Mobility`, `Skipr`.
+  25. **Belgian ITAA Anti-Witwas (AML/KYC/UBO):** `AdminPulse` (€300/mo incl. 5 users/100 files + KBO/CAP), `FID-Manager`, `1stKYC`.
+  26. **Belgian Vorderingsstaat & Prijsherziening `I-2021`:** `Buildwise RevTool` (sector tool), `Bouwsoft`, `Tumlix`, `Bouwflow`.
+  27. **Benelux F-gassen / BRL 100 Logboek:** `R-flow` (€400/yr), `Climapulse`, `Climatools`, `Fikst`.
+  28. **Belgian Rental Indexation & EPC:** `Smovin` (€4–€10/unit/mo + free calculators), `Rentio`.
+  29. **Belgian BV Fiscal Optimization (VVPRbis / Liquidatiereserve / IPT):** `BeanCounter` (€20–€30/dossier/yr), `Silverfin`, `Kluwer`, `Dexxter`/`Accountable`.
+  30. **Belgian Meerwaardebelasting 2026 (DEGIRO / IBKR):** `MeerwaardeTool.be`, `MeerwaardeMeester.be`, `Meerwaardebelastingberekenen.be`.
+  31. **Belgian Opzegtermijn / Verbrekingsvergoeding:** Free official `opzegging.be` by Claeys & Engels.
+  32. **Belgian Successieplanning / Erfbelasting:** `Abbove` (ex-PaxFamilia), `Argeüs` (€690/yr), free `LawBase` / `Wikifin`.
+  33. **Dutch WBSO Time Tracking:** `TimeChimp` (€6–€12/user/mo), `TimeTick`, `Yoobi`, `WBSO.ai`, `Timi`.
+  34. **Benelux Cross-Border Telework (34-day / 49% A1):** `Frontalio` (€4–€10/user/mo), `BDO Teleworking Tool`.
+  35. **Bol.com -> Exact Online / Yuki OSS VAT Sync:** `Webwinkelfacturen.nl` (€80–€180/yr), `Staxxer` (free <=200 tx/mo, €69/mo above), `Combidesk`.
+  36. **Belgian VZW Accounting & Griffie:** `Assist Online` (€240–€300/yr flat all-in), `Odoo`.
+- **Previously Audited SaaS Ecosystem Kills (Baseline Filter):** `slack-connect-sla-guard` (Slack Marketplace), `linear-client-portal-lite` (Linear Integrations), `stripe-dispute-evidence-pack` (Stripe App Marketplace), Shopify Stocky PO replacements, Shopify EU EPR/GPSR apps, HubSpot Starter Stale Deal views, and Jira External Share apps.
+
