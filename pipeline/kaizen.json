@@ -184,6 +184,13 @@
       "friction_observed": "Unconventional B2B compliance tools gain zero traction from consumer UGC while 13 single English landing pages miss German DACH search intent, specific error-code queries (OL-222, BR-CO-10/15, BZSt GR->EL), bookmarkable free calculators, open test fixtures, AI search citations, and `?ref=` channel attribution; plus main-chat schedules risked blocking foreground turns.",
       "upgrade_applied": "Offloaded both scheduled tasks to dedicated `self` daemon subagents (`PyPI Cooldown Publisher Daemon` & `Daily Growth Scorecard Daemon`), built `scripts/build_growth_assets.py` generating native German `/de/` DACH pages, 20 Schema.org `HowTo`/`FAQPage` error-code guides (`/guides/`), 3 free zero-paywall calculators (`/tools/`), 6 anonymized test fixtures (`/samples/`), `/partners/` accountant hub, and `/llms.txt`+`llms-full.txt`; upgraded `scripts/build_portfolio.py` with `?ref=src.<channel>` attribution, `fk_ignore_telemetry` opt-out, cross-links, and downloadable `friction-killer-pro-license.txt` receipts; added trust/VAT/EU bank fixes to flagship landing pages, updated GitHub repo SEO metadata, and built `scripts/find_buyers.py` + `pipeline/UNCONVENTIONAL_GROWTH_PLAYBOOK.md` + 3 syndication articles.",
       "expected_impact": "Turns 14 static pages into a 40+-URL multi-entry B2B organic/GEO/referral acquisition engine with end-to-end channel attribution and clean unblocked foreground chat execution."
+    },
+    {
+      "cycle": 17,
+      "date": "2026-12-14",
+      "friction_observed": "Empirical ZeroUpload Tools validation (214 human page_views, 1 file_upload, 0 paid orders, 100% DACH editor 'free official tools exist' replies) proved stateless 1-off file/CSV/XML converters fail monetization due to free official utilities and AI DIY scripts.",
+      "upgrade_applied": "Enforced Stage 1 pivot policy banning stateless file converters in favor of recurring B2B operational workflow software (event-driven API/webhook integrations on paid-intent marketplaces like Slack App Directory, Linear Integrations, and Stripe App Marketplace) gated on >=3 pre-build real-buyer pilot confirmations before Stage 2.",
+      "expected_impact": "Eliminates zero-conversion converter builds by validating recurring willingness-to-pay directly with real B2B operators before writing MVP code."
     }
   ]
 }

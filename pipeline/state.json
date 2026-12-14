@@ -13,7 +13,7 @@
     "gumroad"
   ],
   "active_project": "camt053-mt940-qbo-xero-converter",
-  "current_stage": "COMPLETED",
+  "current_stage": "STAGE_1_DISCOVERY",
   "gates": {
     "gate_1_idea_and_spec_approved": true,
     "gate_2_launch_approved": true
@@ -331,6 +331,32 @@
       "updated_at": "2026-11-20T22:04:31+00:00"
     },
     {
+      "id": "slack-connect-sla-guard",
+      "title": "ConnectWatch: Flat-Fee ($39/mo) Slack Connect Unanswered-Message & SLA Watchdog",
+      "ecosystem": "slack-app",
+      "target_software": "Slack Connect",
+      "pain": "B2B agencies and SaaS teams (5-25 staff) drop paying client questions inside 10-50 shared Slack Connect channels, hurting renewals, while incumbents charge $79-$139+/seat/mo ($400-$1,400/mo).",
+      "solution": "Cloudflare Workers + D1 Slack Events API watchdog (flat $39/mo per workspace, unlimited seats): monitors is_ext_shared channels, pauses SLA timer automatically when internal staff replies, alerts #client-sla-alerts before business-hours SLA breach, and sends a weekly Client Response Health Digest.",
+      "existing_alternatives": "Pylon ($89-$139+/seat/mo + annual minimums), Thena ($79/seat/mo), Plain, Unthread, ClearFeed \u2014 all full per-seat helpdesks costing $400-$1,400/mo for a 10-person agency.",
+      "free_escape_hatch": "Slack Lists / Workflow Builder require manual ticket creation and lack automatic external-org sender detection, business-hours SLA countdowns, and auto-pause when waiting on the client.",
+      "buyer_persona": "b2b-operator",
+      "dimensions": {
+        "pain_severity": 8.5,
+        "willingness_to_pay": 8.5,
+        "existing_alternative_saturation": 8.0,
+        "diy_resistance": 8.5,
+        "solution_effectiveness": 9.0,
+        "build_speed": 8.5,
+        "distribution_clarity": 8.5,
+        "platform_safety": 8.5
+      },
+      "effectiveness_score": 86.75,
+      "commercial_potential_score": 83.75,
+      "score": 84.75,
+      "verdict": "GO",
+      "updated_at": "2026-12-14T16:59:54+00:00"
+    },
+    {
       "id": "linear-client-report-exporter",
       "title": "LinearClientReport: 1-Click White-Label Sprint & Project Status Report Exporter for Linear",
       "ecosystem": "browser-extension",
@@ -430,6 +456,32 @@
       "updated_at": "2026-11-22T08:13:24+00:00"
     },
     {
+      "id": "linear-client-portal-lite",
+      "title": "ClientLine: Flat-Fee ($39/mo) Branded Multi-Tenant Client Portal for Linear Agencies",
+      "ecosystem": "saas-addon",
+      "target_software": "Linear",
+      "pain": "Software studios love Linear internally, but Linear charges per-seat Business licenses ($16/user/mo) for external intake and lacks private per-client status portals, forcing 2-5 hrs/week of manual status emails.",
+      "solution": "OAuth-connected Linear portal layer (Cloudflare Workers + D1, flat $39/mo unlimited clients & staff): maps each Linear project/label to a magic-link branded portal with live filtered milestones, 1-click deliverable approval, and client request intake directly into Linear Triage.",
+      "existing_alternatives": "Vantage ($19-$59/seat/mo per-seat pricing), Feedvote (generic public voting roadmap, not private multi-tenant client portals), or abandoning Linear for ClickUp/Jira/SuiteDash.",
+      "free_escape_hatch": "Manual Friday status emails or duplicating Notion pages breaks real-time visibility and burns 2-5 hrs/week; sharing Linear directly exposes internal engineering backlogs or triggers per-seat fees.",
+      "buyer_persona": "b2b-operator",
+      "dimensions": {
+        "pain_severity": 8.0,
+        "willingness_to_pay": 8.5,
+        "existing_alternative_saturation": 7.5,
+        "diy_resistance": 8.5,
+        "solution_effectiveness": 8.5,
+        "build_speed": 8.0,
+        "distribution_clarity": 8.0,
+        "platform_safety": 8.5
+      },
+      "effectiveness_score": 83.75,
+      "commercial_potential_score": 80.5,
+      "score": 81.75,
+      "verdict": "GO",
+      "updated_at": "2026-12-14T16:59:54+00:00"
+    },
+    {
       "id": "vscode-workspace-profile-config",
       "title": "ExtProfileLock: Declarative .extensions.json & Env Sync for VS Code",
       "ecosystem": "ide-ai-plugin",
@@ -449,6 +501,32 @@
       "score": 80.5,
       "verdict": "GO",
       "updated_at": "2026-11-17T17:54:27+00:00"
+    },
+    {
+      "id": "stripe-dispute-evidence-pack",
+      "title": "DisputePack: Flat-Fee ($29/mo) Automated Stripe Chargeback Evidence Compiler (0% Revenue Cut)",
+      "ecosystem": "saas-addon",
+      "target_software": "Stripe",
+      "pain": "SaaS and digital merchants lose hours assembling Stripe dispute evidence under tight deadlines or pay Chargeflow ~25% of recovered funds plus alert fees on deterministic login/invoice evidence.",
+      "solution": "Stripe App / webhook compiler (Cloudflare Workers + D1, flat $29/mo, 0% revenue cut): listens for charge.dispute.created, pulls AVS/CVC, prior undisputed charges (Visa CE 3.0), invoices, and optional app usage logs, generates a reason-code-specific PDF packet in 15s, and uploads as a draft to Stripe Disputes API for 1-click approval.",
+      "existing_alternatives": "Chargeflow (~25% of recovered disputes + alert fees), boutique agencies, or Stripe native RDR/Verifi alerts (auto-refunds instead of fighting friendly fraud).",
+      "free_escape_hatch": "Stripe native dispute form requires 45-90 min of manual PDF assembly and CE 3.0 matching per dispute; DIY webhook scripts require maintaining Visa/Mastercard reason-code templates and PDF rendering.",
+      "buyer_persona": "commercial",
+      "dimensions": {
+        "pain_severity": 8.0,
+        "willingness_to_pay": 8.0,
+        "existing_alternative_saturation": 7.5,
+        "diy_resistance": 8.0,
+        "solution_effectiveness": 8.5,
+        "build_speed": 8.0,
+        "distribution_clarity": 8.0,
+        "platform_safety": 8.0
+      },
+      "effectiveness_score": 81.75,
+      "commercial_potential_score": 78.75,
+      "score": 79.75,
+      "verdict": "GO",
+      "updated_at": "2026-12-14T16:59:54+00:00"
     },
     {
       "id": "claude-project-sync",
@@ -663,7 +741,7 @@
       "title": "BankFeedBridge: Zero-Install ISO 20022 CAMT.053 XML & MT940 to QuickBooks (.QBO), Xero (.OFX/CSV) & DATEV Converter",
       "ecosystem": "saas-addon",
       "target_software": "ISO 20022 CAMT.053 & MT940 -> QuickBooks (.QBO), Xero (.OFX/CSV) & DATEV",
-      "status": "COMPLETED",
+      "status": "STAGE_1_DISCOVERY",
       "selected_at": "2026-11-23T18:45:13+00:00"
     }
   }
