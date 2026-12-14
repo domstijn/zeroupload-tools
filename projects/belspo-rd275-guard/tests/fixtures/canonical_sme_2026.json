@@ -1,0 +1,218 @@
+{
+  "company": {
+    "company_id": "BE0812345678",
+    "legal_name": "VlaamsCode Labs BV",
+    "fte_avg": "28",
+    "annual_turnover_eur": "4850000.00",
+    "balance_sheet_total_eur": "2100000.00",
+    "company_age_years": 6,
+    "is_yic_claimed": false,
+    "rd_cost_ratio": "0.18",
+    "region": "flanders"
+  },
+  "period_ym": "2026-03",
+  "projects": [
+    {
+      "project_id": "PRJ-ALPHA",
+      "title": "Zero-Latency Compiler Kernel",
+      "belspo_reference": "BELSPO-2026-00142",
+      "research_category": "experimental_development",
+      "submitted_at": "2026-01-01",
+      "start_date": "2026-01-02",
+      "expected_end_date": "2027-12-31"
+    },
+    {
+      "project_id": "PRJ-BETA",
+      "title": "Distributed Consensus Prototype",
+      "belspo_reference": "BELSPO-2026-00488",
+      "research_category": "industrial_research",
+      "submitted_at": "2026-03-16",
+      "start_date": "2026-03-01",
+      "expected_end_date": "2026-12-31"
+    }
+  ],
+  "employees": [
+    {
+      "employee_id": "EMP-PHD-01",
+      "full_name": "Dr. Sofie Peeters",
+      "address": "Korenmarkt 12, 9000 Gent",
+      "rrn": "82031500131",
+      "degree_level": "phd",
+      "degree_community": "flanders",
+      "degree_domain": "wetenschappen",
+      "degree_title": "Doctor in de Informatica",
+      "foreign_diploma": false,
+      "naric_verified": false,
+      "belspo_advice_ref": null
+    },
+    {
+      "employee_id": "EMP-MSC-02",
+      "full_name": "Ir. Bram Janssens",
+      "address": "Meir 44, 2000 Antwerpen",
+      "rrn": "88091200294",
+      "degree_level": "master",
+      "degree_community": "flanders",
+      "degree_domain": "toegepaste_wetenschappen",
+      "degree_title": "Master of Science in Engineering",
+      "foreign_diploma": false,
+      "naric_verified": false,
+      "belspo_advice_ref": null
+    },
+    {
+      "employee_id": "EMP-BAC-03",
+      "full_name": "Lukas De Smet",
+      "address": "Bondgenotenlaan 88, 3000 Leuven",
+      "rrn": "95061800438",
+      "degree_level": "prof_bachelor",
+      "degree_community": "flanders",
+      "degree_domain": "handelswetenschappen_informatica",
+      "degree_title": "Professionele Bachelor Toegepaste Informatica",
+      "foreign_diploma": false,
+      "naric_verified": false,
+      "belspo_advice_ref": null
+    },
+    {
+      "employee_id": "EMP-BAC-04",
+      "full_name": "Noor Vermeulen",
+      "address": "Steenstraat 19, 8000 Brugge",
+      "rrn": "01080900525",
+      "degree_level": "acad_bachelor",
+      "degree_community": "flanders",
+      "degree_domain": "industriele_wetenschappen_en_technologie",
+      "degree_title": "Academische Bachelor Industriële Wetenschappen",
+      "foreign_diploma": false,
+      "naric_verified": false,
+      "belspo_advice_ref": null
+    },
+    {
+      "employee_id": "EMP-ECON-05",
+      "full_name": "Karel Maes",
+      "address": "Martelarenlaan 5, 3500 Hasselt",
+      "rrn": "89011000618",
+      "degree_level": "master",
+      "degree_community": "flanders",
+      "degree_domain": "economie_algemeen",
+      "degree_title": "Master Toegepaste Economische Wetenschappen",
+      "foreign_diploma": false,
+      "naric_verified": false,
+      "belspo_advice_ref": null
+    }
+  ],
+  "payslips": [
+    {
+      "employee_id": "EMP-PHD-01",
+      "period_ym": "2026-03",
+      "gross_taxable_eur": "7600.00",
+      "total_bv_withheld_eur": "2900.00",
+      "fiscaal_voluntariaat_eur": "150.00",
+      "excluded_remuneration_bv_eur": "0.00"
+    },
+    {
+      "employee_id": "EMP-MSC-02",
+      "period_ym": "2026-03",
+      "gross_taxable_eur": "8900.00",
+      "total_bv_withheld_eur": "3825.00",
+      "fiscaal_voluntariaat_eur": "0.00",
+      "excluded_remuneration_bv_eur": "200.00"
+    },
+    {
+      "employee_id": "EMP-BAC-03",
+      "period_ym": "2026-03",
+      "gross_taxable_eur": "5400.00",
+      "total_bv_withheld_eur": "2000.00",
+      "fiscaal_voluntariaat_eur": "0.00",
+      "excluded_remuneration_bv_eur": "0.00"
+    },
+    {
+      "employee_id": "EMP-BAC-04",
+      "period_ym": "2026-03",
+      "gross_taxable_eur": "4300.00",
+      "total_bv_withheld_eur": "1500.00",
+      "fiscaal_voluntariaat_eur": "0.00",
+      "excluded_remuneration_bv_eur": "0.00"
+    },
+    {
+      "employee_id": "EMP-ECON-05",
+      "period_ym": "2026-03",
+      "gross_taxable_eur": "6100.00",
+      "total_bv_withheld_eur": "2500.00",
+      "fiscaal_voluntariaat_eur": "0.00",
+      "excluded_remuneration_bv_eur": "0.00"
+    }
+  ],
+  "timesheets": [
+    {
+      "entry_id": "TS-001",
+      "employee_id": "EMP-PHD-01",
+      "project_id": "PRJ-ALPHA",
+      "work_date": "2026-03-09",
+      "rd_hours": "160.00",
+      "non_rd_worked_hours": "0.00",
+      "statutory_paid_leave_hours": "0.00",
+      "evidence_ref": "GH-PR-401"
+    },
+    {
+      "entry_id": "TS-002",
+      "employee_id": "EMP-MSC-02",
+      "project_id": "PRJ-ALPHA",
+      "work_date": "2026-03-10",
+      "rd_hours": "120.00",
+      "non_rd_worked_hours": "0.00",
+      "statutory_paid_leave_hours": "0.00",
+      "evidence_ref": "GH-PR-402"
+    },
+    {
+      "entry_id": "TS-003",
+      "employee_id": "EMP-MSC-02",
+      "project_id": "PRJ-BETA",
+      "work_date": "2026-03-05",
+      "rd_hours": "30.00",
+      "non_rd_worked_hours": "0.00",
+      "statutory_paid_leave_hours": "0.00",
+      "evidence_ref": "JIRA-88"
+    },
+    {
+      "entry_id": "TS-004",
+      "employee_id": "EMP-BAC-03",
+      "project_id": "PRJ-ALPHA",
+      "work_date": "2026-03-11",
+      "rd_hours": "160.00",
+      "non_rd_worked_hours": "0.00",
+      "statutory_paid_leave_hours": "0.00",
+      "evidence_ref": "GH-PR-403"
+    },
+    {
+      "entry_id": "TS-005",
+      "employee_id": "EMP-BAC-04",
+      "project_id": "PRJ-ALPHA",
+      "work_date": "2026-03-12",
+      "rd_hours": "160.00",
+      "non_rd_worked_hours": "0.00",
+      "statutory_paid_leave_hours": "0.00",
+      "evidence_ref": "GH-PR-404"
+    },
+    {
+      "entry_id": "TS-006",
+      "employee_id": "EMP-ECON-05",
+      "project_id": "PRJ-ALPHA",
+      "work_date": "2026-03-13",
+      "rd_hours": "160.00",
+      "non_rd_worked_hours": "0.00",
+      "statutory_paid_leave_hours": "0.00",
+      "evidence_ref": "DOC-12"
+    }
+  ],
+  "expected": {
+    "is_small_company": true,
+    "bachelor_cap_rate": "0.50",
+    "master_phd_pool_eur": "4520.00",
+    "bachelor_cap_eur": "2260.00",
+    "programmawet_factor": "1.0000",
+    "total_net_exemption_eur": "6780.00",
+    "finprof_274_20": {
+      "32": "-2200.00",
+      "33": "-2320.00",
+      "34": "-2260.00"
+    }
+  }
+}

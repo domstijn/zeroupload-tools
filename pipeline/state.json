@@ -12,10 +12,10 @@
     "lemonsqueezy",
     "gumroad"
   ],
-  "active_project": null,
-  "current_stage": "STAGE_1_DISCOVERY",
+  "active_project": "belspo-rd275-guard",
+  "current_stage": "STAGE_2_VALIDATION",
   "gates": {
-    "gate_1_idea_and_spec_approved": false,
+    "gate_1_idea_and_spec_approved": true,
     "gate_2_launch_approved": false
   },
   "opportunities": [
@@ -836,6 +836,14 @@
       "target_software": "ISO 20022 CAMT.053 & MT940 -> QuickBooks (.QBO), Xero (.OFX/CSV) & DATEV",
       "status": "STAGE_1_DISCOVERY",
       "selected_at": "2026-11-23T18:45:13+00:00"
+    },
+    "belspo-rd275-guard": {
+      "id": "belspo-rd275-guard",
+      "title": "BELSPOGuard: Belgian Art. 275/3 WIB 92 (80% R&D BV Exemption) & BELSPO Audit-Proof Compliance Engine",
+      "ecosystem": "deep-vertical-saas",
+      "target_software": "Belgian Payroll (SD Worx / Acerta / Partena / Securex / Liantis) + BELSPO / Finprof 274.20",
+      "status": "STAGE_2_VALIDATION",
+      "selected_at": "2026-12-14T21:30:51+00:00"
     }
   }
 }

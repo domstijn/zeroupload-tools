@@ -1,0 +1,6 @@
+﻿entry_id;employee_id;rrn;project_id;work_date;rd_hours;non_rd_worked_hours;statutory_paid_leave_hours;evidence_ref
+TS-OK-1;EMP-1;82031500131;PRJ-1;2026-03-04;7,50;0,50;0;PR-100
+TS-BAD-RRN;EMP-2;82031500199;PRJ-1;2026-03-05;8,00;0;0;PR-101
+TS-NEG-HRS;EMP-3;88091200294;PRJ-1;2026-03-06;-2,5;8,0;0;PR-102
+TS-NO-PRJ;EMP-4;95061800438;;2026-03-07;4,0;4,0;0;PR-103
+TS-TRUNC;EMP-5;01080900525;PRJ-1;2026-03-08

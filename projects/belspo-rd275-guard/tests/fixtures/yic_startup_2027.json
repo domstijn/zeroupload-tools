@@ -1,0 +1,102 @@
+{
+  "company": {
+    "company_id": "BE0799887766",
+    "legal_name": "Leuven BioCompute SRL",
+    "fte_avg": "12",
+    "annual_turnover_eur": "1400000.00",
+    "balance_sheet_total_eur": "900000.00",
+    "company_age_years": 4,
+    "is_yic_claimed": true,
+    "rd_cost_ratio": "0.28",
+    "region": "flanders"
+  },
+  "period_ym": "2027-02",
+  "projects": [
+    {
+      "project_id": "PRJ-YIC-01",
+      "title": "Protein Folding Inference Engine",
+      "belspo_reference": "BELSPO-2027-00018",
+      "research_category": "fundamental_research",
+      "submitted_at": "2027-01-05",
+      "start_date": "2027-01-10",
+      "expected_end_date": "2028-06-30"
+    }
+  ],
+  "employees": [
+    {
+      "employee_id": "EMP-YIC-MSC",
+      "full_name": "Camille Laurent",
+      "address": "Avenue Louise 52, 1050 Bruxelles",
+      "rrn": "88091200294",
+      "degree_level": "master",
+      "degree_community": "french",
+      "degree_domain": "sciences",
+      "degree_title": "Master en Sciences Informatiques",
+      "foreign_diploma": false,
+      "naric_verified": false,
+      "belspo_advice_ref": null
+    },
+    {
+      "employee_id": "EMP-YIC-BAC",
+      "full_name": "Wouter Van Den Berg",
+      "address": "Diestsestraat 102, 3000 Leuven",
+      "rrn": "02041700866",
+      "degree_level": "prof_bachelor",
+      "degree_community": "flanders",
+      "degree_domain": "biotechniek",
+      "degree_title": "Professionele Bachelor Biotechniek",
+      "foreign_diploma": false,
+      "naric_verified": false,
+      "belspo_advice_ref": null
+    }
+  ],
+  "payslips": [
+    {
+      "employee_id": "EMP-YIC-MSC",
+      "period_ym": "2027-02",
+      "gross_taxable_eur": "5300.00",
+      "total_bv_withheld_eur": "1935.00",
+      "fiscaal_voluntariaat_eur": "0.00",
+      "excluded_remuneration_bv_eur": "0.00"
+    },
+    {
+      "employee_id": "EMP-YIC-BAC",
+      "period_ym": "2027-02",
+      "gross_taxable_eur": "4200.00",
+      "total_bv_withheld_eur": "1500.00",
+      "fiscaal_voluntariaat_eur": "0.00",
+      "excluded_remuneration_bv_eur": "0.00"
+    }
+  ],
+  "timesheets": [
+    {
+      "entry_id": "TS-YIC-01",
+      "employee_id": "EMP-YIC-MSC",
+      "project_id": "PRJ-YIC-01",
+      "work_date": "2027-02-09",
+      "rd_hours": "152.00",
+      "non_rd_worked_hours": "0.00",
+      "statutory_paid_leave_hours": "0.00",
+      "evidence_ref": "GIT-SHA-a91f"
+    },
+    {
+      "entry_id": "TS-YIC-02",
+      "employee_id": "EMP-YIC-BAC",
+      "project_id": "PRJ-YIC-01",
+      "work_date": "2027-02-10",
+      "rd_hours": "152.00",
+      "non_rd_worked_hours": "0.00",
+      "statutory_paid_leave_hours": "0.00",
+      "evidence_ref": "GIT-SHA-b82e"
+    }
+  ],
+  "expected": {
+    "yic_qualified": true,
+    "gross_80pct_total_eur": "2748.00",
+    "programmawet_factor": "0.9700",
+    "total_net_exemption_eur": "2665.56",
+    "finprof_274_20": {
+      "31": "-2665.56"
+    }
+  }
+}
