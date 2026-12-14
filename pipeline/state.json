@@ -12,11 +12,11 @@
     "lemonsqueezy",
     "gumroad"
   ],
-  "active_project": "camt053-mt940-qbo-xero-converter",
+  "active_project": null,
   "current_stage": "STAGE_1_DISCOVERY",
   "gates": {
-    "gate_1_idea_and_spec_approved": true,
-    "gate_2_launch_approved": true
+    "gate_1_idea_and_spec_approved": false,
+    "gate_2_launch_approved": false
   },
   "opportunities": [
     {
@@ -353,8 +353,9 @@
       "effectiveness_score": 86.75,
       "commercial_potential_score": 83.75,
       "score": 84.75,
-      "verdict": "GO",
-      "updated_at": "2026-12-14T16:59:54+00:00"
+      "verdict": "NO-GO (Killed by direct marketplace audit: Follow Up Bot / SLA Monitor / ConnectSLA / remindo)",
+      "updated_at": "2026-12-14T16:59:54+00:00",
+      "marketplace_audit": "slack.com/marketplace hosts Follow Up Bot (flat workspace), SLA Monitor ($15/ch/mo), ConnectSLA/SLA Guard, and remindo."
     },
     {
       "id": "linear-client-report-exporter",
@@ -478,8 +479,9 @@
       "effectiveness_score": 83.75,
       "commercial_potential_score": 80.5,
       "score": 81.75,
-      "verdict": "GO",
-      "updated_at": "2026-12-14T16:59:54+00:00"
+      "verdict": "NO-GO (Killed by direct marketplace audit: Lucidlane / Alignear / Productlane / Feedvote)",
+      "updated_at": "2026-12-14T16:59:54+00:00",
+      "marketplace_audit": "linear.app/integrations hosts Lucidlane, Alignear, Productlane, and Feedvote covering branded 2-way Linear client portals."
     },
     {
       "id": "vscode-workspace-profile-config",
@@ -525,8 +527,9 @@
       "effectiveness_score": 81.75,
       "commercial_potential_score": 78.75,
       "score": 79.75,
-      "verdict": "GO",
-      "updated_at": "2026-12-14T16:59:54+00:00"
+      "verdict": "NO-GO (Killed by direct marketplace audit: Parry / Chargeback / ChargebackSpecialist)",
+      "updated_at": "2026-12-14T16:59:54+00:00",
+      "marketplace_audit": "marketplace.stripe.com hosts Parry - Chargeback Evidence (in-dashboard reason codes, deadlines & evidence packets) + ChargebackSpecialist."
     },
     {
       "id": "claude-project-sync",

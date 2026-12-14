@@ -1,25 +1,38 @@
-# Friction-Killer Software & Plugin Factory
+# ZeroUpload Deep-Vertical Software Factory
 
-Mission: Discover high-friction pain points in existing software, evaluate effectiveness & commercial potential, build lean MVPs with zero-backend license-key monetization (Polar / Lemon Squeezy / Gumroad), and prepare complete launch & distribution kits.
+Mission: Build rock-solid, oracle-verified B2B & regional/vertical workflow software anchored in real buyer demand, deterministic TDD, independent adversarial QA, and shadow pilot verification.
 
 ## Token-Saving Rules (Strict)
 
 1. **Never dump raw payloads**: Never read raw HTML/API dumps into context. Run `python3 scripts/mine_signals.py` or filter CLI output first.
 2. **State first**: Start any pipeline turn with `python3 scripts/pipeline_ctl.py status` instead of reading full project histories.
 3. **One skill per stage**: Only read and load the `.agents/skills/stage-*` `SKILL.md` for the active stage.
-4. **Delegate heavy isolation**: Use `research` for broad read-only surveys or `browser` (`Model="flash"`) for UI verification when needed.
+4. **Delegate heavy isolation**: Use `research` for broad read-only surveys or `browser` (`Model="flash"`) for live DOM/UI checks.
 
-## Lean Gatekeeper Flow & Checkpoints
+## Mandatory 5-Layer Quality Protocol (Machine-Enforced)
 
-- **Stage 1 (`stage-1-pain-discovery`)**: Mine pain signals -> Score & rank via `scripts/score_opportunity.py --save` -> Pitch Top 3 with 1-paragraph specs -> **STOP at Gate 1** (`ask_question`) for user selection.
-- **Stage 2 (`stage-2-spec-and-architecture`)**: Lock choice (`pipeline_ctl.py select-idea`), scaffold (`scaffold_project.py`), write `projects/<slug>/SPEC.md` -> Proceed automatically to Stage 3 unless a blocker needs user input.
-- **Stage 3 (`stage-3-mvp-builder`)**: Implement MVP + zero-backend license gate (`license_client.js`/`.py`) -> Run deterministic tests -> Proceed automatically to Stage 4 once tests pass.
-- **Stage 4 (`stage-4-launch-and-monetize`)**: Customize `projects/<slug>/launch/landing.html` and `LAUNCH_KIT.md` -> Run `python3 scripts/ship_check.py --slug <slug> --package` -> **STOP at Gate 2** (`ask_question`) for final review, checkout IDs & publishing.
+No phase transition can bypass `scripts/quality_gate.py`, `scripts/score_opportunity.py`, `scripts/pipeline_ctl.py`, or `scripts/ship_check.py`:
 
-## Continuous Self-Improvement (10% Kaizen)
+1. **Layer 1 — Marketplace-First & Primary Domain Oracle (`STAGE_1_DISCOVERY`)**:
+   - Stateless 1-off converters (`--workflow-type stateless-converter`) trigger automatic `NO-GO`.
+   - Every candidate MUST pass a direct ecosystem app-store/marketplace audit (`--marketplace-audit`) and cite primary vendor docs, XSD/sandbox, or practitioner ground truth (`--oracle-source`) *before* Gate 1.
+2. **Layer 2 — Domain Contract & State-Machine Test Matrix (`STAGE_2_SPEC` / `STAGE_2_VALIDATION`)**:
+   - Complete `SPEC.md`, `DOMAIN_CONTRACT.md` (zero `[UNVERIFIED — NEEDS ORACLE]` tags remaining), and `TEST_MATRIX.md` (covering all 6 categories: `happy-path`, `boundary-math`, `malformed-input`, `state-recovery`, `security-injection`, `oracle-parity`), plus `>=3` real buyer pilot commitments in `PILOT_SHADOW_LOG.md`.
+3. **Layer 3 — Strict Red-Green TDD + Anti-Weakening Guard (`STAGE_3_BUILD`)**:
+   - Transition to `STAGE_3_BUILD` is **blocked** until `python3 scripts/quality_gate.py record-red-phase --slug <slug>` proves failing contract tests (`TC-001`..`TC-NNN`) and writes `.quality/contract_tests.lock.json`.
+   - Implementer may NOT remove `TC-xxx` IDs, reduce assertions, or alter locked contract tests without a documented entry in `TEST_AMENDMENT_LOG.md`. Requires seeded property tests + real `tests/fixtures/`.
+4. **Layer 4 — Independent Adversarial QA (`STAGE_4_LAUNCH`)**:
+   - Transition to `STAGE_4_LAUNCH` and `ship_check.py --package` are **blocked** until an independent auditor (`research` / `browser` subagent, never the implementer) completes `ADVERSARIAL_AUDIT.md` with live non-mock verification and `PASS (0 Critical / 0 High open)`.
+5. **Layer 5 — Pilot Shadow Runs & Self-Improvement Loop (`COMPLETED`)**:
+   - Marking `COMPLETED` is **blocked** until `PILOT_SHADOW_LOG.md` logs `>=2` `PASS` shadow/dry runs on real anonymized practitioner datasets with `Pilot Sign-Off: APPROVED`, plus a `pipeline/kaizen.json` entry.
 
-Reserve ~10% effort per cycle to remove workflow friction and raise ROI: inspect `pipeline/kaizen.json`, automate repeated manual checks into `scripts/`, and log upgrades in `pipeline/kaizen.json`.
+## Continuous Self-Improvement Contract (10% Kaizen)
+
+Every bug escaped into `ADVERSARIAL_AUDIT.md` or `PILOT_SHADOW_LOG.md` MUST generate all three:
+1. A permanent `REG-xxx` regression test inside `projects/<slug>/tests/`
+2. A structured cycle lesson inside `pipeline/kaizen.json`
+3. If systemic, a new automated enforcement rule in `scripts/quality_gate.py` verified by `tests/test_quality_gates.py`.
 
 ## Emergency Human-Input Trigger
 
-Immediately pause and call `ask_question` at any stage if you hit: paid API/account requirements, host-software ToS/legal ambiguity, or an irreversible external action.
+Immediately pause and call `ask_question` at any stage if you hit: unresolved `[UNVERIFIED — NEEDS ORACLE]` domain rules, missing practitioner sample fixtures, paid API/account requirements, host-software ToS/legal ambiguity, or an irreversible external action.

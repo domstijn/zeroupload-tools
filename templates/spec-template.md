@@ -19,11 +19,15 @@
 - **Pro Tier (License Key Gated)**: <Batch mode / advanced export / automation / unlimited usage>
 
 ## 4. Minimal Architecture & File Map
+- `DOMAIN_CONTRACT.md` — Primary oracles, state machine, invariants, zero unverified assumptions
+- `TEST_MATRIX.md` — Full `TC-xxx` matrix across all 6 mandatory categories before coding
+- `ADVERSARIAL_AUDIT.md` — Independent QA findings, live checks & `REG-xxx` regressions
+- `PILOT_SHADOW_LOG.md` — Pre-build buyer commitments + real practitioner shadow runs
 - `src/` — Core ZeroUpload logic + `license_client` integration
-- `tests/` — Deterministic unit/smoke tests covering core fix + Pro gate
+- `tests/` — Strict Red-Green TDD contract, property & regression tests (`tests/fixtures/` + `test_*.py`)
 - `launch/` — Landing page (`landing.html`) & distribution playbook (`LAUNCH_KIT.md`)
 
 ## 5. Verification Plan
-1. <Exact command to run unit/smoke tests>
-2. <Check free-tier behavior vs. valid/invalid license key mock>
-3. <Check packaged build / manifest validity>
+1. `python3 scripts/quality_gate.py check-contract --slug <SLUG>` & `record-red-phase` before writing `src/`
+2. `python3 scripts/quality_gate.py check-tdd --slug <SLUG>` & `check-audit --slug <SLUG>` before `STAGE_4_LAUNCH`
+3. `python3 scripts/ship_check.py --slug <SLUG> --package` & `check-pilot --slug <SLUG>` before `COMPLETED`

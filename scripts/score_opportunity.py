@@ -15,6 +15,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import pipeline_ctl  # noqa: E402
+import quality_gate  # noqa: E402
 
 WEIGHTS = {
     "pain_severity": 0.15,
@@ -65,6 +66,7 @@ def evaluate_idea(raw: dict[str, Any]) -> dict[str, Any]:
     cws_slot_available = bool(raw.get("cws_slot_available", False))
 
     kill_reasons: list[str] = []
+    kill_reasons.extend(quality_gate.validate_discovery_fields(raw))
     if str(raw.get("ecosystem") or "").strip() == "browser-extension" and not cws_slot_available:
         kill_reasons.append(
             "ecosystem='browser-extension' blocked while Chrome Web Store is at 2/2 extension quota "
@@ -107,6 +109,10 @@ def evaluate_idea(raw: dict[str, Any]) -> dict[str, Any]:
         "existing_alternatives": raw.get("existing_alternatives") or "",
         "free_escape_hatch": free_escape_hatch,
         "buyer_persona": buyer_persona,
+        "workflow_type": str(raw.get("workflow_type") or "recurring-workflow"),
+        "marketplace_audit": str(raw.get("marketplace_audit") or ""),
+        "oracle_source": str(raw.get("oracle_source") or ""),
+        "validation_plan": str(raw.get("validation_plan") or ""),
         "dimensions": dims,
         "effectiveness_score": effectiveness,
         "commercial_potential_score": commercial,
@@ -156,6 +162,27 @@ def main() -> int:
         action="store_true",
         default=False,
         help="Pass only when Chrome Web Store has an open extension slot (<2/2 or limit increase approved)",
+    )
+    parser.add_argument(
+        "--workflow-type",
+        default="recurring-workflow",
+        choices=["recurring-workflow", "stateless-converter", "dev-wrapper"],
+        help="Workflow category ('stateless-converter' triggers NO-GO)",
+    )
+    parser.add_argument(
+        "--marketplace-audit",
+        default="",
+        help="Direct ecosystem marketplace/app-store audit summary & URL (required)",
+    )
+    parser.add_argument(
+        "--oracle-source",
+        default="",
+        help="Primary domain oracle citation (official docs, XSD/sandbox, or practitioner sample)",
+    )
+    parser.add_argument(
+        "--validation-plan",
+        default="",
+        help="Pre-build buyer validation plan (>=3 pilot confirmations before coding)",
     )
     parser.add_argument("--pain-severity", type=float, help="1-10 score (weight 15%%)")
     parser.add_argument("--willingness-to-pay", type=float, help="1-10 score (weight 20%%)")
@@ -211,6 +238,10 @@ def main() -> int:
                 "free_escape_hatch": args.free_escape_hatch,
                 "buyer_persona": args.buyer_persona,
                 "cws_slot_available": args.cws_slot_available,
+                "workflow_type": args.workflow_type,
+                "marketplace_audit": args.marketplace_audit,
+                "oracle_source": args.oracle_source,
+                "validation_plan": args.validation_plan,
                 "pain_severity": args.pain_severity,
                 "willingness_to_pay": args.willingness_to_pay,
                 "existing_alternative_saturation": args.existing_alternative_saturation,

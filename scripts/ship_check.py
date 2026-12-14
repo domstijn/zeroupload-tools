@@ -18,6 +18,12 @@ import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import quality_gate  # noqa: E402
+
 DEFAULT_PROJECTS_DIR = REPO_ROOT / "projects"
 
 FORBIDDEN_PLACEHOLDERS = [
@@ -591,6 +597,9 @@ def verify_packaged_artifacts(proj_dir: Path, slug: str, artifacts: list[Path]) 
 def check_project(proj_dir: Path, args: argparse.Namespace) -> int:
     slug = proj_dir.name
     artifact_errors = check_artifacts(proj_dir)
+    if (proj_dir / "DOMAIN_CONTRACT.md").is_file():
+        artifact_errors.extend(quality_gate.check_tdd(proj_dir, run_suite=False))
+        artifact_errors.extend(quality_gate.check_audit(proj_dir))
     passed_tests, test_errors = run_tests(proj_dir)
     pkg_errors: list[str] = []
     packaged: list[Path] = []

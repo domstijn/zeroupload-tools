@@ -279,8 +279,16 @@ def scaffold_project(
     }
 
     render_template(TEMPLATES_DIR / "spec-template.md", proj_dir / "SPEC.md", replacements)
+    render_template(TEMPLATES_DIR / "domain-contract-template.md", proj_dir / "DOMAIN_CONTRACT.md", replacements)
+    render_template(TEMPLATES_DIR / "test-matrix-template.md", proj_dir / "TEST_MATRIX.md", replacements)
+    render_template(TEMPLATES_DIR / "adversarial-audit-template.md", proj_dir / "ADVERSARIAL_AUDIT.md", replacements)
+    render_template(TEMPLATES_DIR / "pilot-shadow-log-template.md", proj_dir / "PILOT_SHADOW_LOG.md", replacements)
     render_template(TEMPLATES_DIR / "landing-page" / "index.html", proj_dir / "launch" / "landing.html", replacements)
     render_template(TEMPLATES_DIR / "launch-kit-template.md", proj_dir / "launch" / "LAUNCH_KIT.md", replacements)
+
+    fixtures_dir = proj_dir / "tests" / "fixtures"
+    fixtures_dir.mkdir(parents=True, exist_ok=True)
+    (fixtures_dir / ".gitkeep").write_text("", encoding="utf-8")
 
     if ecosystem == "browser-extension":
         scaffold_browser_extension(proj_dir, slug, title, provider)
@@ -288,6 +296,28 @@ def scaffold_project(
         scaffold_ide_plugin(proj_dir, slug, title, provider)
     else:
         scaffold_python_project(proj_dir, slug, title, provider, ecosystem)
+
+    (proj_dir / "tests" / "test_contract.py").write_text(
+        '"""Strict Red-Green contract test stub covering TC-001..TC-006 (must fail before src/ implementation)."""\n\n'
+        'TC_IDS = ["TC-001", "TC-002", "TC-003", "TC-004", "TC-005", "TC-006"]\n\n'
+        'def test_contract_red_stub():\n'
+        '    raise NotImplementedError("Replace with real TC-001..TC-006 contract assertions before STAGE_3_BUILD")\n\n'
+        'if __name__ == "__main__":\n'
+        '    test_contract_red_stub()\n',
+        encoding="utf-8",
+    )
+    (proj_dir / "tests" / "test_properties.py").write_text(
+        '"""Seeded randomized property & invariant test stub (TC-002 / TC-005)."""\n\n'
+        'import random\n'
+        'PROPERTY_TEST_CASES = 100\n\n'
+        'def test_seeded_invariants():\n'
+        '    rng = random.Random(42)\n'
+        '    _ = rng.random()\n'
+        '    raise NotImplementedError("Implement mathematical & security invariant property checks")\n\n'
+        'if __name__ == "__main__":\n'
+        '    test_seeded_invariants()\n',
+        encoding="utf-8",
+    )
 
     return proj_dir
 

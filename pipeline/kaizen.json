@@ -191,6 +191,13 @@
       "friction_observed": "Empirical ZeroUpload Tools validation (214 human page_views, 1 file_upload, 0 paid orders, 100% DACH editor 'free official tools exist' replies) proved stateless 1-off file/CSV/XML converters fail monetization due to free official utilities and AI DIY scripts.",
       "upgrade_applied": "Enforced Stage 1 pivot policy banning stateless file converters in favor of recurring B2B operational workflow software (event-driven API/webhook integrations on paid-intent marketplaces like Slack App Directory, Linear Integrations, and Stripe App Marketplace) gated on >=3 pre-build real-buyer pilot confirmations before Stage 2.",
       "expected_impact": "Eliminates zero-conversion converter builds by validating recurring willingness-to-pay directly with real B2B operators before writing MVP code."
+    },
+    {
+      "cycle": 18,
+      "date": "2026-12-14",
+      "friction_observed": "Marketplace-naive pitching (ConnectWatch / ClientLine / DisputePack proposed before checking slack.com/marketplace, linear.app/integrations, marketplace.stripe.com) and NotionGuestBridge DOM/host-matching omissions showed prose guidelines alone are skipped under execution pressure.",
+      "upgrade_applied": "Built scripts/quality_gate.py + 4 mandatory templates (DOMAIN_CONTRACT.md, TEST_MATRIX.md, ADVERSARIAL_AUDIT.md, PILOT_SHADOW_LOG.md) wired directly into score_opportunity.py (Layer 1 marketplace/oracle/workflow kill switches), pipeline_ctl.py (blocking STAGE_3_BUILD without verified Red-phase lock, STAGE_4_LAUNCH without anti-weakening TDD + independent audit, COMPLETED without >=2 PASS shadow runs + Kaizen log), scaffold_project.py, ship_check.py, tests/test_quality_gates.py, and .githooks/pre-commit.",
+      "expected_impact": "Machine-enforces the 5-Layer Oracle-Grounded, Strict-TDD, Adversarial-QA, Pilot-Shadow, and Continuous-Kaizen protocol across every future product cycle with zero silent bypasses."
     }
   ]
 }

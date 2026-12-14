@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+staged=$(git diff --cached --name-only || true)
+if echo "$staged" | grep -qE '^(scripts/|templates/|\.agents/|AGENTS\.md|tests/)'; then
+  echo "[pre-commit] Running 5-Layer Quality Gate verification..."
+  python3 tests/test_quality_gates.py
+fi
