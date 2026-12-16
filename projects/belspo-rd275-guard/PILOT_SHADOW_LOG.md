@@ -5,22 +5,22 @@ Record real target buyers/operators contacted in Stage 2 before investing in ful
 
 | # | Company / Role (Anonymized) | Channel / Marketplace | Pain Confirmed? | Pilot Committed? | Notes |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| 1 | `IntelliProve (Gent — MedTech/CV SaaS, Co-Founder)` | Direct Email (`brecht.dhuyvetters@intelliprove.com`) | `Pending` | `No` | Wave 1 — Direct Co-Founder contact, UGent spin-off |
-| 2 | `Plutus Accountants & Advisors (Vlaanderen — ITAA SaaS)` | Email (`info@plutus.be`) + LinkedIn | `Pending` | `No` | Wave 1 — ITAA SaaS/startup specialists (portfolio multiplier) |
-| 3 | `Mon3aan (Aalst / Nazareth — Digital ITAA)` | Email (`info@mon3aan.be`) + LinkedIn | `Pending` | `No` | Wave 1 — Digital KMO fiscalists |
-| 4 | `CFS Accountants Leuven (Leuven Tech Hub — ITAA)` | Email (`leuven@cfsaccountants.be`) | `Pending` | `No` | Wave 1 — Leuven tech SME accountancy office |
-| 5 | `Fineko / PIA Group (Leuven/Hasselt/Genk — ITAA)` | Email (`info@fineko.be`) | `Pending` | `No` | Wave 1 — Flemish digital KMO accountancy group |
-| 6 | `OTIV (Gent — Autonomous Rail Robotics)` | Email (`hello@otiv.ai`) + LinkedIn CFO/CTO | `Pending` | `No` | Wave 2 — ~30-60 engineers, deep-tech R&D |
-| 7 | `Robovision (Gent — Industrial Vision AI SaaS)` | Email (`info@robovision.eu`) + LinkedIn CFO/CTO | `Pending` | `No` | Wave 2 — Gent AI/robotics engineering team |
-| 8 | `Byteflies (Antwerpen — MedTech Sensor R&D)` | Email (`hello@byteflies.com`) + LinkedIn Finance | `Pending` | `No` | Wave 2 — Biomedical + software engineering team |
-| 9 | `Aikido Security (Gent — Developer Security SaaS)` | Email (`hello@aikido.dev`) + LinkedIn Finance | `Pending` | `No` | Wave 2 — High-growth Gent software/security engineers |
-| 10 | `Swave Photonics (Leuven — imec Photonics Spin-off)` | Email (`hey@swave.io`, EN) + LinkedIn Finance | `Pending` | `No` | Wave 2 — Deep-tech imec spin-off |
-| 11 | `SOLiTHOR (Sint-Truiden/Leuven — imec Battery R&D)` | Email (`info@solithor.com`, EN) + LinkedIn Finance | `Pending` | `No` | Wave 2 — Solid-state battery R&D team |
-| 12 | `Mindspeller (Leuven — KU Leuven AI SaaS)` | Email (`contact@mindspeller.com`) + LinkedIn | `Pending` | `No` | Wave 2 — KU Leuven AI spin-off |
-| 13 | `Axiles Bionics (Brussels — VUB Robotics MedTech)` | Email (`info@axilesbionics.com`, EN) + LinkedIn | `Pending` | `No` | Wave 2 — VUB deep-tech robotics team |
-| 14 | `Aspect Analytics (Leuven — KU Leuven Bioinformatics)` | Web contact (`aspectanalytics.com`) + LinkedIn | `Pending` | `No` | Wave 2 — KU Leuven bioinformatics SaaS |
-| 15 | `PKF Bofidi Gent (Gent/Antwerpen/Brussel — ITAA)` | Email (`gent@pkfbofidi.com`) | `Pending` | `No` | Wave 3 — Regional mid-market KMO O&O advisors |
-| 16 | `Titeca Pro Accountants Gent (Gent/Roeselare — ITAA)` | Email (`kantoor.gent@titeca.be`) | `Pending` | `No` | Wave 3 — Regional Flemish ITAA accountancy group |
+| 1 | `IntelliProve (Gent — MedTech/CV SaaS, Co-Founder)` | Direct Email (`brecht.dhuyvetters@intelliprove.com`) | `Pending` | `No` | Sent 2026-12-16 — Wave 1 Direct Co-Founder contact, UGent spin-off |
+| 2 | `Plutus Accountants & Advisors (Vlaanderen — ITAA SaaS)` | Email (`info@plutus.be`) + LinkedIn | `Pending` | `No` | Sent 2026-12-16 — Wave 1 ITAA SaaS/startup specialists (portfolio multiplier) |
+| 3 | `Mon3aan (Aalst / Nazareth — Digital ITAA)` | Email (`info@mon3aan.be`) + LinkedIn | `Pending` | `No` | Sent 2026-12-16 — Wave 1 Digital KMO fiscalists |
+| 4 | `CFS Accountants Leuven (Leuven Tech Hub — ITAA)` | Email (`leuven@cfsaccountants.be`) | `Pending` | `No` | Sent 2026-12-16 — Wave 1 Leuven tech SME accountancy office |
+| 5 | `Fineko / PIA Group (Leuven/Hasselt/Genk — ITAA)` | Email (`info@fineko.be`) | `Pending` | `No` | Sent 2026-12-16 — Wave 1 Flemish digital KMO accountancy group |
+| 6 | `OTIV (Gent — Autonomous Rail Robotics)` | Email (`hello@otiv.ai`) + LinkedIn CFO/CTO | `Pending` | `No` | Sent 2026-12-16 — Wave 2 ~30-60 engineers, deep-tech R&D |
+| 7 | `Robovision (Gent — Industrial Vision AI SaaS)` | Email (`info@robovision.eu`) + LinkedIn CFO/CTO | `Pending` | `No` | Sent 2026-12-16 — Wave 2 Gent AI/robotics engineering team |
+| 8 | `Byteflies (Antwerpen — MedTech Sensor R&D)` | Email (`hello@byteflies.com`) + LinkedIn Finance | `Pending` | `No` | Sent 2026-12-16 — Wave 2 Biomedical + software engineering team |
+| 9 | `Aikido Security (Gent — Developer Security SaaS)` | Email (`hello@aikido.dev`) + LinkedIn Finance | `Pending` | `No` | Sent 2026-12-16 — Wave 2 High-growth Gent software/security engineers |
+| 10 | `Swave Photonics (Leuven — imec Spin-off)` | Email (`hey@swave.io`, EN) + LinkedIn Finance | `Pending` | `No` | Sent 2026-12-16 — Wave 2 Deep-tech imec spin-off (EN) |
+| 11 | `SOLiTHOR (Sint-Truiden/Leuven — imec Battery R&D)` | Email (`info@solithor.com`, EN) + LinkedIn Finance | `Pending` | `No` | Sent 2026-12-16 — Wave 2 Solid-state battery R&D team (EN) |
+| 12 | `Mindspeller (Leuven — KU Leuven AI SaaS)` | Email (`contact@mindspeller.com`) + LinkedIn | `Pending` | `No` | Sent 2026-12-16 — Wave 2 KU Leuven AI spin-off |
+| 13 | `Axiles Bionics (Brussels — VUB Robotics MedTech)` | Email (`info@axilesbionics.com`, EN) + LinkedIn | `Pending` | `No` | Sent 2026-12-16 — Wave 2 VUB deep-tech robotics team (EN) |
+| 14 | `Aspect Analytics (Leuven — KU Leuven Bioinformatics)` | Web contact (`aspectanalytics.com`) + LinkedIn | `Pending` | `No` | Not emailed (web-form/LinkedIn only) — Wave 2 KU Leuven bioinformatics SaaS |
+| 15 | `PKF Bofidi Gent (Gent/Antwerpen/Brussel — ITAA)` | Email (`gent@pkfbofidi.com`) | `Pending` | `No` | Sent 2026-12-16 — Wave 3 Regional mid-market KMO O&O advisors |
+| 16 | `Titeca Pro Accountants Gent (Gent/Roeselare — ITAA)` | Email (`kantoor.gent@titeca.be`) | `Pending` | `No` | Sent 2026-12-16 — Wave 3 Regional Flemish ITAA accountancy group |
 
 ## 2. Shadow / Dry-Run Execution Log (`>=2` Real Practitioner Datasets Required Before Completed)
 Run in read-only / shadow mode on real anonymized pilot inputs and diff output line-by-line against practitioner ground truth:
