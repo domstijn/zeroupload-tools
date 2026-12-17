@@ -99,7 +99,7 @@ Never let the copy author declare outreach "ready" alone:
 
 ## 5. Phase 4 — Technical Formatting, Signature & Delivery Hygiene (Pre-Flight MIME Gate)
 
-1. **Channel Check:** Check official workspace CLI (`gmail readonly ...`) first; if OAuth scopes return `403`, use macOS Apple Mail via its native `mailto:` handler.
+1. **Channel Check (Silent Gmail CLI Primary):** `gmail` CLI (`dom.stijn99@gmail.com`) is verified live (`2026-12-17`) with full scopes (`gmail.modify`, `gmail.compose`, `gmail.send`) and is the **primary 100% silent HTTPS delivery channel** (`gmail readonly search`/`read` + `gmail mutate send --body-file` / `gmail mutate reply` / `gmail mutate create-draft` with explicit NL/EN signature in the body file, zero Apple Mail UI focus-stealing, zero `blockquote` wrapping). Use macOS Apple Mail (`mailto:`) **only** as a fallback if Gmail OAuth ever returns `403`.
 2. **Apple Mail 16 Blockquote Ban:** **NEVER** construct emails via AppleScript `make new outgoing message with properties {content:...}` (`visible:true` or `visible:false` both wrap bodies in `<div class="Apple-Mail-URLShareWrapperClass"><blockquote type="cite">`, rendering like forwarded spam).
 3. **Draft-First & Human Sign-Off (or Standing Bounded Autonomy):** Always save clean, unquoted drafts first so the user can inspect and grant explicit authorization before any external send — **unless** the user has explicitly granted a standing autonomous mandate.
    - **User-Granted Standing Bounded Autonomy Policy (`2026-12-17`):** Under Stijn's explicit mandate (`"send audited waves hands-off under strict guardrails"`), future B2B validation batches may auto-send without per-batch confirmation **only when ALL 4 hard guardrails pass**:
