@@ -101,7 +101,12 @@ Never let the copy author declare outreach "ready" alone:
 
 1. **Channel Check:** Check official workspace CLI (`gmail readonly ...`) first; if OAuth scopes return `403`, use macOS Apple Mail via its native `mailto:` handler.
 2. **Apple Mail 16 Blockquote Ban:** **NEVER** construct emails via AppleScript `make new outgoing message with properties {content:...}` (`visible:true` or `visible:false` both wrap bodies in `<div class="Apple-Mail-URLShareWrapperClass"><blockquote type="cite">`, rendering like forwarded spam).
-3. **Draft-First & Human Sign-Off:** Always save clean, unquoted drafts first so the user can inspect and grant explicit authorization before any external send.
+3. **Draft-First & Human Sign-Off (or Standing Bounded Autonomy):** Always save clean, unquoted drafts first so the user can inspect and grant explicit authorization before any external send — **unless** the user has explicitly granted a standing autonomous mandate.
+   - **User-Granted Standing Bounded Autonomy Policy (`2026-12-17`):** Under Stijn's explicit mandate (`"send audited waves hands-off under strict guardrails"`), future B2B validation batches may auto-send without per-batch confirmation **only when ALL 4 hard guardrails pass**:
+     1. **Independent Persona Gate:** `>=2` fresh recipient-persona review rounds returning `GO`.
+     2. **Deterministic Copy Gate:** `python3 scripts/quality_gate.py check-outreach --slug <slug>` -> `PASS` (or identical check on parallel probe sheets).
+     3. **Zero-Leak MIME Gate:** Zero-external-recipient Pre-Flight Self-Test confirming `0` `blockquote`, `0` `Apple-Mail-URLShareWrapperClass`, and exact language-matched signature.
+     4. **Volume & Idempotency Cap:** Strict limit of **max `15` new cold emails per day** plus `(recipient, subject)` pair deduplication against `sent mailbox` (prevents double-sending even when two targets share a subject).
 4. **Signature Separation & Mandatory Pre-Flight MIME Gate:**
    - Leave manual closings out of default-language `mailto:` bodies so Mail inserts the default signature once (no duplicate sign-offs).
    - For secondary languages (e.g., English when Mail's default signature is Dutch `Algemene info`), include the target-language closing in the `mailto:` body, switch the compose toolbar signature pop-up (`pop up button 6`) to `"None"`, and run a **zero-external-recipient Pre-Flight Self-Test** (`__EN_SIG_TEST__` addressed to self, `Cmd+S` to Drafts, verify raw MIME `source` has `0` `blockquote`, `0` `Apple-Mail-URLShareWrapperClass`, and `0` default-language signature leaks, then delete test draft) **before sending any real email**.
