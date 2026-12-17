@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import quote
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
@@ -502,5 +503,88 @@ if __name__ == "__main__":
     print("PASS: All 5-Layer Quality Gate & Anti-Bypass tests passed!")
 
 
+def test_optional_outreach_gate() -> None:
+    def make_mailto(email: str, subject: str, body: str) -> str:
+        return f"[Email](mailto:{email}?subject={quote(subject, safe='')}&body={quote(body, safe='')})"
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        projects_dir = root / "projects"
+        slug = "outreach-sample"
+        proj_dir = projects_dir / slug
+        launch_dir = proj_dir / "launch"
+        launch_dir.mkdir(parents=True)
+
+        # Missing target sheet must FAIL
+        run_script(
+            "quality_gate.py",
+            ["--projects-dir", str(projects_dir), "check-outreach", "--slug", slug],
+            expect_ok=False,
+        )
+
+        # Clean Round-5 NL + EN copy must PASS
+        sheet = launch_dir / "PILOT_TARGETS.md"
+        clean_nl_direct = make_mailto(
+            "founder@example.be",
+            "Vraag over BELSPO O&O-dossiers bij Voorbeeld",
+            "Dag Brecht,\n\nIk ben softwareontwikkelaar en bekijk of het zinvol is om software te bouwen waarmee Belgische R&D-teams hun BELSPO-vrijstelling (art. 275/3) opvolgen.\n\nVerloopt die opvolging vlot, of kruipt daar intern nog veel werk in?",
+        )
+        clean_nl_catchall = make_mailto(
+            "info@kantoor.be",
+            "Vraag voor Agron of Fidan: art. 275/3",
+            "Beste,\n\nZou u onderstaande korte vraag kunnen doorsturen naar Agron of Fidan?\n\nIk ben softwareontwikkelaar en bekijk of het zinvol is om software te bouwen waarmee kmo's hun art. 275/3-dossiers sluitend houden in aanvulling op het sociaal secretariaat.\n\nWaar loopt het bij klanten het vaakst mis tijdens een controle op art. 275/3?",
+        )
+        clean_en_cfo = make_mailto(
+            "hey@deeptech.be",
+            "Question for Derek: 275/3 audit files",
+            "Hello,\n\nCould you please forward the question below to Derek?\n\nI'm a Belgian software developer looking into whether deep-tech R&D teams need dedicated software for 275/3 timesheets, BELSPO end dates, and diplomas.\n\nDoes your current setup already cover that, or is it still mostly manual?",
+        )
+        sheet.write_text(f"# Targets\n- {clean_nl_direct}\n- {clean_nl_catchall}\n- {clean_en_cfo}\n", encoding="utf-8")
+        run_script("quality_gate.py", ["--projects-dir", str(projects_dir), "check-outreach", "--slug", slug])
+
+        bad_cases = [
+            make_mailto(
+                "info@kantoor.be",
+                "Vraag voor Sam",
+                "Kan dit even door naar Sam?\n\nDag Sam,\n\nVraagje over art. 275/3.",
+            ),
+            make_mailto(
+                "info@kantoor.be",
+                "Vraag voor Sam",
+                "Beste,\n\nZou u onderstaande korte vraag kunnen doorsturen naar Sam?\n\nDag Sam,\n\nVraagje over art. 275/3.",
+            ),
+            make_mailto(
+                "founder@example.be",
+                "Vraag over BELSPO",
+                "Dag Brecht,\n\nKorte vraag — werkt dit vlot?",
+            ),
+            make_mailto(
+                "founder@example.be",
+                "Vraag over BELSPO",
+                "Dag Brecht,\n\nWe geven 6 maanden Pro gratis als beta.",
+            ),
+            make_mailto(
+                "founder@example.be",
+                "Vraag over art. 275/3",
+                "Dag Brecht,\n\nKlopt aangifte 274.20 voor BELSPO-onderzoekers?",
+            ),
+            make_mailto(
+                "founder@example.be",
+                "Overlong",
+                " ".join(["woord"] * 100),
+            ),
+        ]
+        for bad_entry in bad_cases:
+            sheet.write_text(f"# Targets\n- {bad_entry}\n", encoding="utf-8")
+            run_script(
+                "quality_gate.py",
+                ["--projects-dir", str(projects_dir), "check-outreach", "--slug", slug],
+                expect_ok=False,
+            )
+
+    print("PASS: All optional direct outreach gate tests passed!")
+
+
 if __name__ == "__main__":
     test_full_5_layer_enforcement()
+    test_optional_outreach_gate()

@@ -31,7 +31,8 @@ Eliminate every domain assumption before writing 1 line of production code, get 
    ```bash
    python3 scripts/pipeline_ctl.py set-stage --stage STAGE_2_VALIDATION
    ```
-   Log real target buyer outreach and `>=3` pilot commitments in `projects/<slug>/PILOT_SHADOW_LOG.md` Section 1 (or confirm explicit user override before building).
+   Log real target buyer outreach and `>=3` pilot commitments in `projects/<slug>/PILOT_SHADOW_LOG.md` Section 1 (or confirm explicit user override before building), and log both positive and negative replies (with segmentation reasoning) in Section 1b.
+   - *Optional (when validating via direct B2B email/DM)*: Load `.agents/skills/direct-buyer-outreach/SKILL.md` (`pipeline/DIRECT_OUTREACH_VALIDATION_SPEC.md`), run `>=2` independent recipient-persona reviews + Mail MIME pre-flight, and verify with `python3 scripts/quality_gate.py check-outreach --slug "<slug>"`.
 
 4. **Write Failing Contract & Property Tests First, Then Lock Red Phase**:
    - Write real `TC-001`..`TC-NNN` assertions in `projects/<slug>/tests/test_contract.py` and seeded randomized invariant checks in `tests/test_properties.py` **before** implementing `src/`.

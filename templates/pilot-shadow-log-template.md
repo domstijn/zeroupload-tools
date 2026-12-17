@@ -9,6 +9,10 @@ Record real target buyers/operators contacted in Stage 2 before investing in ful
 | 2 | `<BUYER_2_ROLE>` | `<CHANNEL_2>` | `Pending` | `No` | `<NOTES_2>` |
 | 3 | `<BUYER_3_ROLE>` | `<CHANNEL_3>` | `Pending` | `No` | `<NOTES_3>` |
 
+### 1b. Segmentation & Validation Signals Observed
+<!-- Log both positive and negative buyer replies with root-cause why and ICP/segmentation implication (do not use uppercase <PLACEHOLDER> tags here). -->
+- Pending outreach replies and segmentation notes.
+
 ## 2. Shadow / Dry-Run Execution Log (`>=2` Real Practitioner Datasets Required Before Completed)
 Run in read-only / shadow mode on real anonymized pilot inputs and diff output line-by-line against practitioner ground truth:
 

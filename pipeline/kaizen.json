@@ -198,6 +198,13 @@
       "friction_observed": "Marketplace-naive pitching (ConnectWatch / ClientLine / DisputePack proposed before checking slack.com/marketplace, linear.app/integrations, marketplace.stripe.com) and NotionGuestBridge DOM/host-matching omissions showed prose guidelines alone are skipped under execution pressure.",
       "upgrade_applied": "Built scripts/quality_gate.py + 4 mandatory templates (DOMAIN_CONTRACT.md, TEST_MATRIX.md, ADVERSARIAL_AUDIT.md, PILOT_SHADOW_LOG.md) wired directly into score_opportunity.py (Layer 1 marketplace/oracle/workflow kill switches), pipeline_ctl.py (blocking STAGE_3_BUILD without verified Red-phase lock, STAGE_4_LAUNCH without anti-weakening TDD + independent audit, COMPLETED without >=2 PASS shadow runs + Kaizen log), scaffold_project.py, ship_check.py, tests/test_quality_gates.py, and .githooks/pre-commit.",
       "expected_impact": "Machine-enforces the 5-Layer Oracle-Grounded, Strict-TDD, Adversarial-QA, Pilot-Shadow, and Continuous-Kaizen protocol across every future product cycle with zero silent bypasses."
+    },
+    {
+      "cycle": 19,
+      "date": "2026-12-17",
+      "friction_observed": "Initial belspo-rd275-guard Stage 2 outreach drafts sounded generic/salesy with Hollandisms ('kan dit even door', 'betaalde tool', 'loopt prima'), double greetings, u/jullie clashes, a Belgian withholding-tax form error (274.20 directors vs 274.10 employee Art. 275/3), Apple Mail 16 make new outgoing message wrapping bodies in <blockquote type=\"cite\">, and English emails inheriting the default Dutch Mail signature; first live reply (Robovision, single BELSPO project) also highlighted why negative replies are critical ICP segmentation data.",
+      "upgrade_applied": "Logged Robovision's real buyer signal in projects/belspo-rd275-guard/PILOT_SHADOW_LOG.md, codified the complete optional workflow in pipeline/DIRECT_OUTREACH_VALIDATION_SPEC.md and .agents/skills/direct-buyer-outreach/SKILL.md, added optional context pointers to AGENTS.md, stage-2-spec-and-architecture/SKILL.md, and templates/pilot-shadow-log-template.md, and implemented opt-in `quality_gate.py check-outreach --slug <slug>` verified by tests/test_quality_gates.py.",
+      "expected_impact": "Reusable, zero-bloat opt-in specification and deterministic copy/hygiene gate for direct B2B/regional buyer outreach while preserving flexible validation channels for non-outreach projects."
     }
   ]
 }

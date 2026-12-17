@@ -11,7 +11,7 @@ Record real target buyers/operators contacted in Stage 2 before investing in ful
 | 4 | `CFS Accountants Leuven (Leuven Tech Hub — ITAA)` | Email (`leuven@cfsaccountants.be`) | `Pending` | `No` | Sent 2026-12-16 — Wave 1 Leuven tech SME accountancy office |
 | 5 | `Fineko / PIA Group (Leuven/Hasselt/Genk — ITAA)` | Email (`info@fineko.be`) | `Pending` | `No` | Sent 2026-12-16 — Wave 1 Flemish digital KMO accountancy group |
 | 6 | `OTIV (Gent — Autonomous Rail Robotics)` | Email (`hello@otiv.ai`) + LinkedIn CFO/CTO | `Pending` | `No` | Sent 2026-12-16 — Wave 2 ~30-60 engineers, deep-tech R&D |
-| 7 | `Robovision (Gent — Industrial Vision AI SaaS)` | Email (`info@robovision.eu`) + LinkedIn CFO/CTO | `Pending` | `No` | Sent 2026-12-16 — Wave 2 Gent AI/robotics engineering team |
+| 7 | `Robovision (Gent — Industrial Vision AI SaaS)` | Email (`info@robovision.eu`) + LinkedIn CFO/CTO | `No` | `No` | Sent 2026-12-16; Reply 2026-12-17 from Bernard Van Hauteghem (Finance, Admin & DPO via info@ forward): low ongoing work because Robovision has only 1 BELSPO project and reviews the researcher list 2x/year with HR. Signal: single-project product firms feel low recurring pain. |
 | 8 | `Byteflies (Antwerpen — MedTech Sensor R&D)` | Email (`hello@byteflies.com`) + LinkedIn Finance | `Pending` | `No` | Sent 2026-12-16 — Wave 2 Biomedical + software engineering team |
 | 9 | `Aikido Security (Gent — Developer Security SaaS)` | Email (`hello@aikido.dev`) + LinkedIn Finance | `Pending` | `No` | Sent 2026-12-16 — Wave 2 High-growth Gent software/security engineers |
 | 10 | `Swave Photonics (Leuven — imec Spin-off)` | Email (`hey@swave.io`, EN) + LinkedIn Finance | `Pending` | `No` | Sent 2026-12-16 — Wave 2 Deep-tech imec spin-off (EN) |
@@ -21,6 +21,9 @@ Record real target buyers/operators contacted in Stage 2 before investing in ful
 | 14 | `Aspect Analytics (Leuven — KU Leuven Bioinformatics)` | Web contact (`aspectanalytics.com`) + LinkedIn | `Pending` | `No` | Not emailed (web-form/LinkedIn only) — Wave 2 KU Leuven bioinformatics SaaS |
 | 15 | `PKF Bofidi Gent (Gent/Antwerpen/Brussel — ITAA)` | Email (`gent@pkfbofidi.com`) | `Pending` | `No` | Sent 2026-12-16 — Wave 3 Regional mid-market KMO O&O advisors |
 | 16 | `Titeca Pro Accountants Gent (Gent/Roeselare — ITAA)` | Email (`kantoor.gent@titeca.be`) | `Pending` | `No` | Sent 2026-12-16 — Wave 3 Regional Flemish ITAA accountancy group |
+
+### 1b. Segmentation & Validation Signals Observed
+- **2026-12-17 — Robovision (Single-Project Scale-Up, Bernard Van Hauteghem, Finance/Admin/DPO):** Confirmed `0` bounces across all 15 emails and verified `info@` forwarding works cleanly with Round-5 copy. Substantive signal: *low recurring internal friction* because Robovision maintains only **1 BELSPO project** and reviews the researcher list `2x/year` with HR. Implication: if recurring Art. 275/3 admin pain exists, it is likely concentrated in **multi-project R&D/engineering firms**, **ITAA accountancy portfolios**, or **FOD Financiën tax-audit scrutiny** (where monthly time tracking vs. biannual lists creates exposure).
 
 ## 2. Shadow / Dry-Run Execution Log (`>=2` Real Practitioner Datasets Required Before Completed)
 Run in read-only / shadow mode on real anonymized pilot inputs and diff output line-by-line against practitioner ground truth:

@@ -13,6 +13,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, unquote, urlparse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PROJECTS_DIR = REPO_ROOT / "projects"
@@ -39,6 +40,23 @@ PLACEHOLDER_RE = re.compile(r"<[A-Z][A-Z0-9_ -]{2,}>")
 HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 TC_ID_RE = re.compile(r"\bTC-\d{3}\b")
 REG_ID_RE = re.compile(r"\bREG-\d{3}\b")
+MAILTO_URI_RE = re.compile(r"\((mailto:[^)]+)\)")
+GREETING_LINE_RE = re.compile(r"^\s*(dag|hi|hallo|beste)\b", re.IGNORECASE)
+
+OUTREACH_BANNED_PHRASES = (
+    "kan dit even door",
+    "betaalde tool",
+    "loopt prima",
+    "een kort antwoord volstaat",
+    "mind forwarding",
+    "is plenty",
+    "maanden pro gratis",
+    "levenslange partner",
+    "gratis proefcheck",
+    "evaluating commercial software",
+    "<blockquote",
+    "apple-mail-urlsharewrapperclass",
+)
 
 MARKETPLACE_SIGNALS = (
     "slack.com",
@@ -504,6 +522,77 @@ def check_kaizen(
     ]
 
 
+def check_outreach(proj_dir: Path) -> list[str]:
+    """Opt-in deterministic verification for direct B2B outreach target sheets."""
+    launch_dir = proj_dir / "launch"
+    target_files = (
+        sorted(
+            {
+                *launch_dir.glob("*TARGETS*.md"),
+                *launch_dir.glob("*OUTREACH*.md"),
+            }
+        )
+        if launch_dir.is_dir()
+        else []
+    )
+    if not target_files:
+        return [f"Missing outreach target sheet (*TARGETS*.md or *OUTREACH*.md) in {launch_dir}"]
+
+    errors: list[str] = []
+    total_mailto = 0
+    for target_file in target_files:
+        rel = str(target_file.relative_to(proj_dir))
+        text = strip_html_comments(target_file.read_text(encoding="utf-8"))
+        placeholders = _find_placeholders(text)
+        if placeholders:
+            errors.append(f"Unreplaced placeholders in {rel}: {', '.join(placeholders)}")
+
+        for uri in MAILTO_URI_RE.findall(text):
+            total_mailto += 1
+            parsed = urlparse(uri)
+            recip = unquote(parsed.path).strip() or f"entry-{total_mailto}"
+            qs = parse_qs(parsed.query)
+            subject = qs.get("subject", [""])[0].strip()
+            body = qs.get("body", [""])[0].strip()
+
+            if not subject or not body:
+                errors.append(f"{rel} ({recip}): mailto link missing subject or body")
+                continue
+
+            words = len(body.split())
+            if words > 95:
+                errors.append(f"{rel} ({recip}): Email #1 exceeds 95-word cap ({words} words)")
+
+            combined = f"{subject}\n{body}"
+            if "—" in combined:
+                errors.append(f"{rel} ({recip}): contains em-dash '—'")
+
+            lower = combined.lower()
+            for phrase in OUTREACH_BANNED_PHRASES:
+                if phrase in lower:
+                    errors.append(f"{rel} ({recip}): contains banned outreach phrase '{phrase}'")
+
+            body_lower = body.lower()
+            if "doorsturen naar" in body_lower or "forward the question" in body_lower:
+                non_empty_lines = [ln for ln in body.splitlines() if ln.strip()]
+                for ln in non_empty_lines[1:]:
+                    if GREETING_LINE_RE.match(ln):
+                        errors.append(
+                            f"{rel} ({recip}): double greeting '{ln.strip()}' after catch-all forwarding opener"
+                        )
+                        break
+
+            if ("275/3" in lower or "belspo" in lower) and "274.20" in lower:
+                errors.append(
+                    f"{rel} ({recip}): statutory error 274.20 referenced for employee Art. 275/3 (use 274.10)"
+                )
+
+    if total_mailto == 0:
+        errors.append("No mailto: links found in outreach target sheet(s)")
+
+    return errors
+
+
 def check_all(
     proj_dir: Path,
     up_to: str = "pilot",
@@ -553,6 +642,7 @@ def build_parser() -> argparse.ArgumentParser:
         "check-audit",
         "check-pilot",
         "check-kaizen",
+        "check-outreach",
     ):
         p = sub.add_parser(cmd_name)
         p.add_argument("--slug", required=True)
@@ -591,6 +681,8 @@ def main() -> int:
         errs = check_pilot(proj_dir)
     elif cmd == "check-kaizen":
         errs = check_kaizen(args.slug, state_path=state_path, kaizen_path=kaizen_path)
+    elif cmd == "check-outreach":
+        errs = check_outreach(proj_dir)
     elif cmd == "check-all":
         ok, lines = check_all(proj_dir, up_to=args.up_to, state_path=state_path, kaizen_path=kaizen_path)
         for ln in lines:
