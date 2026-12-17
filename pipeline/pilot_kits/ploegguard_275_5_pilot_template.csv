@@ -1,0 +1,5 @@
+anon_worker_id;regime_type;anon_site_or_line_id;shift_code;worked_hours_qualifying;total_worked_hours_month;shift_premium_paid_eur;hourly_gross_eur;bv_withheld_eur;current_claimed_exemption_eur
+WRK-01;werken_onroerende_staat;WERF-A;PLOEG_1;152,00;160,00;0,00;21,40;740,00;580,50
+WRK-02;werken_onroerende_staat;WERF-B;PLOEG_1;40,00;160,00;0,00;19,80;690,00;0,00
+WRK-03;ploegenarbeid_bis;LIJN-1;VROEGE;144,00;152,00;185,00;22,10;810,00;615,00
+WRK-04;ploegenarbeid_bis;LIJN-1;LATE;120,00;152,00;195,00;22,10;795,00;615,00

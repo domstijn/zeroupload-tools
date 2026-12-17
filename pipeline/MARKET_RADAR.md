@@ -144,3 +144,14 @@ Following the machine-enforced 5-Layer Deep-Vertical Quality Protocol (Kaizen Cy
   36. **Belgian VZW Accounting & Griffie:** `Assist Online` (€240–€300/yr flat all-in), `Odoo`.
 - **Previously Audited SaaS Ecosystem Kills (Baseline Filter):** `slack-connect-sla-guard` (Slack Marketplace), `linear-client-portal-lite` (Linear Integrations), `stripe-dispute-evidence-pack` (Stripe App Marketplace), Shopify Stocky PO replacements, Shopify EU EPR/GPSR apps, HubSpot Starter Stale Deal views, and Jira External Share apps.
 
+---
+
+## Benelux Inbound Ecosystem Gap Radar (2026-12-17)
+
+Candidate **App-Store-Native Recurring Workflows** identified across Belgian SME accounting/PSA marketplaces (Exact Online App Store BE, Teamleader Focus Marketplace, Yuki, Odoo BE) — queued for Layer-1 direct marketplace-supply audit & scoring only if `BELSPOGuard` / `PloegGuard` / `OriginLedger` direct validation does not hit `>=3` pilots:
+
+1. **Belcotax / Fiche 281.50 Prep Bridge (`Exact Online / Yuki / Octopus / Peppol -> Belcotax-on-web XML`):** Peppol B2B invoices capture structured vendor/line data, yet Belgian SMEs and ITAA firms still export ledgers to Excel or legacy tools to compile annual `281.50` fee/commission fiches and reconcile VAT-to-Belcotax splits.
+2. **Teamleader Focus <-> Exact Online Live Credit, Dunning & Analytical Cost-Center Sync:** Belgian B2B agencies/installers using Teamleader front-office + Exact back-office lose credit-hold visibility, batch-payment credit-note reconciliation, and multi-dimensional cost-center alignment.
+3. **Two-Speed Belgian AP Exception Router (`Peppol UBL + Non-Belgian PDF -> Master-Data Pre-Check`):** Domestic Belgian suppliers land on Peppol UBL while DE/NL/FR cross-border PDFs and VAT/item-code mismatches stall AP queues inside Yuki/Octopus/Odoo.
+
+
