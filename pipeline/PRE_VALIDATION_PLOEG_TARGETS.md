@@ -31,7 +31,7 @@
 | 3 | **Bauwens Elektromontage** | `rainer@bauwens-elektromontage.be` | `Sent 2026-12-17` | `Pending` | `No` | Direct Zaakvoerder (`§5` HVAC/electrical) |
 | 4 | **Ooms Woonrealisaties** | `info@ooms.be` | `Sent 2026-12-17` | `Pending` | `No` | Catch-all forward to Ben Ooms |
 | 5 | **Matthijs NV** | `info@matthijs-nv.be` | `Sent 2026-12-17` | `Pending` | `No` | Catch-all forward to Quinten Matthijs |
-| 6 | **Bondec BV** | `info@bondec.be` | `Sent 2026-12-17` | `Pending` | `No` | Catch-all forward to Erik Valvekens |
+| 6 | **Bondec BV** | `info@bondec.be` | `Sent 2026-12-17 (Auto-reply)` | `Pending` | `No` | Auto-reply 2026-12-17 19:47 CET: `info@bondec.be` is not monitored daily (`verkoop@`, `herstellingen@`, `onderhoud@`, `facturatie@` listed); may delay forwarding to Erik Valvekens. |
 | 7 | **Persyn** | `info@persyn.be` | `Sent 2026-12-17` | `Pending` | `No` | Catch-all forward to Dirk D'hondt / Lode Provoost |
 | 8 | **Beeuwsaert Construct** | `info@beeuwsaert-construct.be` | `Sent 2026-12-17` | `Pending` | `No` | Catch-all forward to Jeroen Beeuwsaert |
 | 9 | **Groep Verelst** | `info@verelst.be` | `Sent 2026-12-17` | `Pending` | `No` | Catch-all forward to Jan Van Nuffel |

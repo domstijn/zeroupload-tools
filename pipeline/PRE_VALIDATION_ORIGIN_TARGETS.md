@@ -30,7 +30,7 @@
 |:---:|:---|:---|:---|:---:|:---:|:---|
 | 1 | **Customs Legal** | `jurgen.gevers@customslegal.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
 | 2 | **Quadrant Advocaten** | `patrickrubens@qlaw.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 3 | **Agentschap voor Buitenlandse Handel (ABH)** | `Katrien.Vanloocke@abh-ace.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 3 | **Agentschap voor Buitenlandse Handel (ABH)** | `Katrien.Vanloocke@abh-ace.be` | `Replied 2026-12-18 (Checking)` | `Pending` | `No` | Reply 2026-12-18 11:27 CET (CC `legal@abh-ace.be`): *"Ik kijk dit eventjes na en kom hier zo snel als mogelijk op terug. Ik heb hier al een tijdje geen vragen meer over ontvangen."* Early segmentation clue: ABH Legal sees few recent LLV inquiries (operational LLV bottlenecks likely sit with customs brokers/export desks rather than ABH); await follow-up before replying. |
 | 4 | **Lauwers Fiscale Advocaten** | `info@lauwers-law.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
 | 5 | **Gaston Schul** | `compliance@gaston-schul.com` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
 | 6 | **Customs Support Antwerpen** | `Info-antwerpen@customssupport.com` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
