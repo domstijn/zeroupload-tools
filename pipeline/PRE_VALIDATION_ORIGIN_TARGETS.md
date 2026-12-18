@@ -28,15 +28,15 @@
 
 | # | Organization | Contact | Status | Pain Confirmed? | Pilot Committed? | Notes |
 |:---:|:---|:---|:---|:---:|:---:|:---|
-| 1 | **Customs Legal** | `jurgen.gevers@customslegal.be` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 2 | **Quadrant Advocaten** | `patrickrubens@qlaw.be` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 3 | **Agentschap voor Buitenlandse Handel (ABH)** | `Katrien.Vanloocke@abh-ace.be` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 4 | **Lauwers Fiscale Advocaten** | `info@lauwers-law.be` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 5 | **Gaston Schul** | `compliance@gaston-schul.com` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 6 | **Customs Support Antwerpen** | `Info-antwerpen@customssupport.com` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 7 | **CMC NV (Custom(s) Made Clearance)** | `Info@cmc-nv.be` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 8 | **Cleve en Zonen Belgium BV** | `Info@cleve.be` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 9 | **SMO Machinebouw** | `sander.mollet@smo.be` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 10 | **Optimum Sorting** | `info@optimum-sorting.com` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 11 | **SwitchGear Company (SGC)** | `info@switchgearcompany.eu` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
-| 12 | **Belkorn (C.R.V. Corthouts NV)** | `info@belkorn.com` | `Drafted 2026-12-17 (scheduled 2026-12-18 11:00 auto-send)` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 1 | **Customs Legal** | `jurgen.gevers@customslegal.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 2 | **Quadrant Advocaten** | `patrickrubens@qlaw.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 3 | **Agentschap voor Buitenlandse Handel (ABH)** | `Katrien.Vanloocke@abh-ace.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 4 | **Lauwers Fiscale Advocaten** | `info@lauwers-law.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 5 | **Gaston Schul** | `compliance@gaston-schul.com` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 6 | **Customs Support Antwerpen** | `Info-antwerpen@customssupport.com` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 7 | **CMC NV (Custom(s) Made Clearance)** | `Info@cmc-nv.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 8 | **Cleve en Zonen Belgium BV** | `Info@cleve.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 9 | **SMO Machinebouw** | `sander.mollet@smo.be` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 10 | **Optimum Sorting** | `info@optimum-sorting.com` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 11 | **SwitchGear Company (SGC)** | `info@switchgearcompany.eu` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
+| 12 | **Belkorn (C.R.V. Corthouts NV)** | `info@belkorn.com` | `Sent 2026-12-18` | `Pending` | `No` | Round-2 audited (`GO`, 7.5–9.5/10) |
