@@ -1,0 +1,7 @@
+parent_value,value,disabled
+,Europe,false
+,Belgium,invalid_bool
+Europe,Belgium,false
+Europe,Belgium,false
+MissingParent,Antwerp,false
+,  ,false

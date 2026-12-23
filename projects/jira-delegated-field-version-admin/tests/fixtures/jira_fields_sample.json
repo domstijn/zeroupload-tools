@@ -1,0 +1,43 @@
+[
+  {
+    "id": "customfield_10100",
+    "name": "Customer Region",
+    "isLocked": false,
+    "schema": {
+      "type": "option",
+      "custom": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+      "customId": 10100
+    }
+  },
+  {
+    "id": "customfield_10101",
+    "name": "Market & Country",
+    "isLocked": false,
+    "schema": {
+      "type": "option-with-child",
+      "custom": "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect",
+      "customId": 10101
+    }
+  },
+  {
+    "id": "customfield_10020",
+    "name": "Sprint",
+    "isLocked": true,
+    "schema": {
+      "type": "array",
+      "items": "json",
+      "custom": "com.pyxis.greenhopper.jira:gh-sprint",
+      "customId": 10020
+    }
+  },
+  {
+    "id": "customfield_10102",
+    "name": "Implementation Notes",
+    "isLocked": false,
+    "schema": {
+      "type": "string",
+      "custom": "com.atlassian.jira.plugin.system.customfieldtypes:textarea",
+      "customId": 10102
+    }
+  }
+]

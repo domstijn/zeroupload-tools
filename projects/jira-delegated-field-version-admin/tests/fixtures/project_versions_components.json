@@ -1,0 +1,79 @@
+{
+  "targetProjects": [
+    { "id": "10010", "key": "CORE" },
+    { "id": "10011", "key": "WEB" },
+    { "id": "10012", "key": "MOBILE" }
+  ],
+  "activeAccountIds": [
+    "acct-admin-1",
+    "acct-lead-active",
+    "acct-delegate-1"
+  ],
+  "inactiveAccountId": "acct-lead-deactivated",
+  "sourceVersion": {
+    "name": "v2027.1",
+    "description": "Q1 2027 Platform Release",
+    "archived": false,
+    "released": false,
+    "startDate": "2027-01-02",
+    "releaseDate": "2027-01-15"
+  },
+  "versionsByProject": {
+    "CORE": [
+      {
+        "id": "20001",
+        "projectId": 10010,
+        "name": "v2027.1",
+        "description": "Q1 2027 Platform Release",
+        "archived": false,
+        "released": false,
+        "startDate": "2027-01-02",
+        "releaseDate": "2027-01-15"
+      }
+    ],
+    "WEB": [],
+    "MOBILE": [
+      {
+        "id": "20002",
+        "projectId": 10012,
+        "name": "v2027.1",
+        "description": "Old Mobile Draft",
+        "archived": false,
+        "released": false,
+        "startDate": "2027-01-02",
+        "releaseDate": "2027-01-01"
+      }
+    ]
+  },
+  "sourceComponent": {
+    "name": "Auth Service",
+    "description": "SSO, OAuth2 & RBAC gateway",
+    "leadAccountId": "acct-lead-active",
+    "assigneeType": "COMPONENT_LEAD"
+  },
+  "componentsByProject": {
+    "CORE": [
+      {
+        "id": "30001",
+        "project": "CORE",
+        "projectId": 10010,
+        "name": "Auth Service",
+        "description": "SSO, OAuth2 & RBAC gateway",
+        "leadAccountId": "acct-lead-active",
+        "assigneeType": "COMPONENT_LEAD"
+      }
+    ],
+    "WEB": [],
+    "MOBILE": [
+      {
+        "id": "30002",
+        "project": "MOBILE",
+        "projectId": 10012,
+        "name": "Auth Service",
+        "description": "Legacy auth owner",
+        "leadAccountId": "acct-lead-active",
+        "assigneeType": "UNASSIGNED"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+﻿parent_value,value,disabled
+,Europe,false
+,North America,false
+,"APAC, South",false
+Europe,Belgium,false
+Europe,Germany,false
+Europe,Netherlands,false
+North America,"United States",false
+"APAC, South","Singapore",false
+,=SUM(A1:A2) Tier,false
+,Legacy EMEA,true

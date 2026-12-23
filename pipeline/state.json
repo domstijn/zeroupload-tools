@@ -12,7 +12,7 @@
     "lemonsqueezy",
     "gumroad"
   ],
-  "active_project": "belspo-rd275-guard",
+  "active_project": "jira-delegated-field-version-admin",
   "current_stage": "STAGE_2_VALIDATION",
   "gates": {
     "gate_1_idea_and_spec_approved": true,
@@ -934,6 +934,14 @@
       "target_software": "Belgian Payroll (SD Worx / Acerta / Partena / Securex / Liantis) + BELSPO / Finprof 274.20",
       "status": "STAGE_2_VALIDATION",
       "selected_at": "2026-12-14T21:30:51+00:00"
+    },
+    "jira-delegated-field-version-admin": {
+      "id": "jira-delegated-field-version-admin",
+      "title": "DelegateOps: Scoped Non-Admin Delegation for Custom Field Options, Cross-Project Versions & Components (Forge)",
+      "ecosystem": "saas-addon",
+      "target_software": "Jira Cloud (Atlassian Marketplace Forge)",
+      "status": "STAGE_2_VALIDATION",
+      "selected_at": "2026-12-23T12:55:16+00:00"
     }
   }
 }

@@ -1,0 +1,35 @@
+{
+  "maxResults": 100,
+  "startAt": 0,
+  "total": 5,
+  "isLast": true,
+  "values": [
+    {
+      "id": "10001",
+      "value": "Europe",
+      "disabled": false
+    },
+    {
+      "id": "10002",
+      "value": "North America",
+      "disabled": false
+    },
+    {
+      "id": "10003",
+      "value": "Belgium",
+      "optionId": "10001",
+      "disabled": false
+    },
+    {
+      "id": "10004",
+      "value": "Germany",
+      "optionId": "10001",
+      "disabled": false
+    },
+    {
+      "id": "10005",
+      "value": "Legacy EMEA",
+      "disabled": true
+    }
+  ]
+}

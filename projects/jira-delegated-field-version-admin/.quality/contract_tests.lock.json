@@ -1,0 +1,39 @@
+{
+  "schema": "zeroupload.quality.red_lock/v1",
+  "red_phase_failed": true,
+  "recorded_at": "2026-12-23T12:57:22+00:00",
+  "tc_ids": [
+    "TC-001",
+    "TC-002",
+    "TC-003",
+    "TC-004",
+    "TC-005",
+    "TC-006",
+    "TC-007",
+    "TC-008",
+    "TC-009",
+    "TC-010",
+    "TC-011",
+    "TC-012",
+    "TC-013",
+    "TC-014",
+    "TC-015",
+    "TC-016",
+    "TC-017",
+    "TC-018"
+  ],
+  "failures_observed": [
+    "tests/test_contract.py failed (exit 1): STDOUT:",
+    "tests/test_properties.py failed (exit 1): Node.js v22.17.1"
+  ],
+  "files": {
+    "tests/test_contract.py": {
+      "sha256": "090161dcfa4748c46e569b7cb8c29ac670c1f4e54a69502b7a11b7e794be3ceb",
+      "asserts": 89
+    },
+    "tests/test_properties.py": {
+      "sha256": "bba748117fcea34a569d7d6fd411e995b5f33aab09c00f21e177940c78ed8e81",
+      "asserts": 2
+    }
+  }
+}

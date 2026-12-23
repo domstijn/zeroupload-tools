@@ -1,0 +1,12 @@
+{
+  "name": "delegateops-forge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "python3 tests/test_contract.py && python3 tests/test_properties.py"
+  }
+}
