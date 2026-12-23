@@ -6,7 +6,15 @@
   "engines": {
     "node": ">=22.0.0"
   },
+  "dependencies": {
+    "@forge/api": "^6.0.0",
+    "@forge/bridge": "^5.0.0",
+    "@forge/kvs": "^1.0.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.2.0"
+  },
   "scripts": {
-    "test": "python3 tests/test_contract.py && python3 tests/test_properties.py"
+    "test": "python3 tests/test_contract.py && python3 tests/test_properties.py && python3 tests/test_regressions.py"
   }
 }

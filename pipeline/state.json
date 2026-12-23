@@ -13,7 +13,7 @@
     "gumroad"
   ],
   "active_project": "jira-delegated-field-version-admin",
-  "current_stage": "STAGE_2_VALIDATION",
+  "current_stage": "STAGE_3_BUILD",
   "gates": {
     "gate_1_idea_and_spec_approved": true,
     "gate_2_launch_approved": false
@@ -940,7 +940,7 @@
       "title": "DelegateOps: Scoped Non-Admin Delegation for Custom Field Options, Cross-Project Versions & Components (Forge)",
       "ecosystem": "saas-addon",
       "target_software": "Jira Cloud (Atlassian Marketplace Forge)",
-      "status": "STAGE_2_VALIDATION",
+      "status": "STAGE_3_BUILD",
       "selected_at": "2026-12-23T12:55:16+00:00"
     }
   }

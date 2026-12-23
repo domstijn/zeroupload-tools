@@ -18,6 +18,7 @@ Record real target buyers/operators contacted in Stage 2 before GA launch (or St
 
 ### 1b. Segmentation & Validation Signals Observed
 - **2026-12-23 — Stage 1 Marketplace API Audit:** Audited `marketplace.atlassian.com/rest/2/addons` live. Verified 2,600+ active paying Cloud installs across fragmented single-purpose tools (`Subcomponents` 1,590 @ 3.05/5 stars, `Customfield Editor` 456 @ 3.47/5 stars w/ locked-field 1-star reviews, `Version & Component Sync` 337 @ `connect=True` approaching Jan 31, 2027 EOS, `Octo` 525 @ `$1.45/u/mo`, `Custom Field Ambassadors` 96 installs). Pre-build buyer validation will target Jira Cloud admins requesting scoped delegation without site-wide Global Admin risk and Connect migration replacements.
+- **2026-12-23 — Explicit User Stage 2 Pre-Build Override (`A1`):** Approved starting Stage 3 Red-to-Green Forge build immediately so the zero-egress `Runs on Atlassian` MVP can deploy as a Marketplace Free `<=10u` / 30-day evaluation beta during the Dec 23–Jan 4 holiday window while live partner outreach collects staging sandboxes.
 
 ## 2. Shadow / Dry-Run Execution Log (`>=2` Real Practitioner Datasets Required Before Completed)
 Run in read-only / preview diff mode on real anonymized Jira Cloud site configs and verify 100% parity against Jira REST v3 responses:
