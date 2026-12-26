@@ -595,6 +595,84 @@ def test_reg_015_live_forge_route_template_no_encoded_slashes() -> None:
     assert "UNSUPPORTED_JIRA_ROUTE" in res["evilErr"]
 
 
+def test_reg_016_manifest_app_licensing_and_legacy_isactive() -> None:
+    """REG-016: manifest.yml nests licensing under app.licensing and evaluateLicense handles active/isActive safely."""
+    manifest_text = (Path(__file__).resolve().parent.parent / "manifest.yml").read_text(encoding="utf-8")
+    assert not re.search(r"(?m)^licensing\s*:", manifest_text), "Top-level licensing: is invalid in Forge"
+    assert re.search(r"(?m)^  licensing:\s*\n    enabled:\s*true\b", manifest_text), "Expected app.licensing.enabled: true"
+
+    res = run_node(
+        """
+        const { evaluateLicense } = await import(modUrl('resolvers/index.mjs'));
+        console.log(JSON.stringify({
+          modernActive: evaluateLicense({ active: true }),
+          legacyOnly: evaluateLicense({ isActive: true }),
+          explicitFalseOverride: evaluateLicense({ active: false, isActive: true }),
+        }));
+        """
+    )
+
+    assert res["modernActive"]["allowed"] is True
+    assert res["legacyOnly"]["allowed"] is True
+    assert res["explicitFalseOverride"]["allowed"] is False
+    assert res["explicitFalseOverride"]["code"] == "LICENSE_INACTIVE"
+
+
+def test_reg_017_forge_resolver_esm_cjs_interop_and_definitions() -> None:
+    """REG-017: Unwraps @forge/resolver CJS/ESM exports cleanly and executes real FaaS definitions."""
+    has_real_pkg = (PROJ_ROOT / "node_modules" / "@forge" / "resolver").is_dir()
+    res = run_node(
+        """
+        const { resolveForgeResolverClass, createResolverDefinitions } = await import(modUrl('resolvers/index.mjs'));
+
+        class FakeResolver {}
+        const unwrappedNested = resolveForgeResolverClass({ default: { default: FakeResolver } });
+        const unwrappedFlat = resolveForgeResolverClass({ default: FakeResolver });
+
+        let badExportErr = '';
+        try {
+          resolveForgeResolverClass({});
+        } catch (err) {
+          badExportErr = String(err?.message || err);
+        }
+
+        let liveStatus = null;
+        if (INPUT.hasRealPkg) {
+          const resolverMod = await import('@forge/resolver');
+          const ResolverClass = resolveForgeResolverClass(resolverMod);
+          const defs = createResolverDefinitions({
+            ResolverClass,
+            bridge: {
+              resolveUserContext: async () => ({ callerIsGlobalAdmin: true, callerGroupIds: [], policies: [] }),
+            },
+          });
+          liveStatus = await defs(
+            { call: { functionKey: 'evaluateStatus', payload: {} }, context: {} },
+            { principal: { accountId: 'acct-admin' }, license: { active: true } },
+          );
+        }
+
+        console.log(JSON.stringify({
+          nestedOk: unwrappedNested === FakeResolver,
+          flatOk: unwrappedFlat === FakeResolver,
+          badExportErr,
+          liveStatus,
+        }));
+        """,
+        payload={"hasRealPkg": has_real_pkg},
+    )
+
+    assert res["nestedOk"] is True
+    assert res["flatOk"] is True
+    assert "INVALID_FORGE_RESOLVER_EXPORT" in res["badExportErr"]
+    if has_real_pkg:
+        live = res["liveStatus"]
+        assert live["ok"] is True
+        assert live["accountId"] == "acct-admin"
+        assert live["license"]["allowed"] is True
+        assert live["isGlobalAdmin"] is True
+
+
 def main() -> int:
     tests = [
         test_reg_001_plan_rollback_auth_enforced,
@@ -612,10 +690,12 @@ def main() -> int:
         test_reg_013_csv_strict_quotes_column_arity_and_header_only,
         test_reg_014_csv_newline_formula_neutralized,
         test_reg_015_live_forge_route_template_no_encoded_slashes,
+        test_reg_016_manifest_app_licensing_and_legacy_isactive,
+        test_reg_017_forge_resolver_esm_cjs_interop_and_definitions,
     ]
     for fn in tests:
         fn()
-    print(f"PASS: All {len(tests)} DelegateOps regression tests passed (REG-001..REG-015)!")
+    print(f"PASS: All {len(tests)} DelegateOps regression tests passed (REG-001..REG-017)!")
     return 0
 
 

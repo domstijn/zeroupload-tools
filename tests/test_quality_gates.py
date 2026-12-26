@@ -673,6 +673,15 @@ def test_ship_check_forge_support() -> None:
             expect_ok=False,
         )
 
+        # Case D (FAIL): top-level licensing: instead of app.licensing must FAIL
+        top_licensing_manifest = clean_manifest + "licensing:\n  enabled: true\n"
+        (forge_dir / "manifest.yml").write_text(top_licensing_manifest, encoding="utf-8")
+        run_script(
+            "ship_check.py",
+            ["--projects-dir", str(projects_dir), "--slug", forge_slug],
+            expect_ok=False,
+        )
+
     print("PASS: All ship_check Atlassian Forge packaging & zero-egress gate tests passed!")
 
 

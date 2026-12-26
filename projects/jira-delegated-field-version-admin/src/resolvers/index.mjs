@@ -17,7 +17,7 @@ import {
 
 export function evaluateLicense(licenseContext = {}) {
   const ctx = licenseContext && typeof licenseContext === 'object' ? licenseContext : {};
-  if (ctx.active === true) {
+  if (ctx.active === true || (ctx.active === undefined && ctx.isActive === true)) {
     return {
       allowed: true,
       mode: ctx.isEvaluation === true ? 'evaluation' : 'paid',
@@ -440,26 +440,27 @@ export function createLiveForgeBridge({ api, route, kvs }) {
   };
 }
 
-export async function handler(...args) {
-  const [{ default: Resolver }, { default: api, route }, { kvs }] = await Promise.all([
-    import('@forge/resolver'),
-    import('@forge/api'),
-    import('@forge/kvs'),
-  ]);
+export function resolveForgeResolverClass(resolverMod) {
+  if (typeof resolverMod === 'function') return resolverMod;
+  if (typeof resolverMod?.default === 'function') return resolverMod.default;
+  if (typeof resolverMod?.default?.default === 'function') return resolverMod.default.default;
+  throw new Error('INVALID_FORGE_RESOLVER_EXPORT: Could not resolve @forge/resolver constructor');
+}
 
-  const resolver = new Resolver();
-  const bridge = createLiveForgeBridge({ api, route, kvs });
+const ALL_ACTIONS = [
+  'evaluateStatus',
+  'savePolicy',
+  'previewOptionDiff',
+  'applyOptionDiff',
+  'planSync',
+  'executeSync',
+  'listAuditEntries',
+  'planRollback',
+];
 
-  for (const actionName of [
-    'evaluateStatus',
-    'savePolicy',
-    'previewOptionDiff',
-    'applyOptionDiff',
-    'planSync',
-    'executeSync',
-    'listAuditEntries',
-    'planRollback',
-  ]) {
+export function createResolverDefinitions({ ResolverClass, bridge }) {
+  const resolver = new ResolverClass();
+  for (const actionName of ALL_ACTIONS) {
     resolver.define(actionName, async ({ payload, context }) => {
       const userCtx = await bridge.resolveUserContext(context);
       return dispatchAction({
@@ -470,6 +471,24 @@ export async function handler(...args) {
       });
     });
   }
+  return resolver.getDefinitions();
+}
 
-  return resolver.getDefinitions()(...args);
+let cachedDefinitions;
+
+export async function handler(...args) {
+  if (!cachedDefinitions) {
+    const [resolverMod, apiMod, kvsMod] = await Promise.all([
+      import('@forge/resolver'),
+      import('@forge/api'),
+      import('@forge/kvs'),
+    ]);
+    const ResolverClass = resolveForgeResolverClass(resolverMod);
+    const api = apiMod.default || apiMod;
+    const route = apiMod.route || api?.route;
+    const kvs = kvsMod.kvs || kvsMod.default;
+    const bridge = createLiveForgeBridge({ api, route, kvs });
+    cachedDefinitions = createResolverDefinitions({ ResolverClass, bridge });
+  }
+  return cachedDefinitions(...args);
 }

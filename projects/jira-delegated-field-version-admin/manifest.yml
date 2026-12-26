@@ -4,9 +4,8 @@ app:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-
-licensing:
-  enabled: true
+  licensing:
+    enabled: true
 
 permissions:
   scopes:
@@ -20,6 +19,7 @@ modules:
   jira:adminPage:
     - key: delegateops-admin-console
       title: DelegateOps Admin Policies & Audit
+      useAsConfig: true
       resource: admin-ui
       render: native
       resolver:

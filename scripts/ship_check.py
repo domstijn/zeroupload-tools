@@ -130,6 +130,8 @@ def _check_forge_manifest(proj_dir: Path) -> list[str]:
         errors.append("manifest.yml must declare permissions.scopes with at least one scope")
     if not parsed["has_modules"]:
         errors.append("manifest.yml must declare top-level modules section")
+    if re.search(r"(?m)^licensing\s*:", manifest_text):
+        errors.append("manifest.yml 'licensing' must be nested under app.licensing, not top-level")
 
     for handler in parsed["handlers"]:
         if not _resolve_forge_handler_exists(proj_dir, handler):
