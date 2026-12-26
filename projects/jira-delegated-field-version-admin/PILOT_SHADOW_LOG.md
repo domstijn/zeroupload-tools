@@ -29,7 +29,7 @@ Run in read-only / preview diff mode on real anonymized Jira Cloud site configs 
 | `PILOT-02` | `Pending — Jira Cloud Staging Sandbox #2 (cross-project versions & components)` | `TBD` | `PENDING` | `N/A` | `N/A` |
 
 ## 3. Systemic Learnings & Kaizen Link
-- **Kaizen Cycle ID**: `CYCLE-PENDING`
-- **Automated Rule Added**: `N/A`
+- **Kaizen Cycle ID**: `CYCLE-20`
+- **Automated Rule Added**: `Atlassian Forge manifest.yml + zero-egress packaging & E2E verification in scripts/ship_check.py (verified in tests/test_quality_gates.py) + REG-015 Forge route guard`
 - **Pilot Sign-Off**: `PENDING`
 <!-- Update Pilot Sign-Off to: APPROVED once >=2 PASS shadow runs are verified and all discrepancies have REG-xxx tests. -->

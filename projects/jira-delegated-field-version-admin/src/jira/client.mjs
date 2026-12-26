@@ -186,6 +186,7 @@ export function buildOptionRequests({ fieldId, contextId, diffPlan }) {
     updateAndDeleteRequests.push({
       kind: 'option_delete',
       method: 'DELETE',
+      optionId: String(optionId),
       path: `${basePath}/${encodeURIComponent(optionId)}`,
     });
   }

@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 from urllib.parse import quote
 
@@ -585,6 +586,97 @@ def test_optional_outreach_gate() -> None:
     print("PASS: All optional direct outreach gate tests passed!")
 
 
+def test_ship_check_forge_support() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        projects_dir = root / "projects"
+
+        # Case A (PASS): Minimal zero-egress Forge app
+        forge_slug = "forge-sample-app"
+        forge_dir = projects_dir / forge_slug
+        (forge_dir / "src" / "resolvers").mkdir(parents=True)
+        (forge_dir / "src" / "frontend").mkdir(parents=True)
+        (forge_dir / "launch").mkdir(parents=True)
+        (forge_dir / "tests").mkdir(parents=True)
+
+        clean_manifest = (
+            "app:\n"
+            "  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000\n"
+            "  runtime:\n"
+            "    name: nodejs24.x\n"
+            "permissions:\n"
+            "  scopes:\n"
+            "    - storage:app\n"
+            "modules:\n"
+            "  function:\n"
+            "    - key: main-fn\n"
+            "      handler: resolvers/index.handler\n"
+            "resources:\n"
+            "  - key: main-ui\n"
+            "    path: src/frontend/index.jsx\n"
+        )
+        (forge_dir / "manifest.yml").write_text(clean_manifest, encoding="utf-8")
+        (forge_dir / "package.json").write_text(
+            json.dumps({"name": "forge-sample", "version": "0.1.0", "type": "module", "dependencies": {"@forge/resolver": "^1.6.0"}}),
+            encoding="utf-8",
+        )
+        (forge_dir / "SPEC.md").write_text("# Spec\nRuns on Atlassian zero-egress app.\n", encoding="utf-8")
+        (forge_dir / "launch" / "landing.html").write_text("<html><body>Forge App</body></html>\n", encoding="utf-8")
+        (forge_dir / "launch" / "LAUNCH_KIT.md").write_text("# Launch Kit\nReady.\n", encoding="utf-8")
+        (forge_dir / "src" / "resolvers" / "index.mjs").write_text(
+            "export const handler = async () => ({ ok: true });\n", encoding="utf-8"
+        )
+        (forge_dir / "src" / "frontend" / "index.jsx").write_text(
+            "export default function App() { return null; }\n", encoding="utf-8"
+        )
+        (forge_dir / "tests" / "test_smoke.py").write_text("assert True\n", encoding="utf-8")
+
+        run_script(
+            "ship_check.py",
+            ["--projects-dir", str(projects_dir), "--slug", forge_slug, "--package"],
+        )
+        zip_path = forge_dir / "dist" / f"{forge_slug}-v0.1.0.zip"
+        assert zip_path.is_file()
+        with zipfile.ZipFile(zip_path) as zf:
+            names = set(zf.namelist())
+        assert {"manifest.yml", "package.json", "src/resolvers/index.mjs", "src/frontend/index.jsx"} <= names
+        assert not any(n.startswith("tests/") or "node_modules/" in n for n in names)
+
+        # Case B (FAIL): external egress declared on zero-egress Runs on Atlassian app
+        egress_manifest = clean_manifest.replace(
+            "  scopes:\n    - storage:app\n",
+            "  scopes:\n    - storage:app\n  external:\n    fetch:\n      backend:\n        - example.com\n",
+        )
+        (forge_dir / "manifest.yml").write_text(egress_manifest, encoding="utf-8")
+        run_script(
+            "ship_check.py",
+            ["--projects-dir", str(projects_dir), "--slug", forge_slug],
+            expect_ok=False,
+        )
+
+        # Case C (FAIL): package.json without manifest.yml and without engines.vscode still fails
+        vscode_slug = "broken-vscode-app"
+        vscode_dir = projects_dir / vscode_slug
+        (vscode_dir / "src").mkdir(parents=True)
+        (vscode_dir / "launch").mkdir(parents=True)
+        (vscode_dir / "tests").mkdir(parents=True)
+        (vscode_dir / "package.json").write_text(
+            json.dumps({"name": "broken-ext", "version": "0.1.0"}), encoding="utf-8"
+        )
+        (vscode_dir / "SPEC.md").write_text("# Spec\n", encoding="utf-8")
+        (vscode_dir / "launch" / "landing.html").write_text("<html></html>\n", encoding="utf-8")
+        (vscode_dir / "launch" / "LAUNCH_KIT.md").write_text("# Kit\n", encoding="utf-8")
+        (vscode_dir / "tests" / "test_smoke.py").write_text("assert True\n", encoding="utf-8")
+        run_script(
+            "ship_check.py",
+            ["--projects-dir", str(projects_dir), "--slug", vscode_slug],
+            expect_ok=False,
+        )
+
+    print("PASS: All ship_check Atlassian Forge packaging & zero-egress gate tests passed!")
+
+
 if __name__ == "__main__":
     test_full_5_layer_enforcement()
     test_optional_outreach_gate()
+    test_ship_check_forge_support()

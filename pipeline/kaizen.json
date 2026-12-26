@@ -205,6 +205,13 @@
       "friction_observed": "Initial belspo-rd275-guard Stage 2 outreach drafts sounded generic/salesy with Hollandisms ('kan dit even door', 'betaalde tool', 'loopt prima'), double greetings, u/jullie clashes, a Belgian withholding-tax form error (274.20 directors vs 274.10 employee Art. 275/3), Apple Mail 16 make new outgoing message wrapping bodies in <blockquote type=\"cite\">, and English emails inheriting the default Dutch Mail signature; first live reply (Robovision, single BELSPO project) also highlighted why negative replies are critical ICP segmentation data.",
       "upgrade_applied": "Logged Robovision's real buyer signal in projects/belspo-rd275-guard/PILOT_SHADOW_LOG.md, codified the complete optional workflow in pipeline/DIRECT_OUTREACH_VALIDATION_SPEC.md and .agents/skills/direct-buyer-outreach/SKILL.md, added optional context pointers to AGENTS.md, stage-2-spec-and-architecture/SKILL.md, and templates/pilot-shadow-log-template.md, and implemented opt-in `quality_gate.py check-outreach --slug <slug>` verified by tests/test_quality_gates.py.",
       "expected_impact": "Reusable, zero-bloat opt-in specification and deterministic copy/hygiene gate for direct B2B/regional buyer outreach while preserving flexible validation channels for non-outreach projects."
+    },
+    {
+      "cycle": 20,
+      "date": "2026-12-26",
+      "friction_observed": "Building and preparing DelegateOps (`jira-delegated-field-version-admin`) exposed two systemic gaps: (1) `scripts/ship_check.py` assumed every `package.json` belonged to a VS Code extension (`engines.vscode`) and omitted `manifest.yml` from packaged Forge artifacts, and (2) Stage 3 adversarial QA uncovered 14 defects (`F-001`..`F-014`) plus Stage 4 pre-deploy review caught live Forge `route` tagged-template slash percent-encoding (`REG-015`).",
+      "upgrade_applied": "Upgraded `scripts/ship_check.py` with native Atlassian Forge `manifest.yml` validation, a `Runs on Atlassian` zero-egress `permissions.external` guard, and extracted-archive `node --check` E2E verification (tested in `tests/test_quality_gates.py`), and locked permanent `REG-001`..`REG-015` regression tests inside `projects/jira-delegated-field-version-admin/tests/test_regressions.py`.",
+      "expected_impact": "Zero-touch packaging and static zero-egress/runtime verification across all Atlassian Forge Marketplace apps (`DelegateOps`, `LinkGuard`, `RovoReady`) and live-runtime safety against Forge `route` slash encoding."
     }
   ]
 }

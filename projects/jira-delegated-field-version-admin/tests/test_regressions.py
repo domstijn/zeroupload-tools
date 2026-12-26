@@ -498,6 +498,103 @@ def test_reg_014_csv_newline_formula_neutralized() -> None:
     assert "'\\n" in json.dumps(res["csv"]) or "'\n=1+1" in res["csv"]
 
 
+def test_reg_015_live_forge_route_template_no_encoded_slashes() -> None:
+    """REG-015: Live Forge bridge uses parameterized route templates so slashes are never percent-encoded."""
+    res = run_node(
+        """
+        const { createLiveForgeBridge } = await import(modUrl('resolvers/index.mjs'));
+        const { planVersionSync, planComponentSync } = await import(modUrl('core/versionComponentSync.mjs'));
+        const { buildVersionComponentRequests } = await import(modUrl('jira/client.mjs'));
+
+        const realisticRoute = (strings, ...vals) => strings.reduce(
+          (acc, s, i) => acc + s + (i < vals.length ? encodeURIComponent(String(vals[i])) : ''),
+          '',
+        );
+
+        const calledRoutes = [];
+        const bridge = createLiveForgeBridge({
+          route: realisticRoute,
+          kvs: { async get() { return null; }, async set() {} },
+          api: {
+            asUser: () => ({ requestJira: async () => ({ ok: true, status: 200, async json() { return {}; } }) }),
+            asApp: () => ({
+              requestJira: async (r, init) => {
+                calledRoutes.push({ method: init?.method || 'GET', route: String(r) });
+                return { ok: true, status: 200, async text() { return JSON.stringify({ options: [] }); } };
+              },
+            }),
+          },
+        });
+
+        await bridge.executeOptionMutations({
+          fieldId: 'customfield_10100',
+          contextId: '10100',
+          diffPlan: {
+            stage1CreateBatches: [[{ value: 'APAC', disabled: false }]],
+            pendingChildCreates: [],
+            updateBatches: [[{ id: 'opt-2', value: 'EMEA', disabled: false }]],
+            toDelete: ['opt-9'],
+          },
+        });
+
+        const vPlan = planVersionSync({
+          sourceVersion: { name: 'v2027.1', releaseDate: '2027-02-01' },
+          targetProjects: [
+            { id: '10001', key: 'CORE' },
+            { id: '10002', key: 'WEB' },
+          ],
+          existingVersionsByProject: {
+            CORE: [],
+            WEB: [{ id: '201', name: 'v2027.1', released: false, archived: false }],
+          },
+        });
+        const vReqs = buildVersionComponentRequests({ syncPlan: vPlan, kind: 'version' });
+        await bridge.executeBatch(vReqs);
+
+        const cPlan = planComponentSync({
+          sourceComponent: { name: 'Billing', assigneeType: 'PROJECT_DEFAULT' },
+          targetProjects: [
+            { id: '10001', key: 'CORE' },
+            { id: '10002', key: 'WEB' },
+          ],
+          existingComponentsByProject: {
+            CORE: [],
+            WEB: [{ id: '301', name: 'Billing', assigneeType: 'UNASSIGNED' }],
+          },
+        });
+        const cReqs = buildVersionComponentRequests({ syncPlan: cPlan, kind: 'component' });
+        await bridge.executeBatch(cReqs);
+
+        let evilErr = '';
+        try {
+          await bridge.executeBatch([{ method: 'GET', path: '/rest/api/3/evil' }]);
+        } catch (err) {
+          evilErr = String(err.message || err);
+        }
+
+        console.log(JSON.stringify({ calledRoutes, evilErr }));
+        """
+    )
+
+    routes = res["calledRoutes"]
+    option_routes = routes[:3]
+    batch_routes = routes[3:]
+    assert all(r["route"].startswith("/rest/api/3/field/") and "%2F" not in r["route"] for r in option_routes)
+    assert [(r["method"], r["route"]) for r in option_routes] == [
+        ("POST", "/rest/api/3/field/customfield_10100/context/10100/option"),
+        ("PUT", "/rest/api/3/field/customfield_10100/context/10100/option"),
+        ("DELETE", "/rest/api/3/field/customfield_10100/context/10100/option/opt-9"),
+    ]
+    assert all("%2F" not in r["route"] for r in batch_routes)
+    assert [(r["method"], r["route"]) for r in batch_routes] == [
+        ("POST", "/rest/api/3/version"),
+        ("PUT", "/rest/api/3/version/201"),
+        ("POST", "/rest/api/3/component"),
+        ("PUT", "/rest/api/3/component/301"),
+    ]
+    assert "UNSUPPORTED_JIRA_ROUTE" in res["evilErr"]
+
+
 def main() -> int:
     tests = [
         test_reg_001_plan_rollback_auth_enforced,
@@ -514,10 +611,11 @@ def main() -> int:
         test_reg_012_kvs_empty_opid_control_chars_and_partcount_bounds,
         test_reg_013_csv_strict_quotes_column_arity_and_header_only,
         test_reg_014_csv_newline_formula_neutralized,
+        test_reg_015_live_forge_route_template_no_encoded_slashes,
     ]
     for fn in tests:
         fn()
-    print(f"PASS: All {len(tests)} DelegateOps regression tests (REG-001..REG-014) passed!")
+    print(f"PASS: All {len(tests)} DelegateOps regression tests passed (REG-001..REG-015)!")
     return 0
 
 

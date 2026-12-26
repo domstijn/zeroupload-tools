@@ -293,6 +293,30 @@ export function createLiveForgeBridge({ api, route, kvs }) {
     return res.json();
   };
 
+  const buildVersionOrComponentRoute = (op) => {
+    const method = String(op?.method || '').toUpperCase();
+    const path = String(op?.path || '');
+    if (method === 'POST' && path === '/rest/api/3/version') {
+      return route`/rest/api/3/version`;
+    }
+    if (method === 'PUT' && path.startsWith('/rest/api/3/version/')) {
+      const rawId = op.body?.id ?? decodeURIComponent(path.slice('/rest/api/3/version/'.length));
+      const id = rawId === null || rawId === undefined ? '' : String(rawId);
+      if (!id) throw new Error(`UNSUPPORTED_JIRA_ROUTE: ${method} ${path}`);
+      return route`/rest/api/3/version/${id}`;
+    }
+    if (method === 'POST' && path === '/rest/api/3/component') {
+      return route`/rest/api/3/component`;
+    }
+    if (method === 'PUT' && path.startsWith('/rest/api/3/component/')) {
+      const rawId = op.body?.id ?? decodeURIComponent(path.slice('/rest/api/3/component/'.length));
+      const id = rawId === null || rawId === undefined ? '' : String(rawId);
+      if (!id) throw new Error(`UNSUPPORTED_JIRA_ROUTE: ${method} ${path}`);
+      return route`/rest/api/3/component/${id}`;
+    }
+    throw new Error(`UNSUPPORTED_JIRA_ROUTE: ${method} ${path}`);
+  };
+
   return {
     async resolveUserContext(context) {
       const permRes = await api.asUser().requestJira(route`/rest/api/3/mypermissions?permissions=ADMINISTER`);
@@ -346,11 +370,20 @@ export function createLiveForgeBridge({ api, route, kvs }) {
       return all;
     },
     async executeOptionMutations({ fieldId, contextId, diffPlan }) {
-      const fetcher = async (op) => api.asApp().requestJira(route`${op.path}`, {
-        method: op.method,
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: op.body ? JSON.stringify(op.body) : undefined,
-      });
+      const fetcher = async (op) => {
+        let jiraRoute;
+        if (op.kind === 'option_delete') {
+          const optId = String(op.optionId ?? decodeURIComponent(String(op.path || '').split('/').pop() || ''));
+          jiraRoute = route`/rest/api/3/field/${fieldId}/context/${contextId}/option/${optId}`;
+        } else {
+          jiraRoute = route`/rest/api/3/field/${fieldId}/context/${contextId}/option`;
+        }
+        return api.asApp().requestJira(jiraRoute, {
+          method: op.method,
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: op.body ? JSON.stringify(op.body) : undefined,
+        });
+      };
       return executeOptionMutations({ fieldId, contextId, diffPlan, fetcher });
     },
     async loadExistingByProject(kind, targetProjects) {
@@ -364,7 +397,11 @@ export function createLiveForgeBridge({ api, route, kvs }) {
       return result;
     },
     async executeBatch(requests) {
-      const fetcher = async (op) => api.asApp().requestJira(route`${op.path}`, {
+      const routeByOp = new Map();
+      for (const op of requests || []) {
+        routeByOp.set(op, buildVersionOrComponentRoute(op));
+      }
+      const fetcher = async (op) => api.asApp().requestJira(routeByOp.get(op), {
         method: op.method,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: op.body ? JSON.stringify(op.body) : undefined,

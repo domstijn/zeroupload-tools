@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-touch Stage 2-4 verifier and distributable packager (.zip, .vsix, .whl)."""
+"""Zero-touch Stage 2-4 verifier and distributable packager (.zip, .vsix, .whl, Forge)."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import sys
 import tempfile
 import tomllib
 import zipfile
+from typing import Any
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -37,9 +38,133 @@ FORBIDDEN_PLACEHOLDERS = [
     "<PRO_PRICE>",
 ]
 
-ROOT_MANIFEST_FILES = ("manifest.json", "package.json", "pyproject.toml", "README.md")
-EXCLUDED_DIR_NAMES = {"__pycache__", "tests", "launch", "dist", ".git"}
+ROOT_MANIFEST_FILES = ("manifest.json", "manifest.yml", "package.json", "pyproject.toml", "README.md")
+EXCLUDED_DIR_NAMES = {"__pycache__", "tests", "launch", "dist", ".git", "node_modules"}
 EXCLUDED_FILE_NAMES = {".DS_Store"}
+
+
+def _parse_forge_manifest_sections(manifest_text: str) -> dict[str, Any]:
+    handlers: list[str] = []
+    resource_paths: list[str] = []
+    scopes: list[str] = []
+    has_runtime_node = False
+    has_modules = False
+    in_permissions = False
+    in_scopes = False
+    in_resources = False
+    in_modules = False
+    in_runtime = False
+
+    for raw_line in manifest_text.splitlines():
+        line = re.sub(r"\s+#.*$", "", raw_line)
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+
+        indent = len(line) - len(line.lstrip(" "))
+        if indent == 0:
+            in_permissions = stripped.startswith("permissions:")
+            in_resources = stripped.startswith("resources:")
+            in_modules = stripped.startswith("modules:")
+            has_modules = has_modules or in_modules
+            in_scopes = False
+            in_runtime = False
+            continue
+
+        if indent <= 2 and re.match(r"^runtime\s*:", stripped):
+            in_runtime = True
+        elif in_runtime and indent <= 2:
+            in_runtime = False
+
+        if in_runtime:
+            if re.match(r"^name\s*:\s*['\"]?nodejs\d*", stripped):
+                has_runtime_node = True
+
+        if in_permissions:
+            if re.match(r"^scopes\s*:", stripped):
+                in_scopes = True
+            elif indent <= 2:
+                in_scopes = False
+            elif in_scopes and stripped.startswith("- "):
+                scope_val = stripped[2:].strip().strip("'\"")
+                if scope_val:
+                    scopes.append(scope_val)
+
+        if in_modules:
+            m_handler = re.match(r"^(?:-\s*)?handler\s*:\s*['\"]?([^\s'\"]+)['\"]?", stripped)
+            if m_handler:
+                handlers.append(m_handler.group(1))
+
+        if in_resources:
+            m_path = re.match(r"^(?:-\s*)?path\s*:\s*['\"]?([^\s'\"]+)['\"]?", stripped)
+            if m_path:
+                resource_paths.append(m_path.group(1))
+
+    return {
+        "has_runtime_node": has_runtime_node,
+        "has_modules": has_modules,
+        "scopes": scopes,
+        "handlers": handlers,
+        "resource_paths": resource_paths,
+    }
+
+
+def _resolve_forge_handler_exists(base_dir: Path, handler: str) -> bool:
+    mod_rel = handler.rsplit(".", 1)[0] if "." in handler else handler
+    src_dir = base_dir / "src"
+    candidates = [src_dir / mod_rel] + [
+        src_dir / f"{mod_rel}{ext}" for ext in (".mjs", ".js", ".ts", ".jsx", ".tsx")
+    ]
+    return any(c.is_file() for c in candidates)
+
+
+def _check_forge_manifest(proj_dir: Path) -> list[str]:
+    errors: list[str] = []
+    manifest_yml = proj_dir / "manifest.yml"
+    manifest_text = manifest_yml.read_text(encoding="utf-8", errors="replace")
+    parsed = _parse_forge_manifest_sections(manifest_text)
+
+    if not parsed["has_runtime_node"]:
+        errors.append("manifest.yml must declare app.runtime.name with a nodejs runtime (e.g. nodejs24.x)")
+    if not re.search(r"(?m)^permissions\s*:", manifest_text) or not parsed["scopes"]:
+        errors.append("manifest.yml must declare permissions.scopes with at least one scope")
+    if not parsed["has_modules"]:
+        errors.append("manifest.yml must declare top-level modules section")
+
+    for handler in parsed["handlers"]:
+        if not _resolve_forge_handler_exists(proj_dir, handler):
+            errors.append(f"manifest.yml handler '{handler}' missing matching source file under src/")
+
+    for res_path in parsed["resource_paths"]:
+        if not (proj_dir / res_path).exists():
+            errors.append(f"manifest.yml resource path '{res_path}' does not exist in project")
+
+    zero_egress_docs = ""
+    for doc_name in ("SPEC.md", "DOMAIN_CONTRACT.md"):
+        doc_path = proj_dir / doc_name
+        if doc_path.is_file():
+            zero_egress_docs += "\n" + doc_path.read_text(encoding="utf-8", errors="replace")
+    if re.search(r"zero-egress|Runs on Atlassian", zero_egress_docs, re.IGNORECASE):
+        if re.search(r"(?m)^\s+external\s*:", manifest_text):
+            errors.append(
+                "manifest.yml declares permissions.external while SPEC/DOMAIN_CONTRACT commits to zero-egress Runs on Atlassian"
+            )
+
+    pkg_path = proj_dir / "package.json"
+    if pkg_path.is_file():
+        try:
+            pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
+            if not str(pkg.get("name") or "").strip():
+                errors.append("package.json missing non-empty name for Atlassian Forge app")
+            if not str(pkg.get("version") or "").strip():
+                errors.append("package.json missing non-empty version for Atlassian Forge app")
+            deps = pkg.get("dependencies") or {}
+            if not isinstance(deps, dict) or not any(str(k).startswith("@forge/") for k in deps):
+                errors.append("package.json dependencies must include at least one @forge/* package")
+        except json.JSONDecodeError as exc:
+            errors.append(f"Invalid package.json: {exc}")
+
+    return errors
 
 
 def check_ecosystem_manifest(proj_dir: Path) -> list[str]:
@@ -65,8 +190,11 @@ def check_ecosystem_manifest(proj_dir: Path) -> list[str]:
         except json.JSONDecodeError as exc:
             errors.append(f"Invalid manifest.json: {exc}")
 
+    is_forge = (proj_dir / "manifest.yml").is_file()
     pkg_path = proj_dir / "package.json"
-    if pkg_path.is_file():
+    if is_forge:
+        errors.extend(_check_forge_manifest(proj_dir))
+    elif pkg_path.is_file():
         try:
             pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
             if not pkg.get("engines", {}).get("vscode"):
@@ -581,8 +709,44 @@ def _verify_chrome_mv3_artifact(proj_dir: Path, zip_path: Path) -> list[str]:
     return errors
 
 
+def _verify_forge_artifact(zip_path: Path) -> list[str]:
+    errors: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        with zipfile.ZipFile(zip_path) as zf:
+            for member in zf.namelist():
+                parts = Path(member).parts
+                if "node_modules" in parts or "tests" in parts:
+                    errors.append(f"{zip_path.name}: forbidden directory inside Forge archive ({member})")
+            zf.extractall(root)
+
+        manifest_yml = root / "manifest.yml"
+        if not manifest_yml.is_file():
+            return [f"{zip_path.name}: missing manifest.yml inside Forge archive"]
+        if not (root / "package.json").is_file():
+            errors.append(f"{zip_path.name}: missing package.json inside Forge archive")
+
+        parsed = _parse_forge_manifest_sections(manifest_yml.read_text(encoding="utf-8", errors="replace"))
+        for handler in parsed["handlers"]:
+            if not _resolve_forge_handler_exists(root, handler):
+                errors.append(f"{zip_path.name}: missing handler source for '{handler}'")
+        for res_path in parsed["resource_paths"]:
+            if not (root / res_path).exists():
+                errors.append(f"{zip_path.name}: missing resource '{res_path}'")
+
+        src_root = root / "src"
+        if src_root.is_dir():
+            for js_file in sorted([*src_root.rglob("*.mjs"), *src_root.rglob("*.js")]):
+                chk = subprocess.run(["node", "--check", str(js_file)], capture_output=True, text=True)
+                if chk.returncode != 0:
+                    errors.append(
+                        f"{zip_path.name}: Node syntax check failed for {js_file.relative_to(root)}: {chk.stderr or chk.stdout}"
+                    )
+    return errors
+
+
 def verify_packaged_artifacts(proj_dir: Path, slug: str, artifacts: list[Path]) -> list[str]:
-    """Independently execute & validate built distributable packages (.whl, .vsix, MV3 .zip)."""
+    """Independently execute & validate built distributable packages (.whl, .vsix, MV3 .zip, Forge .zip)."""
     errors: list[str] = []
     for art in artifacts:
         if art.suffix == ".whl":
@@ -591,6 +755,8 @@ def verify_packaged_artifacts(proj_dir: Path, slug: str, artifacts: list[Path]) 
             errors.extend(_verify_vsix_artifact(art))
         elif art.suffix == ".zip" and (proj_dir / "manifest.json").is_file():
             errors.extend(_verify_chrome_mv3_artifact(proj_dir, art))
+        elif art.suffix == ".zip" and (proj_dir / "manifest.yml").is_file():
+            errors.extend(_verify_forge_artifact(art))
     return errors
 
 
